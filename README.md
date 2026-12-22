@@ -30,7 +30,7 @@
   <picture>
   <source media="(prefers-color-scheme: dark)" srcset="profile/cards/github-stats-dark.svg" />
   <source media="(prefers-color-scheme: light)" srcset="profile/cards/github-stats-light.svg" />
-  <img alt="GitHub statistics for NITHISH-2207 (2025-12-21 to 2026-12-22)" src="profile/cards/github-stats-light.svg" width="49%" />
+  <img alt="GitHub statistics for NITHISH-2207 (2025-12-22 to 2026-12-22)" src="profile/cards/github-stats-light.svg" width="49%" />
 </picture>
   <picture>
   <source media="(prefers-color-scheme: dark)" srcset="profile/cards/languages-dark.svg" />
@@ -44,7 +44,7 @@
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="profile/cards/contributions-dark.svg" />
   <source media="(prefers-color-scheme: light)" srcset="profile/cards/contributions-light.svg" />
-  <img alt="GitHub contribution heatmap and streak (2025-12-21 to 2026-12-22)" src="profile/cards/contributions-light.svg" width="100%" />
+  <img alt="GitHub contribution heatmap and streak (2025-12-22 to 2026-12-22)" src="profile/cards/contributions-light.svg" width="100%" />
 </picture>
 
 <br />
