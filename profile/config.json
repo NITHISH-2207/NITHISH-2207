@@ -1,0 +1,240 @@
+{
+  "profile": {
+    "displayName": "NITHISH",
+    "githubUsername": "NITHISH-2207",
+    "profileRepo": "NITHISH-2207/NITHISH-2207",
+    "role": "B.Tech Information Technology Student | Aspiring Software Developer",
+    "college": "Kongu Engineering College",
+    "year": "Third year",
+    "location": "Tamil Nadu, India",
+    "mainDsaLanguage": "Java"
+  },
+  "theme": {
+    "name": "Pixel Edition",
+    "light": {
+      "bg": "#FBF3EC",
+      "surface": "#F6EAE0",
+      "border": "#EAD3CC",
+      "text": "#1E0B0C",
+      "muted": "#7A5E5A",
+      "accent": "#E1141A",
+      "pixels": ["#F1E2DD", "#F7C6BF", "#F08A80", "#E1141A", "#9A0B10"]
+    },
+    "dark": {
+      "bg": "#140A0B",
+      "surface": "#1D1011",
+      "border": "#2E1A1C",
+      "text": "#FBF3EC",
+      "muted": "#A98F8B",
+      "accent": "#E1141A",
+      "pixels": ["#24100F", "#5A0D12", "#9A1218", "#E1141A", "#FF5A5E"]
+    }
+  },
+  "about": [
+    "Third-year B.Tech IT student at Kongu Engineering College.",
+    "Interested in software development and problem-solving.",
+    "Practising Data Structures and Algorithms in Java.",
+    "Building projects with web, backend and database technologies.",
+    "Improving my GitHub and LeetCode profiles.",
+    "Preparing for software development placements."
+  ],
+  "techStack": [
+    {
+      "category": "Languages",
+      "items": ["Java", "Python", "C", "C++"]
+    },
+    {
+      "category": "Web",
+      "items": ["HTML", "CSS", "JavaScript", "React", "Node.js", "Express.js", "REST APIs"]
+    },
+    {
+      "category": "Databases",
+      "items": ["PostgreSQL", "MongoDB"]
+    },
+    {
+      "category": "Tools",
+      "items": ["Git", "GitHub", "VS Code", "Streamlit"]
+    },
+    {
+      "category": "Embedded / IoT",
+      "items": ["ESP32", "ThingSpeak"]
+    },
+    {
+      "category": "CS fundamentals",
+      "items": ["DSA", "OOP", "DBMS", "Operating Systems", "Computer Networks", "Cloud Computing"]
+    }
+  ],
+  "projects": [
+    {
+      "id": "niyamgraph",
+      "title": "NiyamGraph",
+      "subtitle": "Rule-Aware Approval & Compliance Intelligence Platform",
+      "repo": "NiyamGraph",
+      "url": "https://github.com/NITHISH-2207/NiyamGraph",
+      "description": "Approval and compliance workflows with rule-aware decision support and recorded authority decisions.",
+      "technologies": ["React", "TypeScript", "FastAPI", "PostgreSQL"],
+      "verified": true
+    },
+    {
+      "id": "setu",
+      "title": "SETU",
+      "subtitle": "SIH 2026 Civic & Disaster Response Platform",
+      "repo": "SETU",
+      "url": "https://github.com/NITHISH-2207/SETU",
+      "description": "Disaster-management and citizen-response platform for a Smart India Hackathon 2026 problem statement.",
+      "technologies": ["React", "Vite", "Tailwind CSS"],
+      "verified": true
+    },
+    {
+      "id": "hometalent",
+      "title": "HomeTalent",
+      "subtitle": "Hyperlocal Skill Marketplace (MERN)",
+      "repo": "HomeTalent",
+      "url": "https://github.com/NITHISH-2207/HomeTalent",
+      "description": "MERN-based hyperlocal skill marketplace connecting customers with local service providers, dual-role auth, and bookings.",
+      "technologies": ["MongoDB", "Express.js", "React", "Node.js", "JWT", "REST APIs"],
+      "verified": true
+    },
+    {
+      "id": "anti-spoofing",
+      "title": "Anti Spoofing",
+      "subtitle": "AI-Powered Exam Proctoring & Face Anti-Spoofing",
+      "repo": "ANTI_SPOOFING_SYSTEM",
+      "url": "https://github.com/NITHISH-2207/ANTI_SPOOFING_SYSTEM",
+      "description": "Face anti-spoofing and online exam proctoring system with dual-camera monitoring and real-time alerts.",
+      "technologies": ["Python", "Streamlit", "OpenCV", "DeepFace", "YOLOv8"],
+      "verified": true
+    }
+  ],
+  "achievements": [
+    {
+      "type": "win",
+      "label": "First Prize: Centre of Excellence Data Science Hackathon (8-hour event)",
+      "url": ""
+    },
+    {
+      "type": "win",
+      "label": "Second Prize: KEC Project Expo",
+      "url": ""
+    },
+    {
+      "type": "finalist",
+      "label": "Semifinalist: Build Bharat Hackathon, NIT Delhi",
+      "url": ""
+    },
+    {
+      "type": "participant",
+      "label": "Participant: IIT Madras VISA Hackathon",
+      "url": ""
+    },
+    {
+      "type": "participant",
+      "label": "Participant: Smart India Hackathon 2026 (SETU)",
+      "url": ""
+    },
+    {
+      "type": "participant",
+      "label": "Participant: Hackathon at Ramaiah Institute, Bangalore",
+      "url": ""
+    },
+    {
+      "type": "cert",
+      "label": "NPTEL: Demystifying Networks (54%)",
+      "url": ""
+    },
+    {
+      "type": "cert",
+      "label": "One-credit course: Cyber Threats",
+      "url": ""
+    },
+    {
+      "type": "badge",
+      "label": "LeetCode: 200 Days Badge 2026",
+      "url": "https://leetcode.com/u/NITHISH__SELVARAJ/"
+    }
+  ],
+  "workingOn": [
+    "Improving Java DSA problem-solving",
+    "Practising LeetCode consistently",
+    "Strengthening DBMS, OS and Computer Networks",
+    "Preparing for software development placements",
+    "Improving my GitHub profile",
+    "Building and maintaining practical projects"
+  ],
+  "platforms": {
+    "coding": [
+      {
+        "id": "github",
+        "name": "GitHub",
+        "handle": "NITHISH-2207",
+        "url": "https://github.com/NITHISH-2207",
+        "showStats": false
+      },
+      {
+        "id": "leetcode",
+        "name": "LeetCode",
+        "handle": "NITHISH__SELVARAJ",
+        "url": "https://leetcode.com/u/NITHISH__SELVARAJ/",
+        "showStats": false
+      },
+      {
+        "id": "geeksforgeeks",
+        "name": "GeeksforGeeks",
+        "handle": "nithish22",
+        "url": "https://www.geeksforgeeks.org/profile/nithish22",
+        "showStats": false
+      },
+      {
+        "id": "codolio",
+        "name": "Codolio",
+        "handle": "NITHISH_S",
+        "url": "https://codolio.com/profile/NITHISH_S",
+        "showStats": false
+      },
+      {
+        "id": "linkedin",
+        "name": "LinkedIn",
+        "handle": "nithish2203",
+        "url": "https://www.linkedin.com/in/nithish2203/",
+        "showStats": false
+      }
+    ],
+    "daily": [
+      {
+        "id": "duolingo",
+        "name": "Duolingo",
+        "handle": "NITHISH22",
+        "url": "https://www.duolingo.com/profile/NITHISH22",
+        "showStats": true
+      },
+      {
+        "id": "rngdle",
+        "name": "RNGdle",
+        "handle": "dolphin_",
+        "url": "https://rngdle.com/u/dolphin_",
+        "showStats": false
+      },
+      {
+        "id": "wordle",
+        "name": "Wordle",
+        "handle": "",
+        "url": "",
+        "showStats": false
+      },
+      {
+        "id": "matiks",
+        "name": "Matiks",
+        "handle": "",
+        "url": "",
+        "showStats": false
+      },
+      {
+        "id": "linked",
+        "name": "",
+        "handle": "",
+        "url": "",
+        "showStats": false
+      }
+    ]
+  }
+}

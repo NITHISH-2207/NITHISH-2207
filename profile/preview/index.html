@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light" data-viewport="desktop">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NITHISH-2207 — GitHub Profile Preview (Pixel Edition)</title>
+  <link rel="stylesheet" href="preview.css" />
+</head>
+<body>
+  <header class="toolbar">
+    <div class="toolbar-brand">
+      <span class="px-dot"></span>
+      <strong>NITHISH-2207 / README.md</strong>
+      <span class="badge" id="dataBadge">Checking data...</span>
+    </div>
+    <div class="toolbar-controls">
+      <div class="btn-group" role="group" aria-label="Theme">
+        <button id="btnLight" class="btn active" type="button">Light</button>
+        <button id="btnDark" class="btn" type="button">Dark</button>
+      </div>
+      <div class="btn-group" role="group" aria-label="Viewport">
+        <button id="btnDesktop" class="btn active" type="button">Desktop (896px)</button>
+        <button id="btnMobile" class="btn" type="button">Mobile (390px)</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="gh-shell">
+    <article class="gh-readme" id="readmeContainer">
+      <div class="gh-readme-header">
+        <span>README.md</span>
+        <span id="provenanceSummary" class="muted"></span>
+      </div>
+      <div class="gh-readme-body" id="readmeBody">
+        <p class="muted">Loading rendered README cards...</p>
+      </div>
+    </article>
+  </main>
+
+  <script type="module" src="preview.js"></script>
+</body>
+</html>

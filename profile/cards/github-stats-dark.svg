@@ -1,0 +1,83 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="628" height="320" viewBox="0 0 628 320" role="img" aria-label="GitHub Statistics — Repositories, Contributions, Stars, PRs and Issues">
+  <title>GitHub Statistics — Repositories, Contributions, Stars, PRs and Issues</title>
+  <defs>
+    <pattern id="pxGrid" width="24" height="24" patternUnits="userSpaceOnUse">
+      <rect x="0" y="0" width="1" height="1" fill="#2E1A1C" opacity="0.65"/>
+    </pattern>
+    
+  </defs>
+  <style>
+    .bg-card { fill: #140A0B; stroke: #2E1A1C; stroke-width: 1.5; }
+    .px-pulse { animation: pxPulse 12s ease-in-out infinite; }
+    .px-float { animation: pxFloat 13s ease-in-out infinite; }
+    .cursor-blink { animation: blink 1.1s steps(2, start) infinite; }
+    @keyframes pxPulse { 0%, 100% { opacity: 0.45; } 50% { opacity: 0.95; } }
+    @keyframes pxFloat { 0%, 100% { transform: translateY(0px); } 50% { transform: translateY(-4px); } }
+    @keyframes blink { 0%, 49% { opacity: 1; } 50%, 100% { opacity: 0; } }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation: none !important;
+        transition: none !important;
+      }
+      .reveal-clip { width: 100% !important; opacity: 1 !important; }
+      .fade-in-once { opacity: 1 !important; transform: none !important; }
+    }
+    
+  </style>
+  <rect class="bg-card" x="1" y="1" width="626" height="318" rx="8"/>
+  <rect x="2" y="2" width="624" height="316" rx="7" fill="url(#pxGrid)" opacity="0.55"/>
+  
+    <rect x="10" y="10" width="4" height="4" fill="#E1141A"/>
+    <rect x="16" y="10" width="4" height="4" fill="#E1141A" opacity="0.5"/>
+    <rect x="10" y="16" width="4" height="4" fill="#E1141A" opacity="0.5"/>
+    <rect x="614" y="10" width="4" height="4" fill="#E1141A"/>
+    <rect x="608" y="10" width="4" height="4" fill="#E1141A" opacity="0.5"/>
+    <rect x="10" y="306" width="4" height="4" fill="#E1141A"/>
+    <rect x="614" y="306" width="4" height="4" fill="#E1141A"/>
+  
+  
+    
+    <g>
+      <rect x="28" y="24" width="28" height="20" rx="2" fill="#24100F" stroke="#2E1A1C" stroke-width="1"/>
+      <text x="42" y="38" text-anchor="middle" font-family="'JetBrains Mono', 'Cascadia Code', 'Fira Code', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" font-weight="700" fill="#E1141A">04</text>
+      <text x="66" y="38" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif" font-size="16" font-weight="700" fill="#FBF3EC" letter-spacing="0.4">GITHUB STATISTICS</text>
+      <text x="600" y="38" text-anchor="end" font-family="'JetBrains Mono', 'Cascadia Code', 'Fira Code', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" fill="#A98F8B">Verified</text>
+      <line x1="28" y1="54" x2="600" y2="54" stroke="#2E1A1C" stroke-width="1"/>
+    </g>
+  
+    
+      <g>
+        <rect x="28" y="72" width="280" height="88" rx="6" fill="#1D1011" stroke="#2E1A1C" stroke-width="1"/>
+        <rect x="42" y="88" width="10" height="10" rx="1" fill="#9A1218" class="px-pulse" style="animation-delay: 0.0s"/>
+        <text x="60" y="97" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif" font-size="12" font-weight="600" fill="#A98F8B">Public Repositories</text>
+        <text x="42" y="128" font-family="'JetBrains Mono', 'Cascadia Code', 'Fira Code', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="22" font-weight="800" fill="#FBF3EC">26</text>
+        <text x="42" y="148" font-family="'JetBrains Mono', 'Cascadia Code', 'Fira Code', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10.5" fill="#A98F8B">24 own non-fork repos</text>
+      </g>
+    
+      <g>
+        <rect x="320" y="72" width="280" height="88" rx="6" fill="#1D1011" stroke="#2E1A1C" stroke-width="1"/>
+        <rect x="334" y="88" width="10" height="10" rx="1" fill="#FF5A5E" class="px-pulse" style="animation-delay: 2.2s"/>
+        <text x="352" y="97" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif" font-size="12" font-weight="600" fill="#A98F8B">Total Contributions (12m)</text>
+        <text x="334" y="128" font-family="'JetBrains Mono', 'Cascadia Code', 'Fira Code', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="22" font-weight="800" fill="#FBF3EC">169</text>
+        <text x="334" y="148" font-family="'JetBrains Mono', 'Cascadia Code', 'Fira Code', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10.5" fill="#A98F8B">2025-12-21 to 2026-12-22</text>
+      </g>
+    
+      <g>
+        <rect x="28" y="174" width="280" height="88" rx="6" fill="#1D1011" stroke="#2E1A1C" stroke-width="1"/>
+        <rect x="42" y="190" width="10" height="10" rx="1" fill="#E1141A" class="px-pulse" style="animation-delay: 4.4s"/>
+        <text x="60" y="199" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif" font-size="12" font-weight="600" fill="#A98F8B">Stars Received (Own Repos)</text>
+        <text x="42" y="230" font-family="'JetBrains Mono', 'Cascadia Code', 'Fira Code', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="22" font-weight="800" fill="#FBF3EC">16</text>
+        <text x="42" y="250" font-family="'JetBrains Mono', 'Cascadia Code', 'Fira Code', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10.5" fill="#A98F8B">Excluding forked repositories</text>
+      </g>
+    
+      <g>
+        <rect x="320" y="174" width="280" height="88" rx="6" fill="#1D1011" stroke="#2E1A1C" stroke-width="1"/>
+        <rect x="334" y="190" width="10" height="10" rx="1" fill="#5A0D12" class="px-pulse" style="animation-delay: 6.6s"/>
+        <text x="352" y="199" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif" font-size="12" font-weight="600" fill="#A98F8B">Pull Requests &amp; Issues</text>
+        <text x="334" y="230" font-family="'JetBrains Mono', 'Cascadia Code', 'Fira Code', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="22" font-weight="800" fill="#FBF3EC">29 PRs · 0 Issues</text>
+        <text x="334" y="250" font-family="'JetBrains Mono', 'Cascadia Code', 'Fira Code', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10.5" fill="#A98F8B">12m period (All-time: 29 PRs, 0 Issues)</text>
+      </g>
+    
+    <text x="28" y="298" font-family="'JetBrains Mono', 'Cascadia Code', 'Fira Code', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10.5" fill="#A98F8B">Source: GitHub REST API + public contributions · Updated 2026-12-22</text>
+  
+</svg>

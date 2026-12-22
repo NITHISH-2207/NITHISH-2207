@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="116" viewBox="0 0 1280 116" role="img" aria-label="Thanks for visiting — NITHISH">
+  <title>Thanks for visiting — NITHISH</title>
+  <defs>
+    <pattern id="pxGrid" width="24" height="24" patternUnits="userSpaceOnUse">
+      <rect x="0" y="0" width="1" height="1" fill="#EAD3CC" opacity="0.65"/>
+    </pattern>
+    
+  </defs>
+  <style>
+    .bg-card { fill: #FBF3EC; stroke: #EAD3CC; stroke-width: 1.5; }
+    .px-pulse { animation: pxPulse 12s ease-in-out infinite; }
+    .px-float { animation: pxFloat 13s ease-in-out infinite; }
+    .cursor-blink { animation: blink 1.1s steps(2, start) infinite; }
+    @keyframes pxPulse { 0%, 100% { opacity: 0.45; } 50% { opacity: 0.95; } }
+    @keyframes pxFloat { 0%, 100% { transform: translateY(0px); } 50% { transform: translateY(-4px); } }
+    @keyframes blink { 0%, 49% { opacity: 1; } 50%, 100% { opacity: 0; } }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation: none !important;
+        transition: none !important;
+      }
+      .reveal-clip { width: 100% !important; opacity: 1 !important; }
+      .fade-in-once { opacity: 1 !important; transform: none !important; }
+    }
+    
+  </style>
+  <rect class="bg-card" x="1" y="1" width="1278" height="114" rx="8"/>
+  <rect x="2" y="2" width="1276" height="112" rx="7" fill="url(#pxGrid)" opacity="0.55"/>
+  
+    <rect x="10" y="10" width="4" height="4" fill="#E1141A"/>
+    <rect x="16" y="10" width="4" height="4" fill="#E1141A" opacity="0.5"/>
+    <rect x="10" y="16" width="4" height="4" fill="#E1141A" opacity="0.5"/>
+    <rect x="1266" y="10" width="4" height="4" fill="#E1141A"/>
+    <rect x="1260" y="10" width="4" height="4" fill="#E1141A" opacity="0.5"/>
+    <rect x="10" y="102" width="4" height="4" fill="#E1141A"/>
+    <rect x="1266" y="102" width="4" height="4" fill="#E1141A"/>
+  
+  
+    <text x="36" y="46" font-family="'JetBrains Mono', 'Cascadia Code', 'Fira Code', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="14" font-weight="600" fill="#7A5E5A">nithish@github:~$ <tspan fill="#1E0B0C">echo "Thanks for visiting"</tspan></text>
+    <text x="36" y="76" font-family="'JetBrains Mono', 'Cascadia Code', 'Fira Code', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="16" font-weight="700" fill="#E1141A">Thanks for visiting</text>
+    <rect x="234" y="61" width="9" height="17" fill="#E1141A" class="cursor-blink"/>
+    <rect x="960" y="46" width="20" height="20" rx="2" fill="#F1E2DD" class="px-pulse" style="animation-delay: 0.0s"/><rect x="992" y="46" width="20" height="20" rx="2" fill="#F7C6BF" class="px-pulse" style="animation-delay: 1.4s"/><rect x="1024" y="46" width="20" height="20" rx="2" fill="#F08A80" class="px-pulse" style="animation-delay: 2.8s"/><rect x="1056" y="46" width="20" height="20" rx="2" fill="#E1141A" class="px-pulse" style="animation-delay: 4.2s"/><rect x="1088" y="46" width="20" height="20" rx="2" fill="#9A0B10" class="px-pulse" style="animation-delay: 5.6s"/><rect x="1120" y="46" width="20" height="20" rx="2" fill="#E1141A" class="px-pulse" style="animation-delay: 7.0s"/><rect x="1152" y="46" width="20" height="20" rx="2" fill="#F08A80" class="px-pulse" style="animation-delay: 8.4s"/><rect x="1184" y="46" width="20" height="20" rx="2" fill="#F7C6BF" class="px-pulse" style="animation-delay: 9.8s"/>
+  
+</svg>

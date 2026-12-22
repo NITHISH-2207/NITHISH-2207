@@ -1,0 +1,26 @@
+{
+  "leetcode": {
+    "platform": "LeetCode",
+    "profileUrl": "https://leetcode.com/u/NITHISH__SELVARAJ/",
+    "method": "Manual user snapshot",
+    "date": "2026-12-22",
+    "status": "Manually verified",
+    "freshness": "manual",
+    "note": "Earlier manual snapshot provided by user; replaced when live GraphQL fetch succeeds.",
+    "value": {
+      "ranking": 405449,
+      "badgeCount": 5,
+      "mostRecentBadge": "200 Days Badge 2026",
+      "visibleBadges": [
+        "50 Days Badge 2026",
+        "100 Days Badge 2026",
+        "200 Days Badge 2026"
+      ],
+      "solvedByLanguage": [
+        { "languageName": "Java", "problemsSolved": 268 },
+        { "languageName": "C", "problemsSolved": 83 },
+        { "languageName": "Oracle", "problemsSolved": 49 }
+      ]
+    }
+  }
+}

@@ -1,0 +1,119 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="330" viewBox="0 0 1280 330" role="img" aria-label="LeetCode Progress — NITHISH__SELVARAJ">
+  <title>LeetCode Progress — NITHISH__SELVARAJ</title>
+  <defs>
+    <pattern id="pxGrid" width="24" height="24" patternUnits="userSpaceOnUse">
+      <rect x="0" y="0" width="1" height="1" fill="#EAD3CC" opacity="0.65"/>
+    </pattern>
+    
+  </defs>
+  <style>
+    .bg-card { fill: #FBF3EC; stroke: #EAD3CC; stroke-width: 1.5; }
+    .px-pulse { animation: pxPulse 12s ease-in-out infinite; }
+    .px-float { animation: pxFloat 13s ease-in-out infinite; }
+    .cursor-blink { animation: blink 1.1s steps(2, start) infinite; }
+    @keyframes pxPulse { 0%, 100% { opacity: 0.45; } 50% { opacity: 0.95; } }
+    @keyframes pxFloat { 0%, 100% { transform: translateY(0px); } 50% { transform: translateY(-4px); } }
+    @keyframes blink { 0%, 49% { opacity: 1; } 50%, 100% { opacity: 0; } }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation: none !important;
+        transition: none !important;
+      }
+      .reveal-clip { width: 100% !important; opacity: 1 !important; }
+      .fade-in-once { opacity: 1 !important; transform: none !important; }
+    }
+    
+  </style>
+  <rect class="bg-card" x="1" y="1" width="1278" height="328" rx="8"/>
+  <rect x="2" y="2" width="1276" height="326" rx="7" fill="url(#pxGrid)" opacity="0.55"/>
+  
+    <rect x="10" y="10" width="4" height="4" fill="#E1141A"/>
+    <rect x="16" y="10" width="4" height="4" fill="#E1141A" opacity="0.5"/>
+    <rect x="10" y="16" width="4" height="4" fill="#E1141A" opacity="0.5"/>
+    <rect x="1266" y="10" width="4" height="4" fill="#E1141A"/>
+    <rect x="1260" y="10" width="4" height="4" fill="#E1141A" opacity="0.5"/>
+    <rect x="10" y="316" width="4" height="4" fill="#E1141A"/>
+    <rect x="1266" y="316" width="4" height="4" fill="#E1141A"/>
+  
+  
+    
+    <g>
+      <rect x="28" y="24" width="28" height="20" rx="2" fill="#F1E2DD" stroke="#EAD3CC" stroke-width="1"/>
+      <text x="42" y="38" text-anchor="middle" font-family="'JetBrains Mono', 'Cascadia Code', 'Fira Code', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" font-weight="700" fill="#E1141A">08</text>
+      <text x="66" y="38" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif" font-size="16" font-weight="700" fill="#1E0B0C" letter-spacing="0.4">LEETCODE PROGRESS</text>
+      <text x="1252" y="38" text-anchor="end" font-family="'JetBrains Mono', 'Cascadia Code', 'Fira Code', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" fill="#7A5E5A">Live · 2026-12-22 · NITHISH__SELVARAJ</text>
+      <line x1="28" y1="54" x2="1252" y2="54" stroke="#EAD3CC" stroke-width="1"/>
+    </g>
+  
+
+    <rect x="28" y="72" width="330" height="186" rx="6" fill="#F6EAE0" stroke="#EAD3CC" stroke-width="1"/>
+    <text x="48" y="98" font-family="'JetBrains Mono', 'Cascadia Code', 'Fira Code', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11.5" font-weight="600" fill="#7A5E5A">TOTAL SOLVED</text>
+    <text x="48" y="124" font-family="'JetBrains Mono', 'Cascadia Code', 'Fira Code', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="28" font-weight="800" fill="#1E0B0C">359</text>
+    
+      <g>
+        <text x="48" y="149" font-family="'JetBrains Mono', 'Cascadia Code', 'Fira Code', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12" font-weight="600" fill="#7A5E5A">Easy</text>
+        <rect x="114" y="139" width="180" height="10" rx="2" fill="#FBF3EC" stroke="#EAD3CC" stroke-width="0.8"/>
+        <rect x="114" y="139" width="108" height="10" rx="2" fill="#F7C6BF"/>
+        <text x="306" y="149" font-family="'JetBrains Mono', 'Cascadia Code', 'Fira Code', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12.5" font-weight="700" fill="#1E0B0C">215</text>
+      </g>
+    
+      <g>
+        <text x="48" y="181" font-family="'JetBrains Mono', 'Cascadia Code', 'Fira Code', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12" font-weight="600" fill="#7A5E5A">Medium</text>
+        <rect x="114" y="171" width="180" height="10" rx="2" fill="#FBF3EC" stroke="#EAD3CC" stroke-width="0.8"/>
+        <rect x="114" y="171" width="63" height="10" rx="2" fill="#F08A80"/>
+        <text x="306" y="181" font-family="'JetBrains Mono', 'Cascadia Code', 'Fira Code', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12.5" font-weight="700" fill="#1E0B0C">125</text>
+      </g>
+    
+      <g>
+        <text x="48" y="213" font-family="'JetBrains Mono', 'Cascadia Code', 'Fira Code', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12" font-weight="600" fill="#7A5E5A">Hard</text>
+        <rect x="114" y="203" width="180" height="10" rx="2" fill="#FBF3EC" stroke="#EAD3CC" stroke-width="0.8"/>
+        <rect x="114" y="203" width="10" height="10" rx="2" fill="#9A0B10"/>
+        <text x="306" y="213" font-family="'JetBrains Mono', 'Cascadia Code', 'Fira Code', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12.5" font-weight="700" fill="#1E0B0C">19</text>
+      </g>
+    
+
+    <rect x="374" y="72" width="430" height="186" rx="6" fill="#F6EAE0" stroke="#EAD3CC" stroke-width="1"/>
+    <text x="394" y="98" font-family="'JetBrains Mono', 'Cascadia Code', 'Fira Code', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11.5" font-weight="600" fill="#7A5E5A">RANKING, CONTEST &amp; BADGES</text>
+    
+        <text x="394" y="128" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif" font-size="12.5" fill="#7A5E5A">Profile Rank</text>
+        <text x="786" y="128" text-anchor="end" font-family="'JetBrains Mono', 'Cascadia Code', 'Fira Code', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12.5" font-weight="700" fill="#1E0B0C">#405,449</text>
+      
+        <text x="394" y="160" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif" font-size="12.5" fill="#7A5E5A">Contest Rating</text>
+        <text x="786" y="160" text-anchor="end" font-family="'JetBrains Mono', 'Cascadia Code', 'Fira Code', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12.5" font-weight="700" fill="#1E0B0C">1383 (8 contests)</text>
+      
+        <text x="394" y="192" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif" font-size="12.5" fill="#7A5E5A">Badges</text>
+        <text x="786" y="192" text-anchor="end" font-family="'JetBrains Mono', 'Cascadia Code', 'Fira Code', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12.5" font-weight="700" fill="#1E0B0C">5 (200 Days Badge 2026)</text>
+      
+        <text x="394" y="224" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif" font-size="12.5" fill="#7A5E5A">Active Days / Streak</text>
+        <text x="786" y="224" text-anchor="end" font-family="'JetBrains Mono', 'Cascadia Code', 'Fira Code', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12.5" font-weight="700" fill="#1E0B0C">210 days · 68d streak</text>
+      
+
+    <rect x="820" y="72" width="432" height="186" rx="6" fill="#F6EAE0" stroke="#EAD3CC" stroke-width="1"/>
+    <text x="840" y="98" font-family="'JetBrains Mono', 'Cascadia Code', 'Fira Code', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11.5" font-weight="600" fill="#7A5E5A">SOLVED BY LANGUAGE (PER-LANGUAGE)</text>
+    
+        <rect x="840" y="116" width="8" height="8" rx="1" fill="#F08A80"/>
+        <text x="858" y="124" font-family="'JetBrains Mono', 'Cascadia Code', 'Fira Code', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12" fill="#1E0B0C">Java</text>
+        <text x="1232" y="124" text-anchor="end" font-family="'JetBrains Mono', 'Cascadia Code', 'Fira Code', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12" font-weight="700" fill="#1E0B0C">268</text>
+      
+        <rect x="840" y="142" width="8" height="8" rx="1" fill="#E1141A"/>
+        <text x="858" y="150" font-family="'JetBrains Mono', 'Cascadia Code', 'Fira Code', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12" fill="#1E0B0C">C</text>
+        <text x="1232" y="150" text-anchor="end" font-family="'JetBrains Mono', 'Cascadia Code', 'Fira Code', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12" font-weight="700" fill="#1E0B0C">83</text>
+      
+        <rect x="840" y="168" width="8" height="8" rx="1" fill="#9A0B10"/>
+        <text x="858" y="176" font-family="'JetBrains Mono', 'Cascadia Code', 'Fira Code', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12" fill="#1E0B0C">Oracle</text>
+        <text x="1232" y="176" text-anchor="end" font-family="'JetBrains Mono', 'Cascadia Code', 'Fira Code', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12" font-weight="700" fill="#1E0B0C">49</text>
+      
+        <rect x="840" y="194" width="8" height="8" rx="1" fill="#F08A80"/>
+        <text x="858" y="202" font-family="'JetBrains Mono', 'Cascadia Code', 'Fira Code', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12" fill="#1E0B0C">C++</text>
+        <text x="1232" y="202" text-anchor="end" font-family="'JetBrains Mono', 'Cascadia Code', 'Fira Code', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12" font-weight="700" fill="#1E0B0C">10</text>
+      
+        <rect x="840" y="220" width="8" height="8" rx="1" fill="#E1141A"/>
+        <text x="858" y="228" font-family="'JetBrains Mono', 'Cascadia Code', 'Fira Code', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12" fill="#1E0B0C">JavaScript</text>
+        <text x="1232" y="228" text-anchor="end" font-family="'JetBrains Mono', 'Cascadia Code', 'Fira Code', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12" font-weight="700" fill="#1E0B0C">8</text>
+      
+
+    <rect x="28" y="272" width="1224" height="36" rx="5" fill="#F6EAE0" stroke="#EAD3CC" stroke-width="1"/>
+    <text x="44" y="294" font-family="'JetBrains Mono', 'Cascadia Code', 'Fira Code', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" font-weight="700" fill="#E1141A">RECENT AC:</text>
+    <text x="126" y="294" font-family="'JetBrains Mono', 'Cascadia Code', 'Fira Code', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" fill="#1E0B0C">Minimum Deletions for At Most K D…  |  Container With Most Water  |  Sum of Subarray Ranges</text>
+  
+</svg>

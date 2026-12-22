@@ -1,0 +1,98 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="300" viewBox="0 0 1280 300" role="img" aria-label="NITHISH — B.Tech Information Technology Student | Aspiring Software Developer (Tamil Nadu, India)">
+  <title>NITHISH — B.Tech Information Technology Student | Aspiring Software Developer (Tamil Nadu, India)</title>
+  <defs>
+    <pattern id="pxGrid" width="24" height="24" patternUnits="userSpaceOnUse">
+      <rect x="0" y="0" width="1" height="1" fill="#EAD3CC" opacity="0.65"/>
+    </pattern>
+    
+    <clipPath id="nameRevealClip">
+      <rect class="reveal-clip" x="72" y="74" width="0" height="88"/>
+    </clipPath>
+    <linearGradient id="sweepGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#FBF3EC" stop-opacity="0"/>
+      <stop offset="50%" stop-color="#9A0B10" stop-opacity="0.35"/>
+      <stop offset="100%" stop-color="#FBF3EC" stop-opacity="0"/>
+    </linearGradient>
+  
+  </defs>
+  <style>
+    .bg-card { fill: #FBF3EC; stroke: #EAD3CC; stroke-width: 1.5; }
+    .px-pulse { animation: pxPulse 12s ease-in-out infinite; }
+    .px-float { animation: pxFloat 13s ease-in-out infinite; }
+    .cursor-blink { animation: blink 1.1s steps(2, start) infinite; }
+    @keyframes pxPulse { 0%, 100% { opacity: 0.45; } 50% { opacity: 0.95; } }
+    @keyframes pxFloat { 0%, 100% { transform: translateY(0px); } 50% { transform: translateY(-4px); } }
+    @keyframes blink { 0%, 49% { opacity: 1; } 50%, 100% { opacity: 0; } }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation: none !important;
+        transition: none !important;
+      }
+      .reveal-clip { width: 100% !important; opacity: 1 !important; }
+      .fade-in-once { opacity: 1 !important; transform: none !important; }
+    }
+    
+    .grid-appear { animation: gridIn 0.8s ease-out forwards; }
+    .reveal-clip { animation: revealName 1.2s steps(14, end) 0.4s forwards; }
+    .sweep-bar { animation: lightSweep 1.1s ease-in-out 1.6s forwards; opacity: 0; }
+    .fade-in-once { opacity: 0; animation: fadeInUp 0.7s ease-out 2.2s forwards; }
+    @keyframes gridIn { from { opacity: 0; } to { opacity: 0.9; } }
+    @keyframes revealName { from { width: 0px; } to { width: 620px; } }
+    @keyframes lightSweep {
+      0% { transform: translateX(60px); opacity: 0; }
+      20% { opacity: 1; }
+      80% { opacity: 1; }
+      100% { transform: translateX(480px); opacity: 0; }
+    }
+    @keyframes fadeInUp {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+  
+  </style>
+  <rect class="bg-card" x="1" y="1" width="1278" height="298" rx="8"/>
+  <rect x="2" y="2" width="1276" height="296" rx="7" fill="url(#pxGrid)" opacity="0.55"/>
+  
+    <rect x="10" y="10" width="4" height="4" fill="#E1141A"/>
+    <rect x="16" y="10" width="4" height="4" fill="#E1141A" opacity="0.5"/>
+    <rect x="10" y="16" width="4" height="4" fill="#E1141A" opacity="0.5"/>
+    <rect x="1266" y="10" width="4" height="4" fill="#E1141A"/>
+    <rect x="1260" y="10" width="4" height="4" fill="#E1141A" opacity="0.5"/>
+    <rect x="10" y="286" width="4" height="4" fill="#E1141A"/>
+    <rect x="1266" y="286" width="4" height="4" fill="#E1141A"/>
+  
+  
+    <g class="grid-appear">
+      <rect x="950" y="66" width="22" height="22" rx="2" fill="#F7C6BF" class="px-float" style="animation-delay: 0.0s; opacity: 0.65"/>
+      <rect x="984" y="66" width="22" height="22" rx="2" fill="#F08A80" class="px-float" style="animation-delay: 2.1s; opacity: 0.65"/>
+      <rect x="1052" y="66" width="22" height="22" rx="2" fill="#F1E2DD" class="px-float" style="animation-delay: 4.2s; opacity: 0.65"/>
+      <rect x="1120" y="66" width="22" height="22" rx="2" fill="#E1141A" class="px-float" style="animation-delay: 6.3s; opacity: 0.65"/>
+      <rect x="984" y="100" width="22" height="22" rx="2" fill="#E1141A" class="px-float" style="animation-delay: 8.4s; opacity: 0.65"/>
+      <rect x="1018" y="100" width="22" height="22" rx="2" fill="#F7C6BF" class="px-float" style="animation-delay: 0.0s; opacity: 0.65"/>
+      <rect x="1086" y="100" width="22" height="22" rx="2" fill="#F08A80" class="px-float" style="animation-delay: 2.1s; opacity: 0.65"/>
+      <rect x="1154" y="100" width="22" height="22" rx="2" fill="#9A0B10" class="px-float" style="animation-delay: 4.2s; opacity: 0.85"/>
+      <rect x="950" y="134" width="22" height="22" rx="2" fill="#F08A80" class="px-float" style="animation-delay: 6.3s; opacity: 0.65"/>
+      <rect x="1052" y="134" width="22" height="22" rx="2" fill="#9A0B10" class="px-float" style="animation-delay: 8.4s; opacity: 0.85"/>
+      <rect x="1086" y="134" width="22" height="22" rx="2" fill="#F7C6BF" class="px-float" style="animation-delay: 0.0s; opacity: 0.65"/>
+      <rect x="1120" y="134" width="22" height="22" rx="2" fill="#F08A80" class="px-float" style="animation-delay: 2.1s; opacity: 0.65"/>
+      <rect x="1018" y="168" width="22" height="22" rx="2" fill="#E1141A" class="px-float" style="animation-delay: 4.2s; opacity: 0.65"/>
+      <rect x="1052" y="168" width="22" height="22" rx="2" fill="#F7C6BF" class="px-float" style="animation-delay: 6.3s; opacity: 0.65"/>
+      <rect x="1154" y="168" width="22" height="22" rx="2" fill="#F08A80" class="px-float" style="animation-delay: 8.4s; opacity: 0.65"/>
+      <rect x="1188" y="168" width="22" height="22" rx="2" fill="#F1E2DD" class="px-float" style="animation-delay: 0.0s; opacity: 0.65"/>
+      <rect x="984" y="202" width="22" height="22" rx="2" fill="#F1E2DD" class="px-float" style="animation-delay: 2.1s; opacity: 0.65"/>
+      <rect x="1086" y="202" width="22" height="22" rx="2" fill="#E1141A" class="px-float" style="animation-delay: 4.2s; opacity: 0.65"/>
+      <rect x="1120" y="202" width="22" height="22" rx="2" fill="#9A0B10" class="px-float" style="animation-delay: 6.3s; opacity: 0.85"/>
+      <rect x="1188" y="202" width="22" height="22" rx="2" fill="#F7C6BF" class="px-float" style="animation-delay: 8.4s; opacity: 0.65"/>
+    </g>
+    <rect x="72" y="54" width="44" height="6" rx="1" fill="#E1141A"/>
+    <g clip-path="url(#nameRevealClip)">
+      <text x="72" y="140" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif" font-size="64" font-weight="800" letter-spacing="4" fill="#1E0B0C">NITHISH</text>
+    </g>
+    <rect class="sweep-bar" x="0" y="80" width="90" height="72" fill="url(#sweepGrad)"/>
+    <g class="fade-in-once">
+      <text x="74" y="188" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif" font-size="21" font-weight="600" fill="#1E0B0C">B.Tech Information Technology Student | Aspiring Software Developer</text>
+      <rect x="74" y="218" width="8" height="8" rx="1" fill="#E1141A"/>
+      <text x="92" y="226" font-family="'JetBrains Mono', 'Cascadia Code', 'Fira Code', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="14" font-weight="500" fill="#7A5E5A">Tamil Nadu, India</text>
+    </g>
+  
+</svg>

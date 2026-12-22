@@ -1,0 +1,94 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="276" viewBox="0 0 1280 276" role="img" aria-label="About NITHISH — B.Tech IT Student at Kongu Engineering College">
+  <title>About NITHISH — B.Tech IT Student at Kongu Engineering College</title>
+  <defs>
+    <pattern id="pxGrid" width="24" height="24" patternUnits="userSpaceOnUse">
+      <rect x="0" y="0" width="1" height="1" fill="#EAD3CC" opacity="0.65"/>
+    </pattern>
+    
+  </defs>
+  <style>
+    .bg-card { fill: #FBF3EC; stroke: #EAD3CC; stroke-width: 1.5; }
+    .px-pulse { animation: pxPulse 12s ease-in-out infinite; }
+    .px-float { animation: pxFloat 13s ease-in-out infinite; }
+    .cursor-blink { animation: blink 1.1s steps(2, start) infinite; }
+    @keyframes pxPulse { 0%, 100% { opacity: 0.45; } 50% { opacity: 0.95; } }
+    @keyframes pxFloat { 0%, 100% { transform: translateY(0px); } 50% { transform: translateY(-4px); } }
+    @keyframes blink { 0%, 49% { opacity: 1; } 50%, 100% { opacity: 0; } }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation: none !important;
+        transition: none !important;
+      }
+      .reveal-clip { width: 100% !important; opacity: 1 !important; }
+      .fade-in-once { opacity: 1 !important; transform: none !important; }
+    }
+    
+  </style>
+  <rect class="bg-card" x="1" y="1" width="1278" height="274" rx="8"/>
+  <rect x="2" y="2" width="1276" height="272" rx="7" fill="url(#pxGrid)" opacity="0.55"/>
+  
+    <rect x="10" y="10" width="4" height="4" fill="#E1141A"/>
+    <rect x="16" y="10" width="4" height="4" fill="#E1141A" opacity="0.5"/>
+    <rect x="10" y="16" width="4" height="4" fill="#E1141A" opacity="0.5"/>
+    <rect x="1266" y="10" width="4" height="4" fill="#E1141A"/>
+    <rect x="1260" y="10" width="4" height="4" fill="#E1141A" opacity="0.5"/>
+    <rect x="10" y="262" width="4" height="4" fill="#E1141A"/>
+    <rect x="1266" y="262" width="4" height="4" fill="#E1141A"/>
+  
+  
+    
+    <g>
+      <rect x="28" y="24" width="28" height="20" rx="2" fill="#F1E2DD" stroke="#EAD3CC" stroke-width="1"/>
+      <text x="42" y="38" text-anchor="middle" font-family="'JetBrains Mono', 'Cascadia Code', 'Fira Code', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" font-weight="700" fill="#E1141A">02</text>
+      <text x="66" y="38" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif" font-size="16" font-weight="700" fill="#1E0B0C" letter-spacing="0.4">ABOUT ME</text>
+      <text x="1252" y="38" text-anchor="end" font-family="'JetBrains Mono', 'Cascadia Code', 'Fira Code', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" fill="#7A5E5A">git log -n 6 --oneline</text>
+      <line x1="28" y1="54" x2="1252" y2="54" stroke="#EAD3CC" stroke-width="1"/>
+    </g>
+  
+    <text x="34" y="78" font-family="'JetBrains Mono', 'Cascadia Code', 'Fira Code', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12" fill="#7A5E5A">nithish@kec:~$ git log -n 6 --author="NITHISH" --oneline</text>
+    <rect x="444" y="67" width="7" height="13" fill="#E1141A" class="cursor-blink"/>
+    
+      <g>
+        <rect x="34" y="95" width="6" height="6" fill="#F08A80"/>
+        <text x="50" y="104" font-family="'JetBrains Mono', 'Cascadia Code', 'Fira Code', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="13" fill="#E1141A">a7f31c</text>
+        <text x="112" y="104" font-family="'JetBrains Mono', 'Cascadia Code', 'Fira Code', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="13" fill="#7A5E5A">HEAD -> main</text>
+        <text x="218" y="104" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif" font-size="14" fill="#1E0B0C">Third-year B.Tech IT student at Kongu Engineering College.</text>
+      </g>
+    
+      <g>
+        <rect x="34" y="121" width="6" height="6" fill="#E1141A"/>
+        <text x="50" y="130" font-family="'JetBrains Mono', 'Cascadia Code', 'Fira Code', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="13" fill="#E1141A">b29e04</text>
+        <text x="112" y="130" font-family="'JetBrains Mono', 'Cascadia Code', 'Fira Code', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="13" fill="#7A5E5A">HEAD~1</text>
+        <text x="218" y="130" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif" font-size="14" fill="#1E0B0C">Interested in software development and problem-solving.</text>
+      </g>
+    
+      <g>
+        <rect x="34" y="147" width="6" height="6" fill="#9A0B10"/>
+        <text x="50" y="156" font-family="'JetBrains Mono', 'Cascadia Code', 'Fira Code', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="13" fill="#E1141A">c4d812</text>
+        <text x="112" y="156" font-family="'JetBrains Mono', 'Cascadia Code', 'Fira Code', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="13" fill="#7A5E5A">HEAD~2</text>
+        <text x="218" y="156" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif" font-size="14" fill="#1E0B0C">Practising Data Structures and Algorithms in Java.</text>
+      </g>
+    
+      <g>
+        <rect x="34" y="173" width="6" height="6" fill="#F08A80"/>
+        <text x="50" y="182" font-family="'JetBrains Mono', 'Cascadia Code', 'Fira Code', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="13" fill="#E1141A">d91a50</text>
+        <text x="112" y="182" font-family="'JetBrains Mono', 'Cascadia Code', 'Fira Code', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="13" fill="#7A5E5A">HEAD~3</text>
+        <text x="218" y="182" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif" font-size="14" fill="#1E0B0C">Building projects with web, backend and database technologies.</text>
+      </g>
+    
+      <g>
+        <rect x="34" y="199" width="6" height="6" fill="#E1141A"/>
+        <text x="50" y="208" font-family="'JetBrains Mono', 'Cascadia Code', 'Fira Code', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="13" fill="#E1141A">e58c22</text>
+        <text x="112" y="208" font-family="'JetBrains Mono', 'Cascadia Code', 'Fira Code', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="13" fill="#7A5E5A">HEAD~4</text>
+        <text x="218" y="208" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif" font-size="14" fill="#1E0B0C">Improving my GitHub and LeetCode profiles.</text>
+      </g>
+    
+      <g>
+        <rect x="34" y="225" width="6" height="6" fill="#9A0B10"/>
+        <text x="50" y="234" font-family="'JetBrains Mono', 'Cascadia Code', 'Fira Code', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="13" fill="#E1141A">f03b91</text>
+        <text x="112" y="234" font-family="'JetBrains Mono', 'Cascadia Code', 'Fira Code', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="13" fill="#7A5E5A">HEAD~5</text>
+        <text x="218" y="234" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif" font-size="14" fill="#1E0B0C">Preparing for software development placements.</text>
+      </g>
+    
+  
+</svg>
