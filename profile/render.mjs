@@ -5,12 +5,10 @@ import { LATEST_PATH, SNAPSHOTS_PATH, readJsonSafe } from './data/provenance.mjs
 import { renderAboutCard, renderHeaderCard, renderTechStackCard } from './svg/sections-top.mjs';
 import { renderContributionsCard, renderGitHubStatsCard, renderLanguagesCard } from './svg/sections-stats.mjs';
 import {
-  renderAchievementsCard,
   renderFooterCard,
   renderLeetCodeCard,
   renderPlatformButtonCard,
-  renderProjectCard,
-  renderWorkingOnCard
+  renderProjectCard
 } from './svg/sections-bottom.mjs';
 
 const CONFIG_PATH = path.resolve('profile/config.json');
@@ -37,17 +35,17 @@ function buildReadme(config, data) {
   const projectCards = config.projects.map((p) => {
     const alt = `${p.title} — ${p.subtitle} (${p.technologies.join(', ')})`;
     return p.verified && p.url
-      ? linkedPictureTag(`project-${p.id}`, alt, p.url, '49%')
-      : pictureTag(`project-${p.id}`, `${alt} [Needs confirmation]`, '49%');
+      ? linkedPictureTag(`project-${p.id}`, alt, p.url, '48%')
+      : pictureTag(`project-${p.id}`, `${alt} [Needs confirmation]`, '48%');
   });
 
   const codingLinks = codingPlatforms
-    .map((p) => linkedPictureTag(`platform-${p.id}`, `${p.name} profile for ${p.handle || config.profile.displayName}`, p.url, '19%'))
-    .join('\n  ');
+    .map((p) => linkedPictureTag(`platform-${p.id}`, `${p.name} profile for ${p.handle || config.profile.displayName}`, p.url, '18.5%'))
+    .join('\n  &nbsp;\n  ');
 
   const dailyLinks = dailyPlatforms
-    .map((p) => linkedPictureTag(`platform-${p.id}`, `${p.name} profile for ${p.handle || config.profile.displayName}`, p.url, '24%'))
-    .join('\n  ');
+    .map((p) => linkedPictureTag(`platform-${p.id}`, `${p.name} profile for ${p.handle || config.profile.displayName}`, p.url, '23%'))
+    .join('\n  &nbsp;\n  ');
 
   const ghRange = data.github?.value?.rangeStart && data.github?.value?.rangeEnd
     ? `${data.github.value.rangeStart} to ${data.github.value.rangeEnd}`
@@ -57,7 +55,7 @@ function buildReadme(config, data) {
 
 <div align="center">
 
-${pictureTag('header', `${config.profile.displayName} — ${config.profile.role} (${config.profile.location})`)}
+${pictureTag('header', config.profile.displayName)}
 
 <br />
 
@@ -65,13 +63,14 @@ ${pictureTag('about', `About ${config.profile.displayName}: Third-year B.Tech IT
 
 <br />
 
-${pictureTag('tech-stack', 'Tech stack worked with and studied: Java, Python, C, C++, Web, Databases, Tools, Embedded/IoT, and CS fundamentals')}
+${pictureTag('tech-stack', 'Technical Skills: Java, Python, C, C++, Web, Databases, Tools, Embedded/IoT, and CS fundamentals')}
 
 <br />
 
 <p align="center">
-  ${pictureTag('github-stats', `GitHub statistics for ${config.profile.githubUsername} (${ghRange})`, '49%')}
-  ${pictureTag('languages', `Most used languages 100-square grid across ${config.profile.githubUsername} public own repositories`, '49%')}
+  ${pictureTag('github-stats', `GitHub statistics for ${config.profile.githubUsername} (${ghRange})`, '48.5%')}
+  &nbsp;
+  ${pictureTag('languages', `Most used languages 100-square grid across ${config.profile.githubUsername} public own repositories`, '48.5%')}
 </p>
 
 <br />
@@ -80,14 +79,19 @@ ${pictureTag('contributions', `GitHub contribution heatmap and streak (${ghRange
 
 <br />
 
-### Featured Projects
+### 07 · Featured Projects
+
+<br />
 
 <p align="center">
   ${projectCards[0]}
+  &nbsp;&nbsp;
   ${projectCards[1]}
 </p>
+
 <p align="center">
   ${projectCards[2]}
+  &nbsp;&nbsp;
   ${projectCards[3]}
 </p>
 
@@ -97,21 +101,19 @@ ${linkedPictureTag('leetcode', `LeetCode progress for NITHISH__SELVARAJ`, 'https
 
 <br />
 
-${pictureTag('achievements', 'Confirmed achievements, hackathon participation, certifications, and LeetCode 200 Days Badge 2026')}
+### 09 · Platforms — Coding & Professional
 
 <br />
-
-${pictureTag('working-on', 'Currently working on: Java DSA, LeetCode, CS fundamentals, placements, GitHub, and practical projects')}
-
-<br />
-
-### Coding & Professional Platforms
 
 <p align="center">
   ${codingLinks}
 </p>
 
+<br />
+
 ### Beyond Coding: Daily Consistency
+
+<br />
 
 <p align="center">
   ${dailyLinks}
@@ -163,8 +165,6 @@ async function main() {
       ['languages', renderLanguagesCard(data, palette)],
       ['contributions', renderContributionsCard(data, palette)],
       ['leetcode', renderLeetCodeCard(data, palette)],
-      ['achievements', renderAchievementsCard(config, palette)],
-      ['working-on', renderWorkingOnCard(config, palette)],
       ['footer', renderFooterCard(palette)]
     ];
 

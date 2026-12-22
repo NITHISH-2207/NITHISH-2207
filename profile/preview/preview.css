@@ -135,15 +135,16 @@ html[data-viewport="mobile"] .gh-readme {
   padding: 24px;
   display: flex;
   flex-direction: column;
-  gap: 14px;
+  gap: 18px;
 }
 
 html[data-viewport="mobile"] .gh-readme-body {
-  padding: 12px;
+  padding: 14px;
+  gap: 14px;
 }
 
 .section-heading {
-  margin: 8px 0 2px;
+  margin: 10px 0 4px;
   font-size: 15px;
   font-weight: 600;
   text-align: center;
@@ -159,7 +160,7 @@ html[data-viewport="mobile"] .gh-readme-body {
 .row-split {
   display: grid;
   grid-template-columns: repeat(2, 1fr);
-  gap: 12px;
+  gap: 16px;
 }
 
 .row-split img {

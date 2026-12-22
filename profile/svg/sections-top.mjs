@@ -2,79 +2,148 @@ import { MONO, SANS, esc, renderIconSvg, sectionHeader, svgShell } from './utils
 
 export function renderHeaderCard(config, palette) {
   const w = 1280;
-  const h = 300;
-  const { displayName, role, location } = config.profile;
+  const h = 236;
+  const { displayName } = config.profile;
 
-  // Subtle decorative background pixel cluster on right side
-  const bgPixels = [];
-  const pattern = [
-    [0,0,1],[1,0,2],[3,0,0],[5,0,3],
-    [1,1,3],[2,1,1],[4,1,2],[6,1,4],
-    [0,2,2],[3,2,4],[4,2,1],[5,2,2],
-    [2,3,3],[3,3,1],[6,3,2],[7,3,0],
-    [1,4,0],[4,4,3],[5,4,4],[7,4,1]
-  ];
-  pattern.forEach(([cx, cy, level], idx) => {
-    const x = 950 + cx * 34;
-    const y = 66 + cy * 34;
-    const delay = ((idx % 5) * 2.1).toFixed(1);
-    bgPixels.push(
-      `<rect x="${x}" y="${y}" width="22" height="22" rx="2" fill="${palette.pixels[level]}" class="px-float" style="animation-delay: ${delay}s; opacity: ${level === 4 ? 0.85 : 0.65}"/>`
-    );
+  // 5x7 pixel bitmap font for N, I, T, H, S
+  const FONT = {
+    N: [
+      '10001',
+      '11001',
+      '10101',
+      '10011',
+      '10001',
+      '10001',
+      '10001'
+    ],
+    I: [
+      '11111',
+      '00100',
+      '00100',
+      '00100',
+      '00100',
+      '00100',
+      '11111'
+    ],
+    T: [
+      '11111',
+      '00100',
+      '00100',
+      '00100',
+      '00100',
+      '00100',
+      '00100'
+    ],
+    H: [
+      '10001',
+      '10001',
+      '10001',
+      '11111',
+      '10001',
+      '10001',
+      '10001'
+    ],
+    S: [
+      '01111',
+      '10000',
+      '10000',
+      '01110',
+      '00001',
+      '00001',
+      '11110'
+    ]
+  };
+
+  const letters = displayName.toUpperCase().split('');
+  const letterCols = 5;
+  const letterRows = 7;
+  const letterGapCols = 2;
+  const totalCols = letters.length * letterCols + (letters.length - 1) * letterGapCols;
+
+  const cell = 18;
+  const gap = 4;
+  const pitch = cell + gap;
+
+  const gridW = totalCols * pitch - gap;
+  const gridH = letterRows * pitch - gap;
+  const startX = Math.round((w - gridW) / 2);
+  const startY = Math.round((h - gridH) / 2);
+
+  // Subtle heatmap-style background cells for the letter bounding grid
+  const bgCells = [];
+  for (let r = 0; r < letterRows; r++) {
+    for (let c = 0; c < totalCols; c++) {
+      const x = startX + c * pitch;
+      const y = startY + r * pitch;
+      bgCells.push(
+        `<rect x="${x}" y="${y}" width="${cell}" height="${cell}" rx="3" fill="${palette.surface}" stroke="${palette.border}" stroke-width="0.6" opacity="0.55"/>`
+      );
+    }
+  }
+
+  // Build active pixel squares for each letter
+  const activeSquares = [];
+  letters.forEach((ch, li) => {
+    const glyph = FONT[ch];
+    if (!glyph) return;
+    const baseCol = li * (letterCols + letterGapCols);
+
+    for (let r = 0; r < letterRows; r++) {
+      for (let c = 0; c < letterCols; c++) {
+        if (glyph[r][c] !== '1') continue;
+        const col = baseCol + c;
+        const x = startX + col * pitch;
+        const y = startY + r * pitch;
+
+        // Heatmap shades (levels 2, 3, 4) for depth while keeping high contrast
+        const shadeIdx = ((col + r) % 3 === 0) ? 4 : ((col * 3 + r) % 5 === 0 ? 2 : 3);
+        const fill = palette.pixels[shadeIdx];
+        const revealDelay = (0.08 + col * 0.028 + r * 0.012).toFixed(3);
+        const isGentleGlow = (col + r * 2) % 7 === 0;
+
+        if (isGentleGlow) {
+          const glowDelay = (2.1 + (col % 6) * 0.9).toFixed(2);
+          activeSquares.push(
+            `<rect class="px-sq px-sq-glow" x="${x}" y="${y}" width="${cell}" height="${cell}" rx="3" fill="${fill}" style="animation: sqReveal 0.35s ease-out ${revealDelay}s forwards, sqGlow 11s ease-in-out ${glowDelay}s infinite"/>`
+          );
+        } else {
+          activeSquares.push(
+            `<rect class="px-sq" x="${x}" y="${y}" width="${cell}" height="${cell}" rx="3" fill="${fill}" style="animation: sqReveal 0.35s ease-out ${revealDelay}s forwards"/>`
+          );
+        }
+      }
+    }
   });
 
-  const defs = `
-    <clipPath id="nameRevealClip">
-      <rect class="reveal-clip" x="72" y="74" width="0" height="88"/>
-    </clipPath>
-    <linearGradient id="sweepGrad" x1="0%" y1="0%" x2="100%" y2="0%">
-      <stop offset="0%" stop-color="${palette.bg}" stop-opacity="0"/>
-      <stop offset="50%" stop-color="${palette.pixels[4]}" stop-opacity="0.35"/>
-      <stop offset="100%" stop-color="${palette.bg}" stop-opacity="0"/>
-    </linearGradient>
-  `;
-
   const styles = `
-    .grid-appear { animation: gridIn 0.8s ease-out forwards; }
-    .reveal-clip { animation: revealName 1.2s steps(14, end) 0.4s forwards; }
-    .sweep-bar { animation: lightSweep 1.1s ease-in-out 1.6s forwards; opacity: 0; }
-    .fade-in-once { opacity: 0; animation: fadeInUp 0.7s ease-out 2.2s forwards; }
-    @keyframes gridIn { from { opacity: 0; } to { opacity: 0.9; } }
-    @keyframes revealName { from { width: 0px; } to { width: 620px; } }
-    @keyframes lightSweep {
-      0% { transform: translateX(60px); opacity: 0; }
-      20% { opacity: 1; }
-      80% { opacity: 1; }
-      100% { transform: translateX(480px); opacity: 0; }
+    .px-sq { opacity: 0; }
+    @keyframes sqReveal {
+      from { opacity: 0; transform: scale(0.85); }
+      to { opacity: 1; transform: scale(1); }
     }
-    @keyframes fadeInUp {
-      from { opacity: 0; transform: translateY(6px); }
-      to { opacity: 1; transform: translateY(0); }
+    @keyframes sqGlow {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.72; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .px-sq, .px-sq-glow {
+        opacity: 1 !important;
+        animation: none !important;
+        transform: none !important;
+      }
     }
   `;
 
   const body = `
-    <g class="grid-appear">
-      ${bgPixels.join('\n      ')}
-    </g>
-    <rect x="72" y="54" width="44" height="6" rx="1" fill="${palette.accent}"/>
-    <g clip-path="url(#nameRevealClip)">
-      <text x="72" y="140" font-family="${SANS}" font-size="64" font-weight="800" letter-spacing="4" fill="${palette.text}">${esc(displayName)}</text>
-    </g>
-    <rect class="sweep-bar" x="0" y="80" width="90" height="72" fill="url(#sweepGrad)"/>
-    <g class="fade-in-once">
-      <text x="74" y="188" font-family="${SANS}" font-size="21" font-weight="600" fill="${palette.text}">${esc(role)}</text>
-      <rect x="74" y="218" width="8" height="8" rx="1" fill="${palette.accent}"/>
-      <text x="92" y="226" font-family="${MONO}" font-size="14" font-weight="500" fill="${palette.muted}">${esc(location)}</text>
-    </g>
+    <g>${bgCells.join('')}</g>
+    <g>${activeSquares.join('')}</g>
   `;
 
   return svgShell({
     width: w,
     height: h,
-    title: `${displayName} — ${role} (${location})`,
+    title: displayName,
     palette,
-    defs,
     styles,
     body
   });
@@ -82,11 +151,11 @@ export function renderHeaderCard(config, palette) {
 
 export function renderAboutCard(config, palette) {
   const w = 1280;
-  const h = 276;
+  const h = 286;
   const hashes = ['a7f31c', 'b29e04', 'c4d812', 'd91a50', 'e58c22', 'f03b91'];
 
   const rows = config.about.map((line, i) => {
-    const y = 104 + i * 26;
+    const y = 112 + i * 26;
     const hash = hashes[i % hashes.length];
     return `
       <g>
@@ -100,8 +169,8 @@ export function renderAboutCard(config, palette) {
 
   const body = `
     ${sectionHeader('02', 'ABOUT ME', 'git log -n 6 --oneline', palette, w)}
-    <text x="34" y="78" font-family="${MONO}" font-size="12" fill="${palette.muted}">nithish@kec:~$ git log -n 6 --author="NITHISH" --oneline</text>
-    <rect x="444" y="67" width="7" height="13" fill="${palette.accent}" class="cursor-blink"/>
+    <text x="34" y="84" font-family="${MONO}" font-size="12" fill="${palette.muted}">nithish@kec:~$ git log -n 6 --author="NITHISH" --oneline</text>
+    <rect x="444" y="73" width="7" height="13" fill="${palette.accent}" class="cursor-blink"/>
     ${rows.join('')}
   `;
 
@@ -116,20 +185,20 @@ export function renderAboutCard(config, palette) {
 
 export function renderTechStackCard(config, palette) {
   const w = 1280;
-  const h = 420;
+  const h = 434;
   const categories = config.techStack;
 
   const blocks = categories.map((cat, idx) => {
     const col = idx % 2;
     const row = Math.floor(idx / 2);
     const bx = 28 + col * 620;
-    const by = 72 + row * 110;
+    const by = 76 + row * 112;
     const bw = 604;
-    const bh = 96;
+    const bh = 98;
 
     // Layout pills inside the category box
     let px = bx + 16;
-    let py = by + 42;
+    let py = by + 44;
     const pills = cat.items.map((item, itemIdx) => {
       const hasIcon = Boolean(renderIconSvg(item, 0, 0, 14, palette.text));
       const textWidth = item.length * 7.6;
@@ -167,14 +236,14 @@ export function renderTechStackCard(config, palette) {
   });
 
   const body = `
-    ${sectionHeader('03', 'TECH STACK', 'worked with & studied', palette, w)}
+    ${sectionHeader('03', 'TECHNICAL SKILLS', 'worked with & studied', palette, w)}
     ${blocks.join('')}
   `;
 
   return svgShell({
     width: w,
     height: h,
-    title: 'Tech Stack — Languages, Web, Databases, Tools, Embedded/IoT, CS Fundamentals',
+    title: 'Technical Skills — Languages, Web, Databases, Tools, Embedded/IoT, CS Fundamentals',
     palette,
     body
   });

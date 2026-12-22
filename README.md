@@ -5,7 +5,7 @@
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="profile/cards/header-dark.svg" />
   <source media="(prefers-color-scheme: light)" srcset="profile/cards/header-light.svg" />
-  <img alt="NITHISH — B.Tech Information Technology Student | Aspiring Software Developer (Tamil Nadu, India)" src="profile/cards/header-light.svg" width="100%" />
+  <img alt="NITHISH" src="profile/cards/header-light.svg" width="100%" />
 </picture>
 
 <br />
@@ -21,7 +21,7 @@
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="profile/cards/tech-stack-dark.svg" />
   <source media="(prefers-color-scheme: light)" srcset="profile/cards/tech-stack-light.svg" />
-  <img alt="Tech stack worked with and studied: Java, Python, C, C++, Web, Databases, Tools, Embedded/IoT, and CS fundamentals" src="profile/cards/tech-stack-light.svg" width="100%" />
+  <img alt="Technical Skills: Java, Python, C, C++, Web, Databases, Tools, Embedded/IoT, and CS fundamentals" src="profile/cards/tech-stack-light.svg" width="100%" />
 </picture>
 
 <br />
@@ -30,12 +30,13 @@
   <picture>
   <source media="(prefers-color-scheme: dark)" srcset="profile/cards/github-stats-dark.svg" />
   <source media="(prefers-color-scheme: light)" srcset="profile/cards/github-stats-light.svg" />
-  <img alt="GitHub statistics for NITHISH-2207 (2025-12-21 to 2026-12-22)" src="profile/cards/github-stats-light.svg" width="49%" />
+  <img alt="GitHub statistics for NITHISH-2207 (2025-12-21 to 2026-12-22)" src="profile/cards/github-stats-light.svg" width="48.5%" />
 </picture>
+  &nbsp;
   <picture>
   <source media="(prefers-color-scheme: dark)" srcset="profile/cards/languages-dark.svg" />
   <source media="(prefers-color-scheme: light)" srcset="profile/cards/languages-light.svg" />
-  <img alt="Most used languages 100-square grid across NITHISH-2207 public own repositories" src="profile/cards/languages-light.svg" width="49%" />
+  <img alt="Most used languages 100-square grid across NITHISH-2207 public own repositories" src="profile/cards/languages-light.svg" width="48.5%" />
 </picture>
 </p>
 
@@ -49,30 +50,35 @@
 
 <br />
 
-### Featured Projects
+### 07 · Featured Projects
+
+<br />
 
 <p align="center">
   <a href="https://github.com/NITHISH-2207/NiyamGraph" target="_blank" rel="noopener noreferrer"><picture>
   <source media="(prefers-color-scheme: dark)" srcset="profile/cards/project-niyamgraph-dark.svg" />
   <source media="(prefers-color-scheme: light)" srcset="profile/cards/project-niyamgraph-light.svg" />
-  <img alt="NiyamGraph — Rule-Aware Approval & Compliance Intelligence Platform (React, TypeScript, FastAPI, PostgreSQL)" src="profile/cards/project-niyamgraph-light.svg" width="49%" />
+  <img alt="NiyamGraph — Rule-Aware Approval & Compliance Intelligence Platform (React, TypeScript, FastAPI, PostgreSQL)" src="profile/cards/project-niyamgraph-light.svg" width="48%" />
 </picture></a>
+  &nbsp;&nbsp;
   <a href="https://github.com/NITHISH-2207/SETU" target="_blank" rel="noopener noreferrer"><picture>
   <source media="(prefers-color-scheme: dark)" srcset="profile/cards/project-setu-dark.svg" />
   <source media="(prefers-color-scheme: light)" srcset="profile/cards/project-setu-light.svg" />
-  <img alt="SETU — SIH 2026 Civic & Disaster Response Platform (React, Vite, Tailwind CSS)" src="profile/cards/project-setu-light.svg" width="49%" />
+  <img alt="SETU — SIH 2026 Civic & Disaster Response Platform (React, Vite, Tailwind CSS)" src="profile/cards/project-setu-light.svg" width="48%" />
 </picture></a>
 </p>
+
 <p align="center">
   <a href="https://github.com/NITHISH-2207/HomeTalent" target="_blank" rel="noopener noreferrer"><picture>
   <source media="(prefers-color-scheme: dark)" srcset="profile/cards/project-hometalent-dark.svg" />
   <source media="(prefers-color-scheme: light)" srcset="profile/cards/project-hometalent-light.svg" />
-  <img alt="HomeTalent — Hyperlocal Skill Marketplace (MERN) (MongoDB, Express.js, React, Node.js, JWT, REST APIs)" src="profile/cards/project-hometalent-light.svg" width="49%" />
+  <img alt="HomeTalent — Hyperlocal Skill Marketplace (MERN) (MongoDB, Express.js, React, Node.js, JWT, REST APIs)" src="profile/cards/project-hometalent-light.svg" width="48%" />
 </picture></a>
+  &nbsp;&nbsp;
   <a href="https://github.com/NITHISH-2207/ANTI_SPOOFING_SYSTEM" target="_blank" rel="noopener noreferrer"><picture>
   <source media="(prefers-color-scheme: dark)" srcset="profile/cards/project-anti-spoofing-dark.svg" />
   <source media="(prefers-color-scheme: light)" srcset="profile/cards/project-anti-spoofing-light.svg" />
-  <img alt="Anti Spoofing — AI-Powered Exam Proctoring & Face Anti-Spoofing (Python, Streamlit, OpenCV, DeepFace, YOLOv8)" src="profile/cards/project-anti-spoofing-light.svg" width="49%" />
+  <img alt="Anti Spoofing — AI-Powered Exam Proctoring & Face Anti-Spoofing (Python, Streamlit, OpenCV, DeepFace, YOLOv8)" src="profile/cards/project-anti-spoofing-light.svg" width="48%" />
 </picture></a>
 </p>
 
@@ -86,64 +92,59 @@
 
 <br />
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="profile/cards/achievements-dark.svg" />
-  <source media="(prefers-color-scheme: light)" srcset="profile/cards/achievements-light.svg" />
-  <img alt="Confirmed achievements, hackathon participation, certifications, and LeetCode 200 Days Badge 2026" src="profile/cards/achievements-light.svg" width="100%" />
-</picture>
+### 09 · Platforms — Coding & Professional
 
 <br />
-
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="profile/cards/working-on-dark.svg" />
-  <source media="(prefers-color-scheme: light)" srcset="profile/cards/working-on-light.svg" />
-  <img alt="Currently working on: Java DSA, LeetCode, CS fundamentals, placements, GitHub, and practical projects" src="profile/cards/working-on-light.svg" width="100%" />
-</picture>
-
-<br />
-
-### Coding & Professional Platforms
 
 <p align="center">
   <a href="https://github.com/NITHISH-2207" target="_blank" rel="noopener noreferrer"><picture>
   <source media="(prefers-color-scheme: dark)" srcset="profile/cards/platform-github-dark.svg" />
   <source media="(prefers-color-scheme: light)" srcset="profile/cards/platform-github-light.svg" />
-  <img alt="GitHub profile for NITHISH-2207" src="profile/cards/platform-github-light.svg" width="19%" />
+  <img alt="GitHub profile for NITHISH-2207" src="profile/cards/platform-github-light.svg" width="18.5%" />
 </picture></a>
+  &nbsp;
   <a href="https://leetcode.com/u/NITHISH__SELVARAJ/" target="_blank" rel="noopener noreferrer"><picture>
   <source media="(prefers-color-scheme: dark)" srcset="profile/cards/platform-leetcode-dark.svg" />
   <source media="(prefers-color-scheme: light)" srcset="profile/cards/platform-leetcode-light.svg" />
-  <img alt="LeetCode profile for NITHISH__SELVARAJ" src="profile/cards/platform-leetcode-light.svg" width="19%" />
+  <img alt="LeetCode profile for NITHISH__SELVARAJ" src="profile/cards/platform-leetcode-light.svg" width="18.5%" />
 </picture></a>
+  &nbsp;
   <a href="https://www.geeksforgeeks.org/profile/nithish22" target="_blank" rel="noopener noreferrer"><picture>
   <source media="(prefers-color-scheme: dark)" srcset="profile/cards/platform-geeksforgeeks-dark.svg" />
   <source media="(prefers-color-scheme: light)" srcset="profile/cards/platform-geeksforgeeks-light.svg" />
-  <img alt="GeeksforGeeks profile for nithish22" src="profile/cards/platform-geeksforgeeks-light.svg" width="19%" />
+  <img alt="GeeksforGeeks profile for nithish22" src="profile/cards/platform-geeksforgeeks-light.svg" width="18.5%" />
 </picture></a>
+  &nbsp;
   <a href="https://codolio.com/profile/NITHISH_S" target="_blank" rel="noopener noreferrer"><picture>
   <source media="(prefers-color-scheme: dark)" srcset="profile/cards/platform-codolio-dark.svg" />
   <source media="(prefers-color-scheme: light)" srcset="profile/cards/platform-codolio-light.svg" />
-  <img alt="Codolio profile for NITHISH_S" src="profile/cards/platform-codolio-light.svg" width="19%" />
+  <img alt="Codolio profile for NITHISH_S" src="profile/cards/platform-codolio-light.svg" width="18.5%" />
 </picture></a>
+  &nbsp;
   <a href="https://www.linkedin.com/in/nithish2203/" target="_blank" rel="noopener noreferrer"><picture>
   <source media="(prefers-color-scheme: dark)" srcset="profile/cards/platform-linkedin-dark.svg" />
   <source media="(prefers-color-scheme: light)" srcset="profile/cards/platform-linkedin-light.svg" />
-  <img alt="LinkedIn profile for nithish2203" src="profile/cards/platform-linkedin-light.svg" width="19%" />
+  <img alt="LinkedIn profile for nithish2203" src="profile/cards/platform-linkedin-light.svg" width="18.5%" />
 </picture></a>
 </p>
 
+<br />
+
 ### Beyond Coding: Daily Consistency
+
+<br />
 
 <p align="center">
   <a href="https://www.duolingo.com/profile/NITHISH22" target="_blank" rel="noopener noreferrer"><picture>
   <source media="(prefers-color-scheme: dark)" srcset="profile/cards/platform-duolingo-dark.svg" />
   <source media="(prefers-color-scheme: light)" srcset="profile/cards/platform-duolingo-light.svg" />
-  <img alt="Duolingo profile for NITHISH22" src="profile/cards/platform-duolingo-light.svg" width="24%" />
+  <img alt="Duolingo profile for NITHISH22" src="profile/cards/platform-duolingo-light.svg" width="23%" />
 </picture></a>
+  &nbsp;
   <a href="https://rngdle.com/u/dolphin_" target="_blank" rel="noopener noreferrer"><picture>
   <source media="(prefers-color-scheme: dark)" srcset="profile/cards/platform-rngdle-dark.svg" />
   <source media="(prefers-color-scheme: light)" srcset="profile/cards/platform-rngdle-light.svg" />
-  <img alt="RNGdle profile for dolphin_" src="profile/cards/platform-rngdle-light.svg" width="24%" />
+  <img alt="RNGdle profile for dolphin_" src="profile/cards/platform-rngdle-light.svg" width="23%" />
 </picture></a>
 </p>
 

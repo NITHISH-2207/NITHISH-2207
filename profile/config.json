@@ -106,61 +106,6 @@
       "verified": true
     }
   ],
-  "achievements": [
-    {
-      "type": "win",
-      "label": "First Prize: Centre of Excellence Data Science Hackathon (8-hour event)",
-      "url": ""
-    },
-    {
-      "type": "win",
-      "label": "Second Prize: KEC Project Expo",
-      "url": ""
-    },
-    {
-      "type": "finalist",
-      "label": "Semifinalist: Build Bharat Hackathon, NIT Delhi",
-      "url": ""
-    },
-    {
-      "type": "participant",
-      "label": "Participant: IIT Madras VISA Hackathon",
-      "url": ""
-    },
-    {
-      "type": "participant",
-      "label": "Participant: Smart India Hackathon 2026 (SETU)",
-      "url": ""
-    },
-    {
-      "type": "participant",
-      "label": "Participant: Hackathon at Ramaiah Institute, Bangalore",
-      "url": ""
-    },
-    {
-      "type": "cert",
-      "label": "NPTEL: Demystifying Networks (54%)",
-      "url": ""
-    },
-    {
-      "type": "cert",
-      "label": "One-credit course: Cyber Threats",
-      "url": ""
-    },
-    {
-      "type": "badge",
-      "label": "LeetCode: 200 Days Badge 2026",
-      "url": "https://leetcode.com/u/NITHISH__SELVARAJ/"
-    }
-  ],
-  "workingOn": [
-    "Improving Java DSA problem-solving",
-    "Practising LeetCode consistently",
-    "Strengthening DBMS, OS and Computer Networks",
-    "Preparing for software development placements",
-    "Improving my GitHub profile",
-    "Building and maintaining practical projects"
-  ],
   "platforms": {
     "coding": [
       {

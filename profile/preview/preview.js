@@ -63,7 +63,7 @@ function renderPreview() {
   full('contributions', 'Contribution Activity and Streak');
 
   // 07 Featured Projects (2x2)
-  heading('Featured Projects');
+  heading('07 · Featured Projects');
   const projGrid = document.createElement('div');
   projGrid.className = 'row-split';
   for (const p of cachedConfig.projects) {
@@ -71,13 +71,11 @@ function renderPreview() {
   }
   readmeBody.appendChild(projGrid);
 
-  // 08-10
+  // 08
   full('leetcode', 'LeetCode Progress', 'https://leetcode.com/u/NITHISH__SELVARAJ/');
-  full('achievements', 'Achievements and Certifications');
-  full('working-on', 'Currently Working On');
 
-  // 11 Platforms
-  heading('Coding & Professional Platforms');
+  // 09 Platforms
+  heading('09 · Platforms — Coding & Professional');
   const codingRow = document.createElement('div');
   codingRow.className = 'row-platforms-5';
   for (const p of cachedConfig.platforms.coding.filter((x) => x.name && x.url)) {
@@ -93,7 +91,7 @@ function renderPreview() {
   }
   readmeBody.appendChild(dailyRow);
 
-  // 12 Footer
+  // 10 Footer
   full('footer', 'Terminal Footer');
 }
 
