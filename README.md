@@ -58,6 +58,7 @@
 <p align="center">
   <a href="https://www.duolingo.com/profile/NITHISH22"><picture><source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="profile/cards/platform-duolingo-mobile-dark.svg" /><source media="(max-width: 600px)" srcset="profile/cards/platform-duolingo-mobile-light.svg" /><source media="(prefers-color-scheme: dark)" srcset="profile/cards/platform-duolingo-dark.svg" /><source media="(prefers-color-scheme: light)" srcset="profile/cards/platform-duolingo-light.svg" /><img alt="Duolingo profile for NITHISH22" src="profile/cards/platform-duolingo-light.svg" width="24%" /></picture></a>
   &nbsp;
+  <a href="https://rngdle.com/u/dolphin_"><picture><source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="profile/cards/platform-rngdle-mobile-dark.svg" /><source media="(max-width: 600px)" srcset="profile/cards/platform-rngdle-mobile-light.svg" /><source media="(prefers-color-scheme: dark)" srcset="profile/cards/platform-rngdle-dark.svg" /><source media="(prefers-color-scheme: light)" srcset="profile/cards/platform-rngdle-light.svg" /><img alt="RNGdle profile for dolphin_" src="profile/cards/platform-rngdle-light.svg" width="24%" /></picture></a>
 </p>
 
 <br />
