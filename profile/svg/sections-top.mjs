@@ -104,11 +104,11 @@ export function renderHeaderCard(config, palette) {
         if (isGentleGlow) {
           const glowDelay = (2.1 + (col % 6) * 0.9).toFixed(2);
           activeSquares.push(
-            `<rect class="px-sq px-sq-glow" x="${x}" y="${y}" width="${cell}" height="${cell}" rx="3" fill="${fill}" style="animation: sqReveal 0.35s ease-out ${revealDelay}s forwards, sqGlow 11s ease-in-out ${glowDelay}s infinite"/>`
+            `<rect class="px-sq px-sq-glow" x="${x}" y="${y}" width="${cell}" height="${cell}" rx="3" fill="${fill}" style="animation: sqReveal 0.35s ease-out ${revealDelay}s both, sqGlow 11s ease-in-out ${glowDelay}s infinite"/>`
           );
         } else {
           activeSquares.push(
-            `<rect class="px-sq" x="${x}" y="${y}" width="${cell}" height="${cell}" rx="3" fill="${fill}" style="animation: sqReveal 0.35s ease-out ${revealDelay}s forwards"/>`
+            `<rect class="px-sq" x="${x}" y="${y}" width="${cell}" height="${cell}" rx="3" fill="${fill}" style="animation: sqReveal 0.35s ease-out ${revealDelay}s both"/>`
           );
         }
       }
@@ -116,7 +116,7 @@ export function renderHeaderCard(config, palette) {
   });
 
   const styles = `
-    .px-sq { opacity: 0; }
+    .px-sq { opacity: 1; }
     @keyframes sqReveal {
       from { opacity: 0; transform: scale(0.85); }
       to { opacity: 1; transform: scale(1); }
