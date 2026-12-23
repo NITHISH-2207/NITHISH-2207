@@ -5,36 +5,36 @@ export function renderHeaderCard(config, palette, { mobile = false } = {}) {
   const h = mobile ? 54 : 124;
   const { displayName } = config.profile;
 
-  // Bold 7-row block font with 2-cell-wide strokes
+  // Original thin 1-cell-wide 5x7 pixel font with clear diagonal in N
   const FONT = {
-    N: ['110011', '111011', '111111', '110111', '110011', '110011', '110011'],
-    I: ['1111', '0110', '0110', '0110', '0110', '0110', '1111'],
-    T: ['111111', '111111', '001100', '001100', '001100', '001100', '001100'],
-    H: ['110011', '110011', '111111', '111111', '110011', '110011', '110011'],
-    S: ['01111', '11000', '11000', '01110', '00011', '00011', '11110']
+    N: ['10001', '11001', '10101', '10011', '10001', '10001', '10001'],
+    I: ['11111', '00100', '00100', '00100', '00100', '00100', '11111'],
+    T: ['11111', '00100', '00100', '00100', '00100', '00100', '00100'],
+    H: ['10001', '10001', '10001', '11111', '10001', '10001', '10001'],
+    S: ['01111', '10000', '10000', '01110', '00001', '00001', '11110']
   };
 
   const letters = displayName.toUpperCase().split('');
+  const letterCols = 5;
   const letterGapCols = 2;
-  const totalCols = mobile ? 51 : 53;
+  const nameCols = letters.length * letterCols + (letters.length - 1) * letterGapCols; // 47 cols
+  const totalCols = mobile ? 49 : 53;
   const rows = 7;
 
-  // Build 7xN boolean grid of letter cells
   const letterGrid = Array.from({ length: rows }, () => Array(totalCols).fill(false));
-  let curCol = mobile ? 1 : 2;
+  let curCol = Math.floor((totalCols - nameCols) / 2);
 
   letters.forEach((ch, idx) => {
     const glyph = FONT[ch];
     if (!glyph) return;
-    const widthCols = glyph[0].length;
     for (let r = 0; r < rows; r++) {
-      for (let c = 0; c < widthCols; c++) {
+      for (let c = 0; c < letterCols; c++) {
         if (glyph[r][c] === '1' && curCol + c < totalCols) {
           letterGrid[r][curCol + c] = true;
         }
       }
     }
-    curCol += widthCols + (idx < letters.length - 1 ? letterGapCols : 0);
+    curCol += letterCols + (idx < letters.length - 1 ? letterGapCols : 0);
   });
 
   const isNearLetter = (r, c) => {
@@ -68,15 +68,15 @@ export function renderHeaderCard(config, palette, { mobile = false } = {}) {
       const rx = mobile ? 1.5 : 2.5;
 
       if (letterGrid[r][c]) {
+        const delay = (c * 0.03).toFixed(3);
         letterRects.push(
-          `<rect class="px-letter" x="${x}" y="${y}" width="${cell}" height="${cell}" rx="${rx}" fill="${palette.pixels[4]}"/>`
+          `<rect class="px-wave" x="${x}" y="${y}" width="${cell}" height="${cell}" rx="${rx}" fill="${palette.pixels[4]}" style="animation: greenWave 0.75s ease-out ${delay}s backwards"/>`
         );
       } else {
-        // Keep cells next to letters faint; sprinkle a few subtle green cells elsewhere
         const near = isNearLetter(r, c);
         const hash = (r * 31 + c * 17) % 29;
         let fill = palette.pixels[0];
-        let opacity = near ? '0.45' : '0.85';
+        const opacity = near ? '0.45' : '0.85';
         if (!near) {
           if (palette.bg === '#161b22') {
             if (hash === 3) fill = palette.pixels[2];
@@ -93,18 +93,16 @@ export function renderHeaderCard(config, palette, { mobile = false } = {}) {
   }
 
   const styles = `
-    .px-letter {
-      opacity: 1;
-      animation: fadeInName 3s ease-out both;
-    }
-    @keyframes fadeInName {
-      from { opacity: 0.15; }
-      to { opacity: 1; }
+    @keyframes greenWave {
+      0% { fill: ${palette.pixels[1]}; }
+      40% { fill: ${palette.pixels[2]}; }
+      75% { fill: ${palette.pixels[3]}; }
+      100% { fill: ${palette.pixels[4]}; }
     }
     @media (prefers-reduced-motion: reduce) {
-      .px-letter {
+      .px-wave {
         animation: none !important;
-        opacity: 1 !important;
+        fill: ${palette.pixels[4]} !important;
       }
     }
   `;

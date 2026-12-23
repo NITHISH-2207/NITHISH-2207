@@ -12,14 +12,15 @@ let currentViewport = 'desktop';
 let cachedConfig = null;
 let cachedLatest = null;
 
-function cardSrc(name) {
+function cardSrc(name, forceDark = false) {
   const mobileSuffix = currentViewport === 'mobile' ? '-mobile' : '';
-  return `/profile/cards/${name}${mobileSuffix}-${currentTheme}.svg`;
+  const theme = forceDark ? 'dark' : currentTheme;
+  return `/profile/cards/${name}${mobileSuffix}-${theme}.svg`;
 }
 
-function imgNode(name, alt, href = null) {
+function imgNode(name, alt, href = null, forceDark = false) {
   const img = document.createElement('img');
-  img.src = cardSrc(name);
+  img.src = cardSrc(name, forceDark);
   img.alt = alt;
   img.style.width = '100%';
   img.style.height = 'auto';
@@ -33,61 +34,65 @@ function imgNode(name, alt, href = null) {
   return a;
 }
 
+function linkRow(items) {
+  const p = document.createElement('p');
+  p.style.textAlign = 'center';
+  p.style.margin = '0';
+  p.style.fontSize = '13.5px';
+  p.style.lineHeight = '1.6';
+  items.forEach((item, idx) => {
+    const a = document.createElement('a');
+    a.href = item.url;
+    a.target = '_blank';
+    a.rel = 'noopener noreferrer';
+    a.textContent = item.label;
+    a.style.color = 'var(--accent)';
+    a.style.textDecoration = 'none';
+    a.style.fontWeight = '600';
+    p.appendChild(a);
+    if (idx < items.length - 1) {
+      p.appendChild(document.createTextNode(' · '));
+    }
+  });
+  return p;
+}
+
 function renderPreview() {
   if (!cachedConfig) return;
   readmeBody.innerHTML = '';
 
-  const full = (name, alt, href = null) => {
+  const full = (name, alt, href = null, forceDark = false) => {
     const div = document.createElement('div');
     div.className = 'row-full';
-    div.appendChild(imgNode(name, alt, href));
+    div.appendChild(imgNode(name, alt, href, forceDark));
     readmeBody.appendChild(div);
   };
 
-  // Header (leads straight into 01 About Me)
   full('header', cachedConfig.profile.displayName);
-
-  // 01-05
   full('about', '01 About Me');
   full('tech-stack', '02 Technical Skills');
   full('github-stats', '03 GitHub Statistics and Most Used Languages');
   full('contributions', '04 Contribution Activity and Streak');
-  full('leetcode-stats', '05 LeetCode Activity, Heatmap and Badges', 'https://leetcode.com/u/NITHISH__SELVARAJ/');
+  full('leetcode-stats', '05 LeetCode Activity, Heatmap and Badges', 'https://leetcode.com/u/NITHISH__SELVARAJ/', true);
 
-  // 06 Featured Projects
-  full('section-projects', '06 Featured Projects');
-  const projGrid = document.createElement('div');
-  projGrid.className = 'row-split';
-  for (const p of cachedConfig.projects) {
-    projGrid.appendChild(imgNode(`project-${p.id}`, `${p.title} — ${p.subtitle}`, p.verified ? p.url : null));
-  }
-  readmeBody.appendChild(projGrid);
+  full('projects', '06 Featured Projects');
+  readmeBody.appendChild(
+    linkRow(
+      cachedConfig.projects
+        .filter((p) => p.verified && p.url)
+        .map((p) => ({ label: p.title, url: p.url }))
+    )
+  );
 
-  // 07 Platforms
-  full('section-platforms', '07 Platforms');
-  const codingRow = document.createElement('div');
-  codingRow.className = 'row-platforms-5';
-  for (const p of cachedConfig.platforms.coding.filter((x) => x.name && x.url)) {
-    codingRow.appendChild(imgNode(`platform-${p.id}`, p.name, p.url));
-  }
-  readmeBody.appendChild(codingRow);
+  full('platforms', '07 Platforms');
+  const allPlatforms = [
+    ...cachedConfig.platforms.coding.filter((x) => x.name && x.url),
+    ...cachedConfig.platforms.daily.filter((x) => x.name && x.url)
+  ];
+  readmeBody.appendChild(linkRow(allPlatforms.map((p) => ({ label: p.name, url: p.url }))));
 
-  const dailyRow = document.createElement('div');
-  dailyRow.className = 'row-platforms-auto';
-  for (const p of cachedConfig.platforms.daily.filter((x) => x.name && x.url)) {
-    dailyRow.appendChild(imgNode(`platform-${p.id}`, p.name, p.url));
-  }
-  readmeBody.appendChild(dailyRow);
-
-  // Footer + clickable Portfolio link
   const portfolioUrl = cachedConfig.platforms.coding.find((x) => x.id === 'portfolio')?.url || 'https://nithishsportfolio.vercel.app';
-  full('footer', 'Terminal Footer', portfolioUrl);
-  const footLink = document.createElement('p');
-  footLink.style.textAlign = 'center';
-  footLink.style.margin = '0';
-  footLink.style.fontSize = '13px';
-  footLink.innerHTML = `Portfolio: <a href="${portfolioUrl}" target="_blank" rel="noopener noreferrer" style="color: var(--accent); font-weight: 600;">nithishsportfolio.vercel.app</a>`;
-  readmeBody.appendChild(footLink);
+  full('footer', 'Terminal Footer', portfolioUrl, true);
 }
 
 function setTheme(theme) {

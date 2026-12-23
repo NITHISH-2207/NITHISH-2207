@@ -1,6 +1,7 @@
 import fs from 'node:fs/promises';
 import path from 'node:path';
 import sharp from 'sharp';
+import { parseLeetCodeComment } from './data/leetcode-comment.mjs';
 
 const CARDS_DIR = path.resolve('profile/cards');
 const README_PATH = path.resolve('README.md');
@@ -10,6 +11,11 @@ async function main() {
   const warnings = [];
 
   const readme = await fs.readFile(README_PATH, 'utf8');
+
+  const lcComment = parseLeetCodeComment(readme);
+  if (!lcComment.valid) {
+    errors.push(`LEETCODE_DATA comment invalid: ${lcComment.warning}`);
+  }
 
   if (/\bSAMPLE\b/i.test(readme)) {
     errors.push('README.md contains the word SAMPLE');

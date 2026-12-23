@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-23T04:15:39.958Z",
+  "generatedAt": "2026-12-23T04:28:39.432Z",
   "github": {
     "platform": "GitHub",
     "profileUrl": "https://github.com/NITHISH-2207",
@@ -1864,48 +1864,48 @@
       "languages": [
         {
           "name": "JavaScript",
-          "bytes": 2673856,
-          "percent": 47.9,
-          "squares": 48
+          "bytes": 1805859,
+          "percent": 42.9,
+          "squares": 43
         },
         {
           "name": "Python",
-          "bytes": 956849,
-          "percent": 17.1,
-          "squares": 17
+          "bytes": 806775,
+          "percent": 19.2,
+          "squares": 19
         },
         {
           "name": "HTML",
-          "bytes": 845777,
-          "percent": 15.1,
-          "squares": 15
+          "bytes": 795784,
+          "percent": 18.9,
+          "squares": 19
         },
         {
           "name": "TypeScript",
           "bytes": 654712,
-          "percent": 11.7,
-          "squares": 12
+          "percent": 15.6,
+          "squares": 16
         },
         {
           "name": "CSS",
-          "bytes": 233671,
-          "percent": 4.2,
-          "squares": 4
-        },
-        {
-          "name": "PHP",
-          "bytes": 173756,
-          "percent": 3.1,
+          "bytes": 125662,
+          "percent": 3,
           "squares": 3
         },
         {
+          "name": "Java",
+          "bytes": 7651,
+          "percent": 0.2,
+          "squares": 0
+        },
+        {
           "name": "Other",
-          "bytes": 47319,
-          "percent": 0.8,
-          "squares": 1
+          "bytes": 11497,
+          "percent": 0.3,
+          "squares": 0
         }
       ],
-      "totalLanguageBytes": 5585940,
+      "totalLanguageBytes": 4207940,
       "projectMeta": {
         "niyamgraph": {
           "stars": 0,
@@ -1931,8 +1931,8 @@
     },
     "date": "2026-12-23",
     "status": "Verified",
-    "freshness": "live",
-    "error": null
+    "freshness": "cached",
+    "error": "HTTP 403 for https://api.github.com/users/NITHISH-2207"
   },
   "leetcode": {
     "platform": "LeetCode",
@@ -1981,6 +1981,7 @@
       "streakPeriod": "2025-12-24 to 2026-12-23",
       "totalActiveDays": 211,
       "activeDaysPeriod": "2025-12-24 to 2026-12-23",
+      "todayCount": 2,
       "calendarDays": [
         {
           "date": "2025-12-24",

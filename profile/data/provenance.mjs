@@ -3,7 +3,6 @@ import path from 'node:path';
 
 export const CACHE_PATH = path.resolve('profile/data/cache.json');
 export const LATEST_PATH = path.resolve('profile/data/latest.json');
-export const MANUAL_STATS_PATH = path.resolve('profile/manual-stats.json');
 
 export function todayIso() {
   return new Date().toISOString().slice(0, 10);

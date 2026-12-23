@@ -1,0 +1,127 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="420" height="908" viewBox="0 0 420 908" role="img" aria-label="06 Featured Projects — NiyamGraph, SETU, HomeTalent, Anti Spoofing">
+  <title>06 Featured Projects — NiyamGraph, SETU, HomeTalent, Anti Spoofing</title>
+  <defs>
+    
+  </defs>
+  <style>
+    .bg-card { fill: #161b22; stroke: #1f3a2c; stroke-width: 1.5; }
+    .px-pulse { animation: pxPulse 12s ease-in-out infinite; }
+    .cursor-blink { animation: blink 1.1s steps(2, start) infinite; }
+    @keyframes pxPulse { 0%, 100% { opacity: 0.65; } 50% { opacity: 1; } }
+    @keyframes blink { 0%, 49% { opacity: 1; } 50%, 100% { opacity: 0; } }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation: none !important;
+        transition: none !important;
+      }
+    }
+    
+  </style>
+  <rect class="bg-card" x="1" y="1" width="418" height="906" rx="8"/>
+  
+    
+    <g>
+      <rect x="20" y="20" width="32" height="24" rx="4" fill="#0d1117" stroke="#1f3a2c" stroke-width="1"/>
+      <text x="36" y="36" text-anchor="middle" font-family="'JetBrains Mono', 'Cascadia Code', 'Fira Code', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12" font-weight="700" fill="#56d364">06</text>
+      <text x="64" y="37" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif" font-size="17" font-weight="700" fill="#39d353" letter-spacing="0.3">FEATURED PROJECTS</text>
+      
+      <line x1="20" y1="54" x2="400" y2="54" stroke="#1f3a2c" stroke-width="1"/>
+    </g>
+  
+    
+      <g>
+        <rect x="20" y="72" width="380" height="180" rx="6" fill="#0d1117" stroke="#1f3a2c" stroke-width="1"/>
+        <text x="34" y="98" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif" font-size="16" font-weight="700" fill="#39d353">NiyamGraph</text>
+        <text x="386" y="98" text-anchor="end" font-family="'JetBrains Mono', 'Cascadia Code', 'Fira Code', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12" fill="#56d364">NiyamGraph ↗</text>
+        <text x="34" y="118" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif" font-size="12.5" font-weight="600" fill="#8b949e">Rule-Aware Approval &amp; Compliance Intell…</text>
+        <text x="34" y="142" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif" font-size="14" fill="#e6edf3">Approval and compliance workflows with</text><text x="34" y="162" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif" font-size="14" fill="#e6edf3">rule-aware decision support and recorded</text><text x="34" y="182" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif" font-size="14" fill="#e6edf3">authority decisions.</text>
+        
+        <rect x="34" y="200" width="53" height="22" rx="4" fill="#161b22" stroke="#1f3a2c" stroke-width="1"/>
+        <text x="42" y="215" font-family="'JetBrains Mono', 'Cascadia Code', 'Fira Code', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12" font-weight="600" fill="#e6edf3">React</text>
+      
+        <rect x="93" y="200" width="90" height="22" rx="4" fill="#161b22" stroke="#1f3a2c" stroke-width="1"/>
+        <text x="101" y="215" font-family="'JetBrains Mono', 'Cascadia Code', 'Fira Code', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12" font-weight="600" fill="#e6edf3">TypeScript</text>
+      
+        <rect x="189" y="200" width="68" height="22" rx="4" fill="#161b22" stroke="#1f3a2c" stroke-width="1"/>
+        <text x="197" y="215" font-family="'JetBrains Mono', 'Cascadia Code', 'Fira Code', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12" font-weight="600" fill="#e6edf3">FastAPI</text>
+      
+        <rect x="263" y="200" width="90" height="22" rx="4" fill="#161b22" stroke="#1f3a2c" stroke-width="1"/>
+        <text x="271" y="215" font-family="'JetBrains Mono', 'Cascadia Code', 'Fira Code', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12" font-weight="600" fill="#e6edf3">PostgreSQL</text>
+      
+        <text x="34" y="240" font-family="'JetBrains Mono', 'Cascadia Code', 'Fira Code', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12" fill="#8b949e">Updated 2026-11-06</text>
+      </g>
+    
+      <g>
+        <rect x="20" y="266" width="380" height="180" rx="6" fill="#0d1117" stroke="#1f3a2c" stroke-width="1"/>
+        <text x="34" y="292" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif" font-size="16" font-weight="700" fill="#39d353">SETU</text>
+        <text x="386" y="292" text-anchor="end" font-family="'JetBrains Mono', 'Cascadia Code', 'Fira Code', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12" fill="#56d364">SETU ↗</text>
+        <text x="34" y="312" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif" font-size="12.5" font-weight="600" fill="#8b949e">SIH 2026 Civic &amp; Disaster Response Plat…</text>
+        <text x="34" y="336" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif" font-size="14" fill="#e6edf3">Disaster-management and citizen-response</text><text x="34" y="356" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif" font-size="14" fill="#e6edf3">platform for a Smart India Hackathon 2026</text><text x="34" y="376" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif" font-size="14" fill="#e6edf3">problem statement.</text>
+        
+        <rect x="34" y="394" width="53" height="22" rx="4" fill="#161b22" stroke="#1f3a2c" stroke-width="1"/>
+        <text x="42" y="409" font-family="'JetBrains Mono', 'Cascadia Code', 'Fira Code', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12" font-weight="600" fill="#e6edf3">React</text>
+      
+        <rect x="93" y="394" width="46" height="22" rx="4" fill="#161b22" stroke="#1f3a2c" stroke-width="1"/>
+        <text x="101" y="409" font-family="'JetBrains Mono', 'Cascadia Code', 'Fira Code', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12" font-weight="600" fill="#e6edf3">Vite</text>
+      
+        <rect x="145" y="394" width="105" height="22" rx="4" fill="#161b22" stroke="#1f3a2c" stroke-width="1"/>
+        <text x="153" y="409" font-family="'JetBrains Mono', 'Cascadia Code', 'Fira Code', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12" font-weight="600" fill="#e6edf3">Tailwind CSS</text>
+      
+        <text x="34" y="434" font-family="'JetBrains Mono', 'Cascadia Code', 'Fira Code', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12" fill="#8b949e">Updated 2026-09-07</text>
+      </g>
+    
+      <g>
+        <rect x="20" y="460" width="380" height="206" rx="6" fill="#0d1117" stroke="#1f3a2c" stroke-width="1"/>
+        <text x="34" y="486" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif" font-size="16" font-weight="700" fill="#39d353">HomeTalent</text>
+        <text x="386" y="486" text-anchor="end" font-family="'JetBrains Mono', 'Cascadia Code', 'Fira Code', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12" fill="#56d364">HomeTalent ↗</text>
+        <text x="34" y="506" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif" font-size="12.5" font-weight="600" fill="#8b949e">Hyperlocal Skill Marketplace (MERN)</text>
+        <text x="34" y="530" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif" font-size="14" fill="#e6edf3">MERN-based hyperlocal skill marketplace</text><text x="34" y="550" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif" font-size="14" fill="#e6edf3">connecting customers with local service</text><text x="34" y="570" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif" font-size="14" fill="#e6edf3">providers, dual-role auth, and bookings.</text>
+        
+        <rect x="34" y="588" width="68" height="22" rx="4" fill="#161b22" stroke="#1f3a2c" stroke-width="1"/>
+        <text x="42" y="603" font-family="'JetBrains Mono', 'Cascadia Code', 'Fira Code', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12" font-weight="600" fill="#e6edf3">MongoDB</text>
+      
+        <rect x="108" y="588" width="90" height="22" rx="4" fill="#161b22" stroke="#1f3a2c" stroke-width="1"/>
+        <text x="116" y="603" font-family="'JetBrains Mono', 'Cascadia Code', 'Fira Code', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12" font-weight="600" fill="#e6edf3">Express.js</text>
+      
+        <rect x="204" y="588" width="53" height="22" rx="4" fill="#161b22" stroke="#1f3a2c" stroke-width="1"/>
+        <text x="212" y="603" font-family="'JetBrains Mono', 'Cascadia Code', 'Fira Code', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12" font-weight="600" fill="#e6edf3">React</text>
+      
+        <rect x="263" y="588" width="68" height="22" rx="4" fill="#161b22" stroke="#1f3a2c" stroke-width="1"/>
+        <text x="271" y="603" font-family="'JetBrains Mono', 'Cascadia Code', 'Fira Code', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12" font-weight="600" fill="#e6edf3">Node.js</text>
+      
+        <rect x="337" y="588" width="38" height="22" rx="4" fill="#161b22" stroke="#1f3a2c" stroke-width="1"/>
+        <text x="345" y="603" font-family="'JetBrains Mono', 'Cascadia Code', 'Fira Code', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12" font-weight="600" fill="#e6edf3">JWT</text>
+      
+        <rect x="34" y="614" width="83" height="22" rx="4" fill="#161b22" stroke="#1f3a2c" stroke-width="1"/>
+        <text x="42" y="629" font-family="'JetBrains Mono', 'Cascadia Code', 'Fira Code', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12" font-weight="600" fill="#e6edf3">REST APIs</text>
+      
+        <text x="34" y="654" font-family="'JetBrains Mono', 'Cascadia Code', 'Fira Code', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12" fill="#8b949e">Updated 2026-06-26</text>
+      </g>
+    
+      <g>
+        <rect x="20" y="680" width="380" height="206" rx="6" fill="#0d1117" stroke="#1f3a2c" stroke-width="1"/>
+        <text x="34" y="706" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif" font-size="16" font-weight="700" fill="#39d353">Anti Spoofing</text>
+        <text x="386" y="706" text-anchor="end" font-family="'JetBrains Mono', 'Cascadia Code', 'Fira Code', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12" fill="#56d364">ANTI_SPOOFING_SYS… ↗</text>
+        <text x="34" y="726" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif" font-size="12.5" font-weight="600" fill="#8b949e">AI-Powered Exam Proctoring &amp; Face Anti-…</text>
+        <text x="34" y="750" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif" font-size="14" fill="#e6edf3">Face anti-spoofing and online exam</text><text x="34" y="770" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif" font-size="14" fill="#e6edf3">proctoring system with dual-camera</text><text x="34" y="790" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif" font-size="14" fill="#e6edf3">monitoring and real-time alerts.</text>
+        
+        <rect x="34" y="808" width="60" height="22" rx="4" fill="#161b22" stroke="#1f3a2c" stroke-width="1"/>
+        <text x="42" y="823" font-family="'JetBrains Mono', 'Cascadia Code', 'Fira Code', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12" font-weight="600" fill="#e6edf3">Python</text>
+      
+        <rect x="100" y="808" width="83" height="22" rx="4" fill="#161b22" stroke="#1f3a2c" stroke-width="1"/>
+        <text x="108" y="823" font-family="'JetBrains Mono', 'Cascadia Code', 'Fira Code', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12" font-weight="600" fill="#e6edf3">Streamlit</text>
+      
+        <rect x="189" y="808" width="60" height="22" rx="4" fill="#161b22" stroke="#1f3a2c" stroke-width="1"/>
+        <text x="197" y="823" font-family="'JetBrains Mono', 'Cascadia Code', 'Fira Code', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12" font-weight="600" fill="#e6edf3">OpenCV</text>
+      
+        <rect x="255" y="808" width="75" height="22" rx="4" fill="#161b22" stroke="#1f3a2c" stroke-width="1"/>
+        <text x="263" y="823" font-family="'JetBrains Mono', 'Cascadia Code', 'Fira Code', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12" font-weight="600" fill="#e6edf3">DeepFace</text>
+      
+        <rect x="34" y="834" width="60" height="22" rx="4" fill="#161b22" stroke="#1f3a2c" stroke-width="1"/>
+        <text x="42" y="849" font-family="'JetBrains Mono', 'Cascadia Code', 'Fira Code', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12" font-weight="600" fill="#e6edf3">YOLOv8</text>
+      
+        <text x="34" y="874" font-family="'JetBrains Mono', 'Cascadia Code', 'Fira Code', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12" fill="#8b949e">Updated 2026-01-22</text>
+      </g>
+    
+  
+</svg>

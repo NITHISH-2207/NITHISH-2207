@@ -1,62 +1,91 @@
 import fs from 'node:fs/promises';
 import path from 'node:path';
 import sharp from 'sharp';
-import { LATEST_PATH, MANUAL_STATS_PATH, readJsonSafe } from './data/provenance.mjs';
+import {
+  DEFAULT_LEETCODE_DATA,
+  formatLeetCodeComment,
+  readLeetCodeComment
+} from './data/leetcode-comment.mjs';
+import { LATEST_PATH, readJsonSafe } from './data/provenance.mjs';
 import { renderAboutCard, renderHeaderCard, renderTechStackCard } from './svg/sections-top.mjs';
 import { renderContributionsCard, renderGitHubAndLanguagesCard } from './svg/sections-stats.mjs';
 import {
   renderFooterCard,
   renderLeetCodeCard,
-  renderPlatformButtonCard,
-  renderProjectCard,
-  renderSectionBannerCard
+  renderPlatformsBoxCard,
+  renderProjectsBoxCard
 } from './svg/sections-bottom.mjs';
 
 const CONFIG_PATH = path.resolve('profile/config.json');
 const CARDS_DIR = path.resolve('profile/cards');
 const README_PATH = path.resolve('README.md');
 
-function responsivePictureTag(name, alt, widthAttr = '100%') {
+function responsivePictureTag(name, alt, { forceDark = false } = {}) {
+  const lightSrc = forceDark ? `profile/cards/${name}-dark.svg` : `profile/cards/${name}-light.svg`;
+  const lightMob = forceDark ? `profile/cards/${name}-mobile-dark.svg` : `profile/cards/${name}-mobile-light.svg`;
   return `<picture>
   <source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="profile/cards/${name}-mobile-dark.svg" />
-  <source media="(max-width: 600px)" srcset="profile/cards/${name}-mobile-light.svg" />
+  <source media="(max-width: 600px)" srcset="${lightMob}" />
   <source media="(prefers-color-scheme: dark)" srcset="profile/cards/${name}-dark.svg" />
-  <source media="(prefers-color-scheme: light)" srcset="profile/cards/${name}-light.svg" />
-  <img alt="${alt}" src="profile/cards/${name}-light.svg" width="${widthAttr}" />
+  <source media="(prefers-color-scheme: light)" srcset="${lightSrc}" />
+  <img alt="${alt}" src="${lightSrc}" width="100%" />
 </picture>`;
 }
 
-function linkedPictureTag(name, alt, href, widthAttr = '100%') {
-  if (!href) return responsivePictureTag(name, alt, widthAttr);
-  return `<a href="${href}" target="_blank" rel="noopener noreferrer">${responsivePictureTag(name, alt, widthAttr)}</a>`;
+function linkedPictureTag(name, alt, href, opts = {}) {
+  if (!href) return responsivePictureTag(name, alt, opts);
+  return `<a href="${href}" target="_blank" rel="noopener noreferrer">${responsivePictureTag(name, alt, opts)}</a>`;
 }
 
-function buildReadme(config, data) {
+function resolveLeetCodeCommentData(commentRes, data) {
+  const existing = commentRes?.valid ? commentRes.data : { ...DEFAULT_LEETCODE_DATA };
+  if (existing.override === true) {
+    return existing;
+  }
+  const lc = data?.leetcode;
+  if (lc?.freshness === 'live' && lc?.value) {
+    const v = lc.value;
+    return {
+      override: false,
+      date: lc.date || existing.date,
+      solved: v.totalSolved ?? existing.solved,
+      easy: v.easy ?? existing.easy,
+      medium: v.medium ?? existing.medium,
+      hard: v.hard ?? existing.hard,
+      rating: v.contestRating ?? existing.rating,
+      submissions: v.submissions ?? existing.submissions,
+      activeDays: v.totalActiveDays ?? existing.activeDays,
+      maxStreak: v.streak ?? existing.maxStreak,
+      today: v.todayCount !== undefined ? v.todayCount : existing.today
+    };
+  }
+  return existing;
+}
+
+function buildReadme(config, data, lcCommentData) {
   const codingPlatforms = config.platforms.coding.filter((p) => p.name && p.url);
   const dailyPlatforms = config.platforms.daily.filter((p) => p.name && p.url);
+  const portfolioUrl = codingPlatforms.find((p) => p.id === 'portfolio')?.url || 'https://nithishsportfolio.vercel.app';
 
-  const projectCards = config.projects.map((p) => {
-    const alt = `${p.title} — ${p.subtitle} (${p.technologies.join(', ')})`;
-    return p.verified && p.url
-      ? linkedPictureTag(`project-${p.id}`, alt, p.url, '48%')
-      : responsivePictureTag(`project-${p.id}`, `${alt} [Needs confirmation]`, '48%');
-  });
+  const projectLinks = config.projects
+    .filter((p) => p.verified && p.url)
+    .map((p) => `[${p.title}](${p.url})`)
+    .join(' · ');
 
   const codingLinks = codingPlatforms
-    .map((p) => linkedPictureTag(`platform-${p.id}`, `${p.name} profile for ${p.handle || config.profile.displayName}`, p.url, '24%'))
-    .join('\n  &nbsp;\n  ');
+    .map((p) => `[${p.name}](${p.url})`)
+    .join(' · ');
 
   const dailyLinks = dailyPlatforms
-    .map((p) => linkedPictureTag(`platform-${p.id}`, `${p.name} profile for ${p.handle || config.profile.displayName}`, p.url, '24%'))
-    .join('\n  &nbsp;\n  ');
+    .map((p) => `[${p.name}](${p.url})`)
+    .join(' · ');
 
   const ghRange = data.github?.value?.rangeStart && data.github?.value?.rangeEnd
     ? `${data.github.value.rangeStart} to ${data.github.value.rangeEnd}`
     : 'last 12 months';
 
-  const portfolioUrl = codingPlatforms.find((p) => p.id === 'portfolio')?.url || 'https://nithishsportfolio.vercel.app';
-
-  return `<!-- Generated by profile/render.mjs — edit profile/config.json, not this file directly -->
+  return `<!-- Generated by profile/render.mjs — edit profile/config.json or LEETCODE_DATA below -->
+${formatLeetCodeComment(lcCommentData)}
 
 <div align="center">
 
@@ -80,49 +109,23 @@ ${responsivePictureTag('contributions', `04 Contribution Activity and Streak (${
 
 <br />
 
-${linkedPictureTag('leetcode-stats', '05 LeetCode Activity, Heatmap and Badges for NITHISH__SELVARAJ', 'https://leetcode.com/u/NITHISH__SELVARAJ/')}
+${linkedPictureTag('leetcode-stats', '05 LeetCode Activity, Heatmap and Badges for NITHISH__SELVARAJ', 'https://leetcode.com/u/NITHISH__SELVARAJ/', { forceDark: true })}
 
 <br />
 
-${responsivePictureTag('section-projects', '06 Featured Projects')}
+${responsivePictureTag('projects', '06 Featured Projects: NiyamGraph, SETU, HomeTalent, Anti Spoofing')}
+
+${projectLinks}
 
 <br />
 
-<p align="center">
-  ${projectCards[0]}
-  &nbsp;&nbsp;
-  ${projectCards[1]}
-</p>
+${responsivePictureTag('platforms', '07 Platforms: Coding & Professional and Beyond Coding')}
 
-<p align="center">
-  ${projectCards[2]}
-  &nbsp;&nbsp;
-  ${projectCards[3]}
-</p>
+${codingLinks} · ${dailyLinks}
 
 <br />
 
-${responsivePictureTag('section-platforms', '07 Platforms — Coding & Professional, and Beyond Coding')}
-
-<br />
-
-<p align="center">
-  ${codingLinks}
-</p>
-
-<br />
-
-<p align="center">
-  ${dailyLinks}
-</p>
-
-<br />
-
-${linkedPictureTag('footer', 'Terminal footer: nithish@github:~$ echo Thanks for visiting — Portfolio', portfolioUrl)}
-
-<p align="center">
-  Portfolio: <a href="${portfolioUrl}" target="_blank" rel="noopener noreferrer">nithishsportfolio.vercel.app</a>
-</p>
+${linkedPictureTag('footer', 'Terminal footer: Thanks for visiting — nithishsportfolio.vercel.app', portfolioUrl, { forceDark: true })}
 
 </div>
 `;
@@ -139,12 +142,28 @@ async function writeAndVerifySvg(fileName, svgContent) {
 
 async function main() {
   const config = await readJsonSafe(CONFIG_PATH);
+  const commentRes = await readLeetCodeComment();
   let data = await readJsonSafe(LATEST_PATH, null);
+
   if (!data) {
-    const manual = await readJsonSafe(MANUAL_STATS_PATH, {});
+    const lc = commentRes.valid ? commentRes.data : DEFAULT_LEETCODE_DATA;
     data = {
       github: { status: 'Unavailable', freshness: 'unavailable', value: {} },
-      leetcode: { status: 'Manual', freshness: 'manual', date: manual.lastVerified || 'Manual', value: {} },
+      leetcode: {
+        status: 'Fallback',
+        freshness: 'manual',
+        date: lc.date,
+        value: {
+          totalSolved: lc.solved,
+          easy: lc.easy,
+          medium: lc.medium,
+          hard: lc.hard,
+          contestRating: lc.rating,
+          submissions: lc.submissions,
+          totalActiveDays: lc.activeDays,
+          streak: lc.maxStreak
+        }
+      },
       platforms: {}
     };
   }
@@ -155,6 +174,7 @@ async function main() {
 
   for (const themeKey of ['light', 'dark']) {
     const palette = config.theme[themeKey];
+    const darkPalette = config.theme.dark;
 
     for (const mobile of [false, true]) {
       const suffix = mobile ? `-mobile-${themeKey}.svg` : `-${themeKey}.svg`;
@@ -166,24 +186,14 @@ async function main() {
         ['tech-stack', renderTechStackCard(config, palette, opts)],
         ['github-stats', renderGitHubAndLanguagesCard(data, palette, opts)],
         ['contributions', renderContributionsCard(data, palette, opts)],
-        ['leetcode-stats', renderLeetCodeCard(data, palette, opts)],
-        ['section-projects', renderSectionBannerCard('06', 'FEATURED PROJECTS', 'verified repositories', palette, opts)],
-        ['section-platforms', renderSectionBannerCard('07', 'PLATFORMS', 'coding & daily consistency', palette, opts)],
-        ['footer', renderFooterCard(palette, opts)]
+        ['projects', renderProjectsBoxCard(config, data.github?.value?.projectMeta, palette, opts)],
+        ['platforms', renderPlatformsBoxCard(config, data.platforms, palette, opts)]
       ];
 
-      for (const project of config.projects) {
-        const meta = data.github?.value?.projectMeta?.[project.id] || null;
-        pairs.push([`project-${project.id}`, renderProjectCard(project, meta, palette, opts)]);
-      }
-
-      const activePlatforms = [
-        ...config.platforms.coding.filter((p) => p.name && p.url),
-        ...config.platforms.daily.filter((p) => p.name && p.url)
-      ];
-      for (const plat of activePlatforms) {
-        const statusRec = data.platforms?.[plat.id] || null;
-        pairs.push([`platform-${plat.id}`, renderPlatformButtonCard(plat, statusRec, palette, opts)]);
+      // LeetCode and Footer are always dark in both GitHub themes
+      if (themeKey === 'dark') {
+        pairs.push(['leetcode-stats', renderLeetCodeCard(data, darkPalette, opts)]);
+        pairs.push(['footer', renderFooterCard(darkPalette, opts)]);
       }
 
       for (const [name, svg] of pairs) {
@@ -196,7 +206,7 @@ async function main() {
 
   await Promise.all(tasks);
 
-  // Remove stale SVGs no longer generated
+  // Remove stale SVGs
   const existing = await fs.readdir(CARDS_DIR);
   for (const file of existing) {
     if (file.endsWith('.svg') && !generatedFiles.has(file)) {
@@ -204,7 +214,8 @@ async function main() {
     }
   }
 
-  const readme = buildReadme(config, data);
+  const lcCommentData = resolveLeetCodeCommentData(commentRes, data);
+  const readme = buildReadme(config, data, lcCommentData);
   await fs.writeFile(README_PATH, readme, 'utf8');
 
   console.log(`Rendered and verified ${generatedFiles.size} SVG cards in profile/cards/ and updated README.md.`);

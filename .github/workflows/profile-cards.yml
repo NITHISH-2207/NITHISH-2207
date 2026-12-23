@@ -8,8 +8,8 @@ on:
     branches:
       - main
     paths:
+      - 'README.md'
       - 'profile/config.json'
-      - 'profile/manual-stats.json'
       - 'profile/fetch.mjs'
       - 'profile/render.mjs'
       - 'profile/data/**'

@@ -25,7 +25,7 @@ function parseSubmissionCalendar(rawCal) {
   }
 
   const byDate = new Map(entries.map((e) => [e.date, e.count]));
-  const end = new Date(todayIso() + 'T00:00:00Z');
+  const end = new Date(todayIstIso() + 'T00:00:00Z');
   const start = new Date(end);
   start.setUTCDate(start.getUTCDate() - 364);
 
@@ -46,26 +46,23 @@ function parseSubmissionCalendar(rawCal) {
   };
 }
 
-function buildManualRecord(manualStats, cached, error = null) {
+function buildCommentRecord(lcData, cached, error = null) {
   const lcPlatformUrl = 'https://leetcode.com/u/NITHISH__SELVARAJ/';
   const cachedVal = cached?.value || {};
-  let calendarDays = Array.isArray(cachedVal.calendarDays) ? cachedVal.calendarDays.map((d) => ({ ...d })) : null;
+  const calendarDays = Array.isArray(cachedVal.calendarDays)
+    ? cachedVal.calendarDays.map((d) => ({ ...d }))
+    : null;
 
-  // Only when useManualOverride is true, update today's IST cell if todaySubmissions is provided
-  if (
-    manualStats.useManualOverride === true &&
-    typeof manualStats.todaySubmissions === 'number' &&
-    calendarDays
-  ) {
-    const todayIst = todayIstIso();
-    const idx = calendarDays.findIndex((d) => d.date === todayIst);
+  // `today` updates only the heatmap cell for that date (IST). Never invent other days.
+  if (lcData.override === true && typeof lcData.today === 'number' && calendarDays) {
+    const targetDate = lcData.date || todayIstIso();
+    const idx = calendarDays.findIndex((d) => d.date === targetDate);
     if (idx !== -1) {
-      calendarDays[idx].count = manualStats.todaySubmissions;
-      calendarDays[idx].level = countToLevel(manualStats.todaySubmissions);
+      calendarDays[idx].count = lcData.today;
+      calendarDays[idx].level = countToLevel(lcData.today);
     }
   }
 
-  const verifiedDate = manualStats.lastVerified || 'Unknown date';
   const defaultBadges = cachedVal.badges || [
     { name: '200 Days Badge 2026', date: '2026-12-12' },
     { name: '100 Days Badge 2026', date: '2026-07-29' },
@@ -76,45 +73,47 @@ function buildManualRecord(manualStats, cached, error = null) {
   return makeRecord({
     platform: 'LeetCode',
     profileUrl: lcPlatformUrl,
-    method: manualStats.useManualOverride ? 'Manual override (profile/manual-stats.json)' : 'Manual fallback (profile/manual-stats.json)',
-    date: verifiedDate,
-    status: 'Manual',
+    method: lcData.override ? 'Manual override (README LEETCODE_DATA)' : 'Fallback (README LEETCODE_DATA)',
+    date: lcData.date,
+    status: lcData.override ? 'Manual override' : 'Cached / Manual',
     freshness: 'manual',
     error,
     value: {
-      totalSolved: manualStats.leetcodeSolved,
+      totalSolved: lcData.solved,
       totalQuestions: cachedVal.totalQuestions ?? null,
-      easy: manualStats.leetcodeEasy,
+      easy: lcData.easy,
       easyTotal: cachedVal.easyTotal ?? null,
-      medium: manualStats.leetcodeMedium,
+      medium: lcData.medium,
       mediumTotal: cachedVal.mediumTotal ?? null,
-      hard: manualStats.leetcodeHard,
+      hard: lcData.hard,
       hardTotal: cachedVal.hardTotal ?? null,
-      submissions: manualStats.leetcodeSubmissions,
+      submissions: lcData.submissions,
       submissionsPeriod: cachedVal.submissionsPeriod || 'Past 12 months',
       ranking: cachedVal.ranking ?? null,
-      contestRating: manualStats.leetcodeRating,
+      contestRating: lcData.rating,
       contestGlobalRanking: cachedVal.contestGlobalRanking ?? null,
       attendedContests: cachedVal.attendedContests ?? null,
       badgeCount: defaultBadges.length,
       badges: defaultBadges,
       mostRecentBadge: defaultBadges[0]?.name || null,
-      streak: manualStats.leetcodeMaxStreak,
+      streak: lcData.maxStreak,
       streakPeriod: cachedVal.streakPeriod || 'Past 12 months',
-      totalActiveDays: manualStats.leetcodeActiveDays,
+      totalActiveDays: lcData.activeDays,
       activeDaysPeriod: cachedVal.activeDaysPeriod || 'Past 12 months',
+      todayCount: lcData.today,
       calendarDays
     }
   });
 }
 
-export async function fetchLeetCodeData(config, cached, manualStats, { forceFail = false } = {}) {
+export async function fetchLeetCodeData(config, cached, commentRes, { forceFail = false } = {}) {
   const lcPlatform = config.platforms.coding.find((p) => p.id === 'leetcode');
   const username = lcPlatform?.handle || 'NITHISH__SELVARAJ';
   const profileUrl = lcPlatform?.url || `https://leetcode.com/u/${username}/`;
+  const lcComment = commentRes?.valid ? commentRes.data : null;
 
-  if (manualStats?.useManualOverride === true) {
-    return buildManualRecord(manualStats, cached, null);
+  if (lcComment?.override === true) {
+    return buildCommentRecord(lcComment, cached, null);
   }
 
   const query = `
@@ -201,12 +200,14 @@ export async function fetchLeetCodeData(config, cached, manualStats, { forceFail
 
     const cal = parseSubmissionCalendar(user.userCalendar?.submissionCalendar);
     const periodLabel = cal.rangeStart && cal.rangeEnd ? `${cal.rangeStart} to ${cal.rangeEnd}` : 'Past 12 months';
+    const todayIst = todayIstIso();
+    const todayEntry = cal.calendarDays?.find((d) => d.date === todayIst);
 
     return makeRecord({
       platform: 'LeetCode',
       profileUrl,
       method: 'LeetCode GraphQL API (unofficial)',
-      date: todayIso(),
+      date: todayIst,
       status: 'Verified',
       freshness: 'live',
       value: {
@@ -231,6 +232,7 @@ export async function fetchLeetCodeData(config, cached, manualStats, { forceFail
         streakPeriod: periodLabel,
         totalActiveDays: user.userCalendar?.totalActiveDays ?? null,
         activeDaysPeriod: periodLabel,
+        todayCount: todayEntry ? todayEntry.count : null,
         calendarDays: cal.calendarDays,
         solvedByLanguage: user.languageProblemCount || [],
         recentSubmissions: (json?.data?.recentAcSubmissionList || []).slice(0, 4)
@@ -238,12 +240,12 @@ export async function fetchLeetCodeData(config, cached, manualStats, { forceFail
     });
   } catch (err) {
     const cacheDate = cached?.date || '';
-    const manualDate = manualStats?.lastVerified || '';
-    if (cached?.value && (!manualDate || cacheDate >= manualDate)) {
+    const commentDate = lcComment?.date || '';
+    if (cached?.value && (!commentDate || cacheDate >= commentDate)) {
       return { ...cached, freshness: 'cached', error: err.message };
     }
-    if (manualStats?.leetcodeSolved != null) {
-      return buildManualRecord(manualStats, cached, err.message);
+    if (lcComment) {
+      return buildCommentRecord(lcComment, cached, err.message);
     }
     return makeRecord({
       platform: 'LeetCode',
