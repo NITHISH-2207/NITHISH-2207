@@ -44,25 +44,8 @@ function renderPreview() {
     readmeBody.appendChild(div);
   };
 
-  // Header
+  // Header (leads straight into 01 About Me)
   full('header', cachedConfig.profile.displayName);
-
-  // Link badges (shields.io)
-  const badgesRow = document.createElement('div');
-  badgesRow.className = 'badges-row';
-  for (const b of (cachedConfig.linkBadges || []).filter((x) => x.url && !x.url.includes('[ADD'))) {
-    const a = document.createElement('a');
-    a.href = b.url;
-    a.target = '_blank';
-    a.rel = 'noopener noreferrer';
-    const img = document.createElement('img');
-    const logo = b.logo ? `&logo=${encodeURIComponent(b.logo)}&logoColor=white` : '';
-    img.src = `https://img.shields.io/badge/${encodeURIComponent(b.label)}-1a7f37?style=for-the-badge${logo}`;
-    img.alt = b.label;
-    a.appendChild(img);
-    badgesRow.appendChild(a);
-  }
-  readmeBody.appendChild(badgesRow);
 
   // 01-05
   full('about', '01 About Me');
@@ -96,8 +79,15 @@ function renderPreview() {
   }
   readmeBody.appendChild(dailyRow);
 
-  // Footer
-  full('footer', 'Terminal Footer');
+  // Footer + clickable Portfolio link
+  const portfolioUrl = cachedConfig.platforms.coding.find((x) => x.id === 'portfolio')?.url || 'https://nithishsportfolio.vercel.app';
+  full('footer', 'Terminal Footer', portfolioUrl);
+  const footLink = document.createElement('p');
+  footLink.style.textAlign = 'center';
+  footLink.style.margin = '0';
+  footLink.style.fontSize = '13px';
+  footLink.innerHTML = `Portfolio: <a href="${portfolioUrl}" target="_blank" rel="noopener noreferrer" style="color: var(--accent); font-weight: 600;">nithishsportfolio.vercel.app</a>`;
+  readmeBody.appendChild(footLink);
 }
 
 function setTheme(theme) {

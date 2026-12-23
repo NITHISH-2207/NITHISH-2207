@@ -12,16 +12,6 @@
 
 <br />
 
-<p align="center">
-  <a href="https://leetcode.com/u/NITHISH__SELVARAJ/" target="_blank" rel="noopener noreferrer"><img alt="LeetCode" src="https://img.shields.io/badge/LeetCode-1a7f37?style=for-the-badge&logo=leetcode&logoColor=white" /></a>
-  &nbsp;
-  <a href="https://www.linkedin.com/in/nithish2203/" target="_blank" rel="noopener noreferrer"><img alt="LinkedIn" src="https://img.shields.io/badge/LinkedIn-1a7f37?style=for-the-badge&logo=linkedin&logoColor=white" /></a>
-  &nbsp;
-  <a href="https://github.com/NITHISH-2207" target="_blank" rel="noopener noreferrer"><img alt="GitHub" src="https://img.shields.io/badge/GitHub-1a7f37?style=for-the-badge&logo=github&logoColor=white" /></a>
-</p>
-
-<br />
-
 <picture>
   <source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="profile/cards/about-mobile-dark.svg" />
   <source media="(max-width: 600px)" srcset="profile/cards/about-mobile-light.svg" />
@@ -131,12 +121,20 @@
 <br />
 
 <p align="center">
+  <a href="https://nithishsportfolio.vercel.app" target="_blank" rel="noopener noreferrer"><picture>
+  <source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="profile/cards/platform-portfolio-mobile-dark.svg" />
+  <source media="(max-width: 600px)" srcset="profile/cards/platform-portfolio-mobile-light.svg" />
+  <source media="(prefers-color-scheme: dark)" srcset="profile/cards/platform-portfolio-dark.svg" />
+  <source media="(prefers-color-scheme: light)" srcset="profile/cards/platform-portfolio-light.svg" />
+  <img alt="Portfolio profile for nithishsportfolio.vercel.app" src="profile/cards/platform-portfolio-light.svg" width="24%" />
+</picture></a>
+  &nbsp;
   <a href="https://github.com/NITHISH-2207" target="_blank" rel="noopener noreferrer"><picture>
   <source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="profile/cards/platform-github-mobile-dark.svg" />
   <source media="(max-width: 600px)" srcset="profile/cards/platform-github-mobile-light.svg" />
   <source media="(prefers-color-scheme: dark)" srcset="profile/cards/platform-github-dark.svg" />
   <source media="(prefers-color-scheme: light)" srcset="profile/cards/platform-github-light.svg" />
-  <img alt="GitHub profile for NITHISH-2207" src="profile/cards/platform-github-light.svg" width="18.5%" />
+  <img alt="GitHub profile for NITHISH-2207" src="profile/cards/platform-github-light.svg" width="24%" />
 </picture></a>
   &nbsp;
   <a href="https://leetcode.com/u/NITHISH__SELVARAJ/" target="_blank" rel="noopener noreferrer"><picture>
@@ -144,7 +142,7 @@
   <source media="(max-width: 600px)" srcset="profile/cards/platform-leetcode-mobile-light.svg" />
   <source media="(prefers-color-scheme: dark)" srcset="profile/cards/platform-leetcode-dark.svg" />
   <source media="(prefers-color-scheme: light)" srcset="profile/cards/platform-leetcode-light.svg" />
-  <img alt="LeetCode profile for NITHISH__SELVARAJ" src="profile/cards/platform-leetcode-light.svg" width="18.5%" />
+  <img alt="LeetCode profile for NITHISH__SELVARAJ" src="profile/cards/platform-leetcode-light.svg" width="24%" />
 </picture></a>
   &nbsp;
   <a href="https://www.geeksforgeeks.org/profile/nithish22" target="_blank" rel="noopener noreferrer"><picture>
@@ -152,7 +150,7 @@
   <source media="(max-width: 600px)" srcset="profile/cards/platform-geeksforgeeks-mobile-light.svg" />
   <source media="(prefers-color-scheme: dark)" srcset="profile/cards/platform-geeksforgeeks-dark.svg" />
   <source media="(prefers-color-scheme: light)" srcset="profile/cards/platform-geeksforgeeks-light.svg" />
-  <img alt="GeeksforGeeks profile for nithish22" src="profile/cards/platform-geeksforgeeks-light.svg" width="18.5%" />
+  <img alt="GeeksforGeeks profile for nithish22" src="profile/cards/platform-geeksforgeeks-light.svg" width="24%" />
 </picture></a>
   &nbsp;
   <a href="https://codolio.com/profile/NITHISH_S" target="_blank" rel="noopener noreferrer"><picture>
@@ -160,7 +158,7 @@
   <source media="(max-width: 600px)" srcset="profile/cards/platform-codolio-mobile-light.svg" />
   <source media="(prefers-color-scheme: dark)" srcset="profile/cards/platform-codolio-dark.svg" />
   <source media="(prefers-color-scheme: light)" srcset="profile/cards/platform-codolio-light.svg" />
-  <img alt="Codolio profile for NITHISH_S" src="profile/cards/platform-codolio-light.svg" width="18.5%" />
+  <img alt="Codolio profile for NITHISH_S" src="profile/cards/platform-codolio-light.svg" width="24%" />
 </picture></a>
   &nbsp;
   <a href="https://www.linkedin.com/in/nithish2203/" target="_blank" rel="noopener noreferrer"><picture>
@@ -168,7 +166,7 @@
   <source media="(max-width: 600px)" srcset="profile/cards/platform-linkedin-mobile-light.svg" />
   <source media="(prefers-color-scheme: dark)" srcset="profile/cards/platform-linkedin-dark.svg" />
   <source media="(prefers-color-scheme: light)" srcset="profile/cards/platform-linkedin-light.svg" />
-  <img alt="LinkedIn profile for nithish2203" src="profile/cards/platform-linkedin-light.svg" width="18.5%" />
+  <img alt="LinkedIn profile for nithish2203" src="profile/cards/platform-linkedin-light.svg" width="24%" />
 </picture></a>
 </p>
 
@@ -180,7 +178,7 @@
   <source media="(max-width: 600px)" srcset="profile/cards/platform-duolingo-mobile-light.svg" />
   <source media="(prefers-color-scheme: dark)" srcset="profile/cards/platform-duolingo-dark.svg" />
   <source media="(prefers-color-scheme: light)" srcset="profile/cards/platform-duolingo-light.svg" />
-  <img alt="Duolingo profile for NITHISH22" src="profile/cards/platform-duolingo-light.svg" width="23%" />
+  <img alt="Duolingo profile for NITHISH22" src="profile/cards/platform-duolingo-light.svg" width="24%" />
 </picture></a>
   &nbsp;
   <a href="https://rngdle.com/u/dolphin_" target="_blank" rel="noopener noreferrer"><picture>
@@ -188,18 +186,22 @@
   <source media="(max-width: 600px)" srcset="profile/cards/platform-rngdle-mobile-light.svg" />
   <source media="(prefers-color-scheme: dark)" srcset="profile/cards/platform-rngdle-dark.svg" />
   <source media="(prefers-color-scheme: light)" srcset="profile/cards/platform-rngdle-light.svg" />
-  <img alt="RNGdle profile for dolphin_" src="profile/cards/platform-rngdle-light.svg" width="23%" />
+  <img alt="RNGdle profile for dolphin_" src="profile/cards/platform-rngdle-light.svg" width="24%" />
 </picture></a>
 </p>
 
 <br />
 
-<picture>
+<a href="https://nithishsportfolio.vercel.app" target="_blank" rel="noopener noreferrer"><picture>
   <source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="profile/cards/footer-mobile-dark.svg" />
   <source media="(max-width: 600px)" srcset="profile/cards/footer-mobile-light.svg" />
   <source media="(prefers-color-scheme: dark)" srcset="profile/cards/footer-dark.svg" />
   <source media="(prefers-color-scheme: light)" srcset="profile/cards/footer-light.svg" />
-  <img alt="Terminal footer: nithish@github:~$ echo Thanks for visiting" src="profile/cards/footer-light.svg" width="100%" />
-</picture>
+  <img alt="Terminal footer: nithish@github:~$ echo Thanks for visiting — Portfolio" src="profile/cards/footer-light.svg" width="100%" />
+</picture></a>
+
+<p align="center">
+  Portfolio: <a href="https://nithishsportfolio.vercel.app" target="_blank" rel="noopener noreferrer">nithishsportfolio.vercel.app</a>
+</p>
 
 </div>

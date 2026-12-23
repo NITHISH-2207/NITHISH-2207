@@ -36,32 +36,6 @@
       "pixels": ["#161b22", "#0e4429", "#006d32", "#26a641", "#39d353"]
     }
   },
-  "linkBadges": [
-    {
-      "id": "portfolio",
-      "label": "Portfolio",
-      "url": "",
-      "logo": "googlechrome"
-    },
-    {
-      "id": "leetcode",
-      "label": "LeetCode",
-      "url": "https://leetcode.com/u/NITHISH__SELVARAJ/",
-      "logo": "leetcode"
-    },
-    {
-      "id": "linkedin",
-      "label": "LinkedIn",
-      "url": "https://www.linkedin.com/in/nithish2203/",
-      "logo": "linkedin"
-    },
-    {
-      "id": "github",
-      "label": "GitHub",
-      "url": "https://github.com/NITHISH-2207",
-      "logo": "github"
-    }
-  ],
   "about": [
     "Third-year B.Tech IT student at Kongu Engineering College.",
     "Interested in software development and problem-solving.",
@@ -140,6 +114,13 @@
   ],
   "platforms": {
     "coding": [
+      {
+        "id": "portfolio",
+        "name": "Portfolio",
+        "handle": "nithishsportfolio.vercel.app",
+        "url": "https://nithishsportfolio.vercel.app",
+        "showStats": false
+      },
       {
         "id": "github",
         "name": "GitHub",

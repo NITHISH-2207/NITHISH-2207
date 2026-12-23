@@ -2,13 +2,14 @@ name: Update Profile Cards
 
 on:
   schedule:
-    - cron: '15 2 * * *'
+    - cron: '0 0 * * *'
   workflow_dispatch:
   push:
     branches:
       - main
     paths:
       - 'profile/config.json'
+      - 'profile/manual-stats.json'
       - 'profile/fetch.mjs'
       - 'profile/render.mjs'
       - 'profile/data/**'

@@ -1,4 +1,8 @@
-import { makeRecord, todayIso } from './provenance.mjs';
+import { makeRecord, todayIso, todayIstIso } from './provenance.mjs';
+
+function countToLevel(count) {
+  return count === 0 ? 0 : count >= 8 ? 4 : count >= 4 ? 3 : count >= 2 ? 2 : 1;
+}
 
 function parseSubmissionCalendar(rawCal) {
   if (!rawCal) return { calendarDays: null, submissions: null, rangeStart: null, rangeEnd: null };
@@ -31,8 +35,7 @@ function parseSubmissionCalendar(rawCal) {
     const iso = d.toISOString().slice(0, 10);
     const count = byDate.get(iso) || 0;
     submissions += count;
-    const level = count === 0 ? 0 : count >= 8 ? 4 : count >= 4 ? 3 : count >= 2 ? 2 : 1;
-    calendarDays.push({ date: iso, count, level });
+    calendarDays.push({ date: iso, count, level: countToLevel(count) });
   }
 
   return {
@@ -43,10 +46,76 @@ function parseSubmissionCalendar(rawCal) {
   };
 }
 
-export async function fetchLeetCodeData(config, cached, manualSnapshot) {
+function buildManualRecord(manualStats, cached, error = null) {
+  const lcPlatformUrl = 'https://leetcode.com/u/NITHISH__SELVARAJ/';
+  const cachedVal = cached?.value || {};
+  let calendarDays = Array.isArray(cachedVal.calendarDays) ? cachedVal.calendarDays.map((d) => ({ ...d })) : null;
+
+  // Only when useManualOverride is true, update today's IST cell if todaySubmissions is provided
+  if (
+    manualStats.useManualOverride === true &&
+    typeof manualStats.todaySubmissions === 'number' &&
+    calendarDays
+  ) {
+    const todayIst = todayIstIso();
+    const idx = calendarDays.findIndex((d) => d.date === todayIst);
+    if (idx !== -1) {
+      calendarDays[idx].count = manualStats.todaySubmissions;
+      calendarDays[idx].level = countToLevel(manualStats.todaySubmissions);
+    }
+  }
+
+  const verifiedDate = manualStats.lastVerified || 'Unknown date';
+  const defaultBadges = cachedVal.badges || [
+    { name: '200 Days Badge 2026', date: '2026-12-12' },
+    { name: '100 Days Badge 2026', date: '2026-07-29' },
+    { name: '50 Days Badge 2026', date: '2026-06-08' },
+    { name: 'Jul LeetCoding Challenge', date: '2026-07-31' }
+  ];
+
+  return makeRecord({
+    platform: 'LeetCode',
+    profileUrl: lcPlatformUrl,
+    method: manualStats.useManualOverride ? 'Manual override (profile/manual-stats.json)' : 'Manual fallback (profile/manual-stats.json)',
+    date: verifiedDate,
+    status: 'Manual',
+    freshness: 'manual',
+    error,
+    value: {
+      totalSolved: manualStats.leetcodeSolved,
+      totalQuestions: cachedVal.totalQuestions ?? null,
+      easy: manualStats.leetcodeEasy,
+      easyTotal: cachedVal.easyTotal ?? null,
+      medium: manualStats.leetcodeMedium,
+      mediumTotal: cachedVal.mediumTotal ?? null,
+      hard: manualStats.leetcodeHard,
+      hardTotal: cachedVal.hardTotal ?? null,
+      submissions: manualStats.leetcodeSubmissions,
+      submissionsPeriod: cachedVal.submissionsPeriod || 'Past 12 months',
+      ranking: cachedVal.ranking ?? null,
+      contestRating: manualStats.leetcodeRating,
+      contestGlobalRanking: cachedVal.contestGlobalRanking ?? null,
+      attendedContests: cachedVal.attendedContests ?? null,
+      badgeCount: defaultBadges.length,
+      badges: defaultBadges,
+      mostRecentBadge: defaultBadges[0]?.name || null,
+      streak: manualStats.leetcodeMaxStreak,
+      streakPeriod: cachedVal.streakPeriod || 'Past 12 months',
+      totalActiveDays: manualStats.leetcodeActiveDays,
+      activeDaysPeriod: cachedVal.activeDaysPeriod || 'Past 12 months',
+      calendarDays
+    }
+  });
+}
+
+export async function fetchLeetCodeData(config, cached, manualStats, { forceFail = false } = {}) {
   const lcPlatform = config.platforms.coding.find((p) => p.id === 'leetcode');
   const username = lcPlatform?.handle || 'NITHISH__SELVARAJ';
   const profileUrl = lcPlatform?.url || `https://leetcode.com/u/${username}/`;
+
+  if (manualStats?.useManualOverride === true) {
+    return buildManualRecord(manualStats, cached, null);
+  }
 
   const query = `
     query getUserProfile($username: String!) {
@@ -94,6 +163,10 @@ export async function fetchLeetCodeData(config, cached, manualSnapshot) {
   `;
 
   try {
+    if (forceFail) {
+      throw new Error('Simulated LeetCode fetch failure');
+    }
+
     const res = await fetch('https://leetcode.com/graphql', {
       method: 'POST',
       headers: {
@@ -164,11 +237,13 @@ export async function fetchLeetCodeData(config, cached, manualSnapshot) {
       }
     });
   } catch (err) {
-    if (cached?.value) {
+    const cacheDate = cached?.date || '';
+    const manualDate = manualStats?.lastVerified || '';
+    if (cached?.value && (!manualDate || cacheDate >= manualDate)) {
       return { ...cached, freshness: 'cached', error: err.message };
     }
-    if (manualSnapshot?.value) {
-      return { ...manualSnapshot, error: err.message };
+    if (manualStats?.leetcodeSolved != null) {
+      return buildManualRecord(manualStats, cached, err.message);
     }
     return makeRecord({
       platform: 'LeetCode',

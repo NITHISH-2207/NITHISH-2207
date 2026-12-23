@@ -5,7 +5,7 @@ import { fetchDuolingoData, fetchLinkOnlyPlatformStatus } from './data/platforms
 import {
   CACHE_PATH,
   LATEST_PATH,
-  SNAPSHOTS_PATH,
+  MANUAL_STATS_PATH,
   readJsonSafe,
   writeJson
 } from './data/provenance.mjs';
@@ -15,11 +15,12 @@ const CONFIG_PATH = path.resolve('profile/config.json');
 async function main() {
   const config = await readJsonSafe(CONFIG_PATH);
   const cache = await readJsonSafe(CACHE_PATH, {});
-  const snapshots = await readJsonSafe(SNAPSHOTS_PATH, {});
+  const manualStats = await readJsonSafe(MANUAL_STATS_PATH, {});
+  const forceFailLeetCode = process.argv.includes('--simulate-lc-fail');
 
   const [ghRes, lcRes, duoRes, gfgRes, codolioRes, rngdleRes] = await Promise.allSettled([
     fetchGitHubData(config, cache.github),
-    fetchLeetCodeData(config, cache.leetcode, snapshots.leetcode),
+    fetchLeetCodeData(config, cache.leetcode, manualStats, { forceFail: forceFailLeetCode }),
     fetchDuolingoData(config, cache.duolingo),
     fetchLinkOnlyPlatformStatus(config.platforms.coding.find((p) => p.id === 'geeksforgeeks')),
     fetchLinkOnlyPlatformStatus(config.platforms.coding.find((p) => p.id === 'codolio')),

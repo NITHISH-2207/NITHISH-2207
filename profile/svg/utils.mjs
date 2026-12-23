@@ -85,6 +85,13 @@ export function renderIconSvg(name, x, y, size, color) {
       <text x="${size / 2}" y="${size * 0.72}" text-anchor="middle" font-family="${SANS}" font-size="${Math.max(12, Math.round(size * 0.6))}" font-weight="700" fill="${color}">in</text>
     </g>`;
   }
+  if (name === 'Portfolio') {
+    return `<g transform="translate(${x}, ${y})">
+      <circle cx="${size / 2}" cy="${size / 2}" r="${(size / 2) - 1.5}" fill="none" stroke="${color}" stroke-width="1.6"/>
+      <ellipse cx="${size / 2}" cy="${size / 2}" rx="${size * 0.24}" ry="${(size / 2) - 1.5}" fill="none" stroke="${color}" stroke-width="1.4"/>
+      <line x1="1.5" y1="${size / 2}" x2="${size - 1.5}" y2="${size / 2}" stroke="${color}" stroke-width="1.4"/>
+    </g>`;
+  }
   return '';
 }
 
@@ -100,14 +107,14 @@ export function sectionHeader(num, title, subtitle, t, w, pad = 24) {
   `;
 }
 
-export function svgShell({ width, height, title, palette, styles = '', defs = '', body }) {
+export function svgShell({ width, height, title, palette, styles = '', defs = '', body, transparent = false }) {
   return `<svg xmlns="http://www.w3.org/2000/svg" width="${width}" height="${height}" viewBox="0 0 ${width} ${height}" role="img" aria-label="${esc(title)}">
   <title>${esc(title)}</title>
   <defs>
     ${defs}
   </defs>
   <style>
-    .bg-card { fill: ${palette.bg}; stroke: ${palette.border}; stroke-width: 1.5; }
+    ${transparent ? '' : `.bg-card { fill: ${palette.bg}; stroke: ${palette.border}; stroke-width: 1.5; }`}
     .px-pulse { animation: pxPulse 12s ease-in-out infinite; }
     .cursor-blink { animation: blink 1.1s steps(2, start) infinite; }
     @keyframes pxPulse { 0%, 100% { opacity: 0.65; } 50% { opacity: 1; } }
@@ -120,7 +127,7 @@ export function svgShell({ width, height, title, palette, styles = '', defs = ''
     }
     ${styles}
   </style>
-  <rect class="bg-card" x="1" y="1" width="${width - 2}" height="${height - 2}" rx="8"/>
+  ${transparent ? '' : `<rect class="bg-card" x="1" y="1" width="${width - 2}" height="${height - 2}" rx="8"/>`}
   ${body}
 </svg>\n`;
 }
