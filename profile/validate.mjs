@@ -17,6 +17,7 @@ async function main() {
     errors.push(`LEETCODE_DATA comment invalid: ${lcComment.warning}`);
   }
 
+  
   if (/\bSAMPLE\b/i.test(readme)) {
     errors.push('README.md contains the word SAMPLE');
   }
