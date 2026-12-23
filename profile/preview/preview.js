@@ -28,33 +28,9 @@ function imgNode(name, alt, href = null, forceDark = false) {
   if (!href) return img;
   const a = document.createElement('a');
   a.href = href;
-  a.target = '_blank';
-  a.rel = 'noopener noreferrer';
+  a.style.textDecoration = 'none';
   a.appendChild(img);
   return a;
-}
-
-function linkRow(items) {
-  const p = document.createElement('p');
-  p.style.textAlign = 'center';
-  p.style.margin = '0';
-  p.style.fontSize = '13.5px';
-  p.style.lineHeight = '1.6';
-  items.forEach((item, idx) => {
-    const a = document.createElement('a');
-    a.href = item.url;
-    a.target = '_blank';
-    a.rel = 'noopener noreferrer';
-    a.textContent = item.label;
-    a.style.color = 'var(--accent)';
-    a.style.textDecoration = 'none';
-    a.style.fontWeight = '600';
-    p.appendChild(a);
-    if (idx < items.length - 1) {
-      p.appendChild(document.createTextNode(' · '));
-    }
-  });
-  return p;
 }
 
 function renderPreview() {
@@ -75,21 +51,36 @@ function renderPreview() {
   full('contributions', '04 Contribution Activity and Streak');
   full('leetcode-stats', '05 LeetCode Activity, Heatmap and Badges', 'https://leetcode.com/u/NITHISH__SELVARAJ/', true);
 
-  full('projects', '06 Featured Projects');
-  readmeBody.appendChild(
-    linkRow(
-      cachedConfig.projects
-        .filter((p) => p.verified && p.url)
-        .map((p) => ({ label: p.title, url: p.url }))
-    )
-  );
+  // 06 Featured Projects (section title directly above clickable project cards, no gap)
+  const projGroup = document.createElement('div');
+  projGroup.className = 'section-group';
+  projGroup.appendChild(imgNode('section-projects', '06 Featured Projects'));
+  const projGrid = document.createElement('div');
+  projGrid.className = 'row-split';
+  for (const p of cachedConfig.projects) {
+    projGrid.appendChild(imgNode(`project-${p.id}`, `${p.title} — ${p.subtitle}`, p.verified ? p.url : null));
+  }
+  projGroup.appendChild(projGrid);
+  readmeBody.appendChild(projGroup);
 
-  full('platforms', '07 Platforms');
-  const allPlatforms = [
-    ...cachedConfig.platforms.coding.filter((x) => x.name && x.url),
-    ...cachedConfig.platforms.daily.filter((x) => x.name && x.url)
-  ];
-  readmeBody.appendChild(linkRow(allPlatforms.map((p) => ({ label: p.name, url: p.url }))));
+  // 07 Platforms (section title directly above clickable platform cards, no gap)
+  const platGroup = document.createElement('div');
+  platGroup.className = 'section-group';
+  platGroup.appendChild(imgNode('section-platforms', '07 Platforms'));
+  const codingRow = document.createElement('div');
+  codingRow.className = 'row-platforms-5';
+  for (const p of cachedConfig.platforms.coding.filter((x) => x.name && x.url)) {
+    codingRow.appendChild(imgNode(`platform-${p.id}`, p.name, p.url));
+  }
+  platGroup.appendChild(codingRow);
+
+  const dailyRow = document.createElement('div');
+  dailyRow.className = 'row-platforms-auto';
+  for (const p of cachedConfig.platforms.daily.filter((x) => x.name && x.url)) {
+    dailyRow.appendChild(imgNode(`platform-${p.id}`, p.name, p.url));
+  }
+  platGroup.appendChild(dailyRow);
+  readmeBody.appendChild(platGroup);
 
   const portfolioUrl = cachedConfig.platforms.coding.find((x) => x.id === 'portfolio')?.url || 'https://nithishsportfolio.vercel.app';
   full('footer', 'Terminal Footer', portfolioUrl, true);

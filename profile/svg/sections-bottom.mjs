@@ -1,126 +1,63 @@
 import { MONO, SANS, esc, renderIconSvg, sectionHeader, svgShell, truncate, wrapText } from './utils.mjs';
 
-export function renderProjectsBoxCard(config, projectMeta, palette, { mobile = false } = {}) {
-  const projects = config.projects || [];
+export function renderSectionTitleCard(num, title, subtitle, palette, { mobile = false } = {}) {
   const w = mobile ? 420 : 860;
+  const h = 58;
   const pad = mobile ? 20 : 24;
+  const body = `
+    <rect x="${pad}" y="17" width="32" height="24" rx="4" fill="${palette.surface}" stroke="${palette.border}" stroke-width="1"/>
+    <text x="${pad + 16}" y="33" text-anchor="middle" font-family="${MONO}" font-size="12" font-weight="700" fill="${palette.headingAlt}">${esc(num)}</text>
+    <text x="${pad + 44}" y="35" font-family="${SANS}" font-size="17" font-weight="700" fill="${palette.heading}">${esc(title)}</text>
+    ${subtitle && !mobile ? `<text x="${w - pad}" y="34" text-anchor="end" font-family="${MONO}" font-size="12" fill="${palette.muted}">${esc(subtitle)}</text>` : ''}
+  `;
+  return svgShell({ width: w, height: h, title: `${num} ${title}`, palette, body });
+}
 
-  if (!mobile) {
-    const colW = 398;
-    const colGap = 16;
-    const rowGap = 16;
-    const subCardH = 204;
-    const cards = projects.map((p, idx) => {
-      const col = idx % 2;
-      const row = Math.floor(idx / 2);
-      const x = pad + col * (colW + colGap);
-      const y = 74 + row * (subCardH + rowGap);
-      const meta = projectMeta?.[p.id] || null;
-      const descLines = wrapText(p.description, 44, 3);
+export function renderProjectCard(p, meta, palette, { mobile = false } = {}) {
+  const w = mobile ? 420 : 422;
+  const pad = mobile ? 20 : 22;
+  const descLines = wrapText(p.description, mobile ? 44 : 46, 3);
 
-      let cx = x + 16;
-      let cy = y + 132;
-      const chips = [];
-      p.technologies.forEach((tech) => {
-        const chipW = Math.round(16 + tech.length * 7.4);
-        if (cx + chipW > x + colW - 14) {
-          cx = x + 16;
-          cy += 26;
-        }
-        chips.push(`
-          <rect x="${cx}" y="${cy}" width="${chipW}" height="22" rx="4" fill="${palette.bg}" stroke="${palette.border}" stroke-width="1"/>
-          <text x="${cx + 8}" y="${cy + 15}" font-family="${MONO}" font-size="12" font-weight="600" fill="${palette.text}">${esc(tech)}</text>
-        `);
-        cx += chipW + 6;
-      });
-
-      const metaParts = [];
-      if (meta?.stars != null) metaParts.push(`★ ${meta.stars}`);
-      if (meta?.pushedAt) metaParts.push(`Updated ${meta.pushedAt}`);
-      const metaText = metaParts.join(' · ') || 'Verified repository';
-
-      return `
-        <g>
-          <rect x="${x}" y="${y}" width="${colW}" height="${subCardH}" rx="6" fill="${palette.surface}" stroke="${palette.border}" stroke-width="1"/>
-          <text x="${x + 16}" y="${y + 28}" font-family="${SANS}" font-size="16" font-weight="700" fill="${palette.heading}">${esc(truncate(p.title, 26))}</text>
-          <text x="${x + colW - 16}" y="${y + 27}" text-anchor="end" font-family="${MONO}" font-size="12" fill="${palette.headingAlt}">${esc(p.repo)} ↗</text>
-          <text x="${x + 16}" y="${y + 48}" font-family="${SANS}" font-size="12.5" font-weight="600" fill="${palette.muted}">${esc(truncate(p.subtitle, 44))}</text>
-          ${descLines
-            .map((line, i) => `<text x="${x + 16}" y="${y + 74 + i * 20}" font-family="${SANS}" font-size="14" fill="${palette.text}">${esc(line)}</text>`)
-            .join('')}
-          ${chips.join('')}
-          <text x="${x + 16}" y="${y + subCardH - 12}" font-family="${MONO}" font-size="12" fill="${palette.muted}">${esc(metaText)}</text>
-        </g>
-      `;
-    });
-
-    const h = 74 + 2 * subCardH + rowGap + 24;
-    const body = `
-      ${sectionHeader('06', 'FEATURED PROJECTS', 'verified repositories', palette, w, pad)}
-      ${cards.join('')}
-    `;
-
-    return svgShell({
-      width: w,
-      height: h,
-      title: '06 Featured Projects — NiyamGraph, SETU, HomeTalent, Anti Spoofing',
-      palette,
-      body
-    });
-  }
-
-  // Mobile 420px stacked layout inside one SVG box
-  const boxW = w - pad * 2;
-  let curY = 72;
-  const cards = [];
-
-  projects.forEach((p) => {
-    const meta = projectMeta?.[p.id] || null;
-    const descLines = wrapText(p.description, 42, 3);
-    let cx = pad + 14;
-    let cy = curY + 128;
-    const chips = [];
-    p.technologies.forEach((tech) => {
-      const chipW = Math.round(16 + tech.length * 7.4);
-      if (cx + chipW > pad + boxW - 14) {
-        cx = pad + 14;
-        cy += 26;
-      }
-      chips.push(`
-        <rect x="${cx}" y="${cy}" width="${chipW}" height="22" rx="4" fill="${palette.bg}" stroke="${palette.border}" stroke-width="1"/>
-        <text x="${cx + 8}" y="${cy + 15}" font-family="${MONO}" font-size="12" font-weight="600" fill="${palette.text}">${esc(tech)}</text>
-      `);
-      cx += chipW + 6;
-    });
-
-    const subH = (cy - curY) + 52;
-    const metaText = meta?.pushedAt ? `Updated ${meta.pushedAt}` : 'Verified repository';
-
-    cards.push(`
-      <g>
-        <rect x="${pad}" y="${curY}" width="${boxW}" height="${subH}" rx="6" fill="${palette.surface}" stroke="${palette.border}" stroke-width="1"/>
-        <text x="${pad + 14}" y="${curY + 26}" font-family="${SANS}" font-size="16" font-weight="700" fill="${palette.heading}">${esc(truncate(p.title, 24))}</text>
-        <text x="${pad + boxW - 14}" y="${curY + 26}" text-anchor="end" font-family="${MONO}" font-size="12" fill="${palette.headingAlt}">${esc(truncate(p.repo, 18))} ↗</text>
-        <text x="${pad + 14}" y="${curY + 46}" font-family="${SANS}" font-size="12.5" font-weight="600" fill="${palette.muted}">${esc(truncate(p.subtitle, 40))}</text>
-        ${descLines
-          .map((line, i) => `<text x="${pad + 14}" y="${curY + 70 + i * 20}" font-family="${SANS}" font-size="14" fill="${palette.text}">${esc(line)}</text>`)
-          .join('')}
-        ${chips.join('')}
-        <text x="${pad + 14}" y="${curY + subH - 12}" font-family="${MONO}" font-size="12" fill="${palette.muted}">${esc(metaText)}</text>
-      </g>
+  let cx = pad;
+  let cy = 152;
+  const chips = [];
+  p.technologies.forEach((tech) => {
+    const chipW = Math.round(16 + tech.length * 7.4);
+    if (cx + chipW > w - pad) {
+      cx = pad;
+      cy += 26;
+    }
+    chips.push(`
+      <rect x="${cx}" y="${cy}" width="${chipW}" height="22" rx="4" fill="${palette.surface}" stroke="${palette.border}" stroke-width="1"/>
+      <text x="${cx + 8}" y="${cy + 15}" font-family="${MONO}" font-size="12" font-weight="600" fill="${palette.text}">${esc(tech)}</text>
     `);
-    curY += subH + 14;
+    cx += chipW + 6;
   });
 
+  const footerY = cy + 44;
+  const h = footerY + 18;
+  const metaParts = [];
+  if (meta?.stars != null) metaParts.push(`★ ${meta.stars}`);
+  if (meta?.pushedAt) metaParts.push(`Updated ${meta.pushedAt}`);
+  const metaText = metaParts.join(' · ') || 'Verified repository';
+
   const body = `
-    ${sectionHeader('06', 'FEATURED PROJECTS', '', palette, w, pad)}
-    ${cards.join('')}
+    <rect x="${pad}" y="22" width="10" height="10" rx="2" fill="${palette.accent}" class="px-pulse"/>
+    <text x="${pad + 18}" y="32" font-family="${SANS}" font-size="17" font-weight="700" fill="${palette.heading}">${esc(truncate(p.title, 26))}</text>
+    <text x="${w - pad}" y="31" text-anchor="end" font-family="${MONO}" font-size="12" fill="${palette.headingAlt}">${esc(truncate(p.repo, 20))} ↗</text>
+    <text x="${pad}" y="54" font-family="${SANS}" font-size="13" font-weight="600" fill="${palette.muted}">${esc(truncate(p.subtitle, 44))}</text>
+    <line x1="${pad}" y1="66" x2="${w - pad}" y2="66" stroke="${palette.border}" stroke-width="1"/>
+    ${descLines
+      .map((line, i) => `<text x="${pad}" y="${90 + i * 21}" font-family="${SANS}" font-size="14" fill="${palette.text}">${esc(line)}</text>`)
+      .join('')}
+    ${chips.join('')}
+    <text x="${pad}" y="${footerY}" font-family="${MONO}" font-size="12" fill="${palette.muted}">${esc(metaText)}</text>
   `;
 
   return svgShell({
     width: w,
-    height: curY + 8,
-    title: '06 Featured Projects — NiyamGraph, SETU, HomeTalent, Anti Spoofing',
+    height: h,
+    title: `${p.title} — ${p.subtitle}`,
     palette,
     body
   });
@@ -369,106 +306,29 @@ export function renderLeetCodeCard(data, palette, { mobile = false } = {}) {
   });
 }
 
-export function renderPlatformsBoxCard(config, platformsData, palette, { mobile = false } = {}) {
-  const coding = config.platforms.coding.filter((p) => p.name && p.url);
-  const daily = config.platforms.daily.filter((p) => p.name && p.url);
-  const w = mobile ? 420 : 860;
-  const pad = mobile ? 20 : 24;
+export function renderPlatformButtonCard(p, statusRec, palette, { mobile = false } = {}) {
+  const w = mobile ? 204 : 206;
+  const h = 84;
+  const icon = renderIconSvg(p.name, 14, 18, 18, palette.headingAlt);
+  const nameX = icon ? 40 : 14;
 
-  const renderSub = (p, x, y, cw, ch) => {
-    const icon = renderIconSvg(p.name, x + 12, y + 14, 18, palette.headingAlt);
-    const nameX = icon ? x + 38 : x + 14;
-    const statusRec = platformsData?.[p.id];
-    let sub = p.handle || 'profile';
-    if (p.id === 'duolingo' && p.showStats && statusRec?.value?.streak != null) {
-      sub = `${statusRec.value.streak}d streak · ${statusRec.value.totalXp ?? ''} XP`;
-    }
-    return `
-      <rect x="${x}" y="${y}" width="${cw}" height="${ch}" rx="6" fill="${palette.surface}" stroke="${palette.border}" stroke-width="1"/>
-      ${icon}
-      <text x="${nameX}" y="${y + 28}" font-family="${SANS}" font-size="15" font-weight="700" fill="${palette.heading}">${esc(p.name)}</text>
-      <text x="${x + cw - 12}" y="${y + 28}" text-anchor="end" font-family="${MONO}" font-size="12" fill="${palette.headingAlt}">↗</text>
-      <text x="${x + 14}" y="${y + 54}" font-family="${MONO}" font-size="12" fill="${palette.muted}">${esc(truncate(sub, mobile ? 20 : 28))}</text>
-    `;
-  };
-
-  if (!mobile) {
-    const cw = 260;
-    const gap = 16;
-    const ch = 72;
-    let curY = 74;
-
-    const codingHeader = `<text x="${pad}" y="${curY + 14}" font-family="${SANS}" font-size="14" font-weight="700" fill="${palette.heading}">Coding &amp; Professional</text>`;
-    curY += 26;
-    const codingMarkup = coding.map((p, i) => {
-      const col = i % 3;
-      const row = Math.floor(i / 3);
-      return renderSub(p, pad + col * (cw + gap), curY + row * (ch + 12), cw, ch);
-    }).join('');
-    curY += Math.ceil(coding.length / 3) * (ch + 12) + 12;
-
-    const dailyHeader = `<text x="${pad}" y="${curY + 14}" font-family="${SANS}" font-size="14" font-weight="700" fill="${palette.heading}">Beyond Coding: Daily Consistency</text>`;
-    curY += 26;
-    const dailyMarkup = daily.map((p, i) => {
-      const col = i % 3;
-      const row = Math.floor(i / 3);
-      return renderSub(p, pad + col * (cw + gap), curY + row * (ch + 12), cw, ch);
-    }).join('');
-    curY += Math.ceil(daily.length / 3) * (ch + 12) + 12;
-
-    const body = `
-      ${sectionHeader('07', 'PLATFORMS', 'coding & daily consistency', palette, w, pad)}
-      ${codingHeader}
-      ${codingMarkup}
-      ${dailyHeader}
-      ${dailyMarkup}
-    `;
-
-    return svgShell({
-      width: w,
-      height: curY,
-      title: '07 Platforms — Coding & Professional and Beyond Coding',
-      palette,
-      body
-    });
+  let sub = p.handle || 'profile';
+  if (p.id === 'duolingo' && p.showStats && statusRec?.value?.streak != null) {
+    sub = `${statusRec.value.streak}d streak · ${statusRec.value.totalXp ?? ''} XP`;
   }
 
-  // Mobile 420px (2 columns inside box)
-  const cw = 184;
-  const gap = 12;
-  const ch = 72;
-  let curY = 72;
-
-  const codingHeader = `<text x="${pad}" y="${curY + 14}" font-family="${SANS}" font-size="14" font-weight="700" fill="${palette.heading}">Coding &amp; Professional</text>`;
-  curY += 26;
-  const codingMarkup = coding.map((p, i) => {
-    const col = i % 2;
-    const row = Math.floor(i / 2);
-    return renderSub(p, pad + col * (cw + gap), curY + row * (ch + 12), cw, ch);
-  }).join('');
-  curY += Math.ceil(coding.length / 2) * (ch + 12) + 12;
-
-  const dailyHeader = `<text x="${pad}" y="${curY + 14}" font-family="${SANS}" font-size="14" font-weight="700" fill="${palette.heading}">Beyond Coding</text>`;
-  curY += 26;
-  const dailyMarkup = daily.map((p, i) => {
-    const col = i % 2;
-    const row = Math.floor(i / 2);
-    return renderSub(p, pad + col * (cw + gap), curY + row * (ch + 12), cw, ch);
-  }).join('');
-  curY += Math.ceil(daily.length / 2) * (ch + 12) + 12;
-
   const body = `
-    ${sectionHeader('07', 'PLATFORMS', '', palette, w, pad)}
-    ${codingHeader}
-    ${codingMarkup}
-    ${dailyHeader}
-    ${dailyMarkup}
+    <rect x="0" y="0" width="4" height="${h}" fill="${palette.accent}"/>
+    ${icon}
+    <text x="${nameX}" y="32" font-family="${SANS}" font-size="15" font-weight="700" fill="${palette.heading}">${esc(p.name)}</text>
+    <text x="${w - 14}" y="32" text-anchor="end" font-family="${MONO}" font-size="12" fill="${palette.headingAlt}">↗</text>
+    <text x="14" y="60" font-family="${MONO}" font-size="12" fill="${palette.muted}">${esc(truncate(sub, 22))}</text>
   `;
 
   return svgShell({
     width: w,
-    height: curY,
-    title: '07 Platforms — Coding & Professional and Beyond Coding',
+    height: h,
+    title: `${p.name} (${p.handle || p.url})`,
     palette,
     body
   });

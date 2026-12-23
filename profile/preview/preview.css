@@ -202,3 +202,9 @@ html[data-viewport="mobile"] .row-split {
 html[data-viewport="mobile"] .row-platforms-5 {
   grid-template-columns: repeat(2, 1fr);
 }
+
+.section-group {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}

@@ -3,96 +3,66 @@
 
 <div align="center">
 
-<picture>
-  <source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="profile/cards/header-mobile-dark.svg" />
-  <source media="(max-width: 600px)" srcset="profile/cards/header-mobile-light.svg" />
-  <source media="(prefers-color-scheme: dark)" srcset="profile/cards/header-dark.svg" />
-  <source media="(prefers-color-scheme: light)" srcset="profile/cards/header-light.svg" />
-  <img alt="NITHISH" src="profile/cards/header-light.svg" width="100%" />
-</picture>
+<picture><source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="profile/cards/header-mobile-dark.svg" /><source media="(max-width: 600px)" srcset="profile/cards/header-mobile-light.svg" /><source media="(prefers-color-scheme: dark)" srcset="profile/cards/header-dark.svg" /><source media="(prefers-color-scheme: light)" srcset="profile/cards/header-light.svg" /><img alt="NITHISH" src="profile/cards/header-light.svg" width="100%" /></picture>
 
 <br />
 
-<picture>
-  <source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="profile/cards/about-mobile-dark.svg" />
-  <source media="(max-width: 600px)" srcset="profile/cards/about-mobile-light.svg" />
-  <source media="(prefers-color-scheme: dark)" srcset="profile/cards/about-dark.svg" />
-  <source media="(prefers-color-scheme: light)" srcset="profile/cards/about-light.svg" />
-  <img alt="01 About NITHISH: Third-year B.Tech IT student at Kongu Engineering College" src="profile/cards/about-light.svg" width="100%" />
-</picture>
+<picture><source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="profile/cards/about-mobile-dark.svg" /><source media="(max-width: 600px)" srcset="profile/cards/about-mobile-light.svg" /><source media="(prefers-color-scheme: dark)" srcset="profile/cards/about-dark.svg" /><source media="(prefers-color-scheme: light)" srcset="profile/cards/about-light.svg" /><img alt="01 About NITHISH: Third-year B.Tech IT student at Kongu Engineering College" src="profile/cards/about-light.svg" width="100%" /></picture>
 
 <br />
 
-<picture>
-  <source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="profile/cards/tech-stack-mobile-dark.svg" />
-  <source media="(max-width: 600px)" srcset="profile/cards/tech-stack-mobile-light.svg" />
-  <source media="(prefers-color-scheme: dark)" srcset="profile/cards/tech-stack-dark.svg" />
-  <source media="(prefers-color-scheme: light)" srcset="profile/cards/tech-stack-light.svg" />
-  <img alt="02 Technical Skills: Java, Python, C, C++, Web, Databases, Tools, Embedded/IoT, and CS fundamentals" src="profile/cards/tech-stack-light.svg" width="100%" />
-</picture>
+<picture><source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="profile/cards/tech-stack-mobile-dark.svg" /><source media="(max-width: 600px)" srcset="profile/cards/tech-stack-mobile-light.svg" /><source media="(prefers-color-scheme: dark)" srcset="profile/cards/tech-stack-dark.svg" /><source media="(prefers-color-scheme: light)" srcset="profile/cards/tech-stack-light.svg" /><img alt="02 Technical Skills: Java, Python, C, C++, Web, Databases, Tools, Embedded/IoT, and CS fundamentals" src="profile/cards/tech-stack-light.svg" width="100%" /></picture>
 
 <br />
 
-<picture>
-  <source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="profile/cards/github-stats-mobile-dark.svg" />
-  <source media="(max-width: 600px)" srcset="profile/cards/github-stats-mobile-light.svg" />
-  <source media="(prefers-color-scheme: dark)" srcset="profile/cards/github-stats-dark.svg" />
-  <source media="(prefers-color-scheme: light)" srcset="profile/cards/github-stats-light.svg" />
-  <img alt="03 GitHub Statistics and Most Used Languages for NITHISH-2207 (2025-12-21 to 2026-12-23)" src="profile/cards/github-stats-light.svg" width="100%" />
-</picture>
+<picture><source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="profile/cards/github-stats-mobile-dark.svg" /><source media="(max-width: 600px)" srcset="profile/cards/github-stats-mobile-light.svg" /><source media="(prefers-color-scheme: dark)" srcset="profile/cards/github-stats-dark.svg" /><source media="(prefers-color-scheme: light)" srcset="profile/cards/github-stats-light.svg" /><img alt="03 GitHub Statistics and Most Used Languages for NITHISH-2207 (2025-12-21 to 2026-12-23)" src="profile/cards/github-stats-light.svg" width="100%" /></picture>
 
 <br />
 
-<picture>
-  <source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="profile/cards/contributions-mobile-dark.svg" />
-  <source media="(max-width: 600px)" srcset="profile/cards/contributions-mobile-light.svg" />
-  <source media="(prefers-color-scheme: dark)" srcset="profile/cards/contributions-dark.svg" />
-  <source media="(prefers-color-scheme: light)" srcset="profile/cards/contributions-light.svg" />
-  <img alt="04 Contribution Activity and Streak (2025-12-21 to 2026-12-23)" src="profile/cards/contributions-light.svg" width="100%" />
-</picture>
+<picture><source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="profile/cards/contributions-mobile-dark.svg" /><source media="(max-width: 600px)" srcset="profile/cards/contributions-mobile-light.svg" /><source media="(prefers-color-scheme: dark)" srcset="profile/cards/contributions-dark.svg" /><source media="(prefers-color-scheme: light)" srcset="profile/cards/contributions-light.svg" /><img alt="04 Contribution Activity and Streak (2025-12-21 to 2026-12-23)" src="profile/cards/contributions-light.svg" width="100%" /></picture>
 
 <br />
 
-<a href="https://leetcode.com/u/NITHISH__SELVARAJ/" target="_blank" rel="noopener noreferrer"><picture>
-  <source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="profile/cards/leetcode-stats-mobile-dark.svg" />
-  <source media="(max-width: 600px)" srcset="profile/cards/leetcode-stats-mobile-dark.svg" />
-  <source media="(prefers-color-scheme: dark)" srcset="profile/cards/leetcode-stats-dark.svg" />
-  <source media="(prefers-color-scheme: light)" srcset="profile/cards/leetcode-stats-dark.svg" />
-  <img alt="05 LeetCode Activity, Heatmap and Badges for NITHISH__SELVARAJ" src="profile/cards/leetcode-stats-dark.svg" width="100%" />
-</picture></a>
+<a href="https://leetcode.com/u/NITHISH__SELVARAJ/"><picture><source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="profile/cards/leetcode-stats-mobile-dark.svg" /><source media="(max-width: 600px)" srcset="profile/cards/leetcode-stats-mobile-dark.svg" /><source media="(prefers-color-scheme: dark)" srcset="profile/cards/leetcode-stats-dark.svg" /><source media="(prefers-color-scheme: light)" srcset="profile/cards/leetcode-stats-dark.svg" /><img alt="05 LeetCode Activity, Heatmap and Badges for NITHISH__SELVARAJ" src="profile/cards/leetcode-stats-dark.svg" width="100%" /></picture></a>
 
 <br />
 
-<picture>
-  <source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="profile/cards/projects-mobile-dark.svg" />
-  <source media="(max-width: 600px)" srcset="profile/cards/projects-mobile-light.svg" />
-  <source media="(prefers-color-scheme: dark)" srcset="profile/cards/projects-dark.svg" />
-  <source media="(prefers-color-scheme: light)" srcset="profile/cards/projects-light.svg" />
-  <img alt="06 Featured Projects: NiyamGraph, SETU, HomeTalent, Anti Spoofing" src="profile/cards/projects-light.svg" width="100%" />
-</picture>
-
-[NiyamGraph](https://github.com/NITHISH-2207/NiyamGraph) · [SETU](https://github.com/NITHISH-2207/SETU) · [HomeTalent](https://github.com/NITHISH-2207/HomeTalent) · [Anti Spoofing](https://github.com/NITHISH-2207/ANTI_SPOOFING_SYSTEM)
-
-<br />
-
-<picture>
-  <source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="profile/cards/platforms-mobile-dark.svg" />
-  <source media="(max-width: 600px)" srcset="profile/cards/platforms-mobile-light.svg" />
-  <source media="(prefers-color-scheme: dark)" srcset="profile/cards/platforms-dark.svg" />
-  <source media="(prefers-color-scheme: light)" srcset="profile/cards/platforms-light.svg" />
-  <img alt="07 Platforms: Coding & Professional and Beyond Coding" src="profile/cards/platforms-light.svg" width="100%" />
-</picture>
-
-[Portfolio](https://nithishsportfolio.vercel.app) · [GitHub](https://github.com/NITHISH-2207) · [LeetCode](https://leetcode.com/u/NITHISH__SELVARAJ/) · [GeeksforGeeks](https://www.geeksforgeeks.org/profile/nithish22) · [Codolio](https://codolio.com/profile/NITHISH_S) · [LinkedIn](https://www.linkedin.com/in/nithish2203/) · [Duolingo](https://www.duolingo.com/profile/NITHISH22) · [RNGdle](https://rngdle.com/u/dolphin_)
+<picture><source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="profile/cards/section-projects-mobile-dark.svg" /><source media="(max-width: 600px)" srcset="profile/cards/section-projects-mobile-light.svg" /><source media="(prefers-color-scheme: dark)" srcset="profile/cards/section-projects-dark.svg" /><source media="(prefers-color-scheme: light)" srcset="profile/cards/section-projects-light.svg" /><img alt="06 Featured Projects" src="profile/cards/section-projects-light.svg" width="100%" /></picture>
+<p align="center">
+  <a href="https://github.com/NITHISH-2207/NiyamGraph"><picture><source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="profile/cards/project-niyamgraph-mobile-dark.svg" /><source media="(max-width: 600px)" srcset="profile/cards/project-niyamgraph-mobile-light.svg" /><source media="(prefers-color-scheme: dark)" srcset="profile/cards/project-niyamgraph-dark.svg" /><source media="(prefers-color-scheme: light)" srcset="profile/cards/project-niyamgraph-light.svg" /><img alt="NiyamGraph — Rule-Aware Approval & Compliance Intelligence Platform (React, TypeScript, FastAPI, PostgreSQL)" src="profile/cards/project-niyamgraph-light.svg" width="48%" /></picture></a>
+  &nbsp;&nbsp;
+  <a href="https://github.com/NITHISH-2207/SETU"><picture><source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="profile/cards/project-setu-mobile-dark.svg" /><source media="(max-width: 600px)" srcset="profile/cards/project-setu-mobile-light.svg" /><source media="(prefers-color-scheme: dark)" srcset="profile/cards/project-setu-dark.svg" /><source media="(prefers-color-scheme: light)" srcset="profile/cards/project-setu-light.svg" /><img alt="SETU — SIH 2026 Civic & Disaster Response Platform (React, Vite, Tailwind CSS)" src="profile/cards/project-setu-light.svg" width="48%" /></picture></a>
+</p>
+<p align="center">
+  <a href="https://github.com/NITHISH-2207/HomeTalent"><picture><source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="profile/cards/project-hometalent-mobile-dark.svg" /><source media="(max-width: 600px)" srcset="profile/cards/project-hometalent-mobile-light.svg" /><source media="(prefers-color-scheme: dark)" srcset="profile/cards/project-hometalent-dark.svg" /><source media="(prefers-color-scheme: light)" srcset="profile/cards/project-hometalent-light.svg" /><img alt="HomeTalent — Hyperlocal Skill Marketplace (MERN) (MongoDB, Express.js, React, Node.js, JWT, REST APIs)" src="profile/cards/project-hometalent-light.svg" width="48%" /></picture></a>
+  &nbsp;&nbsp;
+  <a href="https://github.com/NITHISH-2207/ANTI_SPOOFING_SYSTEM"><picture><source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="profile/cards/project-anti-spoofing-mobile-dark.svg" /><source media="(max-width: 600px)" srcset="profile/cards/project-anti-spoofing-mobile-light.svg" /><source media="(prefers-color-scheme: dark)" srcset="profile/cards/project-anti-spoofing-dark.svg" /><source media="(prefers-color-scheme: light)" srcset="profile/cards/project-anti-spoofing-light.svg" /><img alt="Anti Spoofing — AI-Powered Exam Proctoring & Face Anti-Spoofing (Python, Streamlit, OpenCV, DeepFace, YOLOv8)" src="profile/cards/project-anti-spoofing-light.svg" width="48%" /></picture></a>
+</p>
 
 <br />
 
-<a href="https://nithishsportfolio.vercel.app" target="_blank" rel="noopener noreferrer"><picture>
-  <source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="profile/cards/footer-mobile-dark.svg" />
-  <source media="(max-width: 600px)" srcset="profile/cards/footer-mobile-dark.svg" />
-  <source media="(prefers-color-scheme: dark)" srcset="profile/cards/footer-dark.svg" />
-  <source media="(prefers-color-scheme: light)" srcset="profile/cards/footer-dark.svg" />
-  <img alt="Terminal footer: Thanks for visiting — nithishsportfolio.vercel.app" src="profile/cards/footer-dark.svg" width="100%" />
-</picture></a>
+<picture><source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="profile/cards/section-platforms-mobile-dark.svg" /><source media="(max-width: 600px)" srcset="profile/cards/section-platforms-mobile-light.svg" /><source media="(prefers-color-scheme: dark)" srcset="profile/cards/section-platforms-dark.svg" /><source media="(prefers-color-scheme: light)" srcset="profile/cards/section-platforms-light.svg" /><img alt="07 Platforms" src="profile/cards/section-platforms-light.svg" width="100%" /></picture>
+<p align="center">
+  <a href="https://nithishsportfolio.vercel.app"><picture><source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="profile/cards/platform-portfolio-mobile-dark.svg" /><source media="(max-width: 600px)" srcset="profile/cards/platform-portfolio-mobile-light.svg" /><source media="(prefers-color-scheme: dark)" srcset="profile/cards/platform-portfolio-dark.svg" /><source media="(prefers-color-scheme: light)" srcset="profile/cards/platform-portfolio-light.svg" /><img alt="Portfolio profile for nithishsportfolio.vercel.app" src="profile/cards/platform-portfolio-light.svg" width="24%" /></picture></a>
+  &nbsp;
+  <a href="https://github.com/NITHISH-2207"><picture><source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="profile/cards/platform-github-mobile-dark.svg" /><source media="(max-width: 600px)" srcset="profile/cards/platform-github-mobile-light.svg" /><source media="(prefers-color-scheme: dark)" srcset="profile/cards/platform-github-dark.svg" /><source media="(prefers-color-scheme: light)" srcset="profile/cards/platform-github-light.svg" /><img alt="GitHub profile for NITHISH-2207" src="profile/cards/platform-github-light.svg" width="24%" /></picture></a>
+  &nbsp;
+  <a href="https://leetcode.com/u/NITHISH__SELVARAJ/"><picture><source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="profile/cards/platform-leetcode-mobile-dark.svg" /><source media="(max-width: 600px)" srcset="profile/cards/platform-leetcode-mobile-light.svg" /><source media="(prefers-color-scheme: dark)" srcset="profile/cards/platform-leetcode-dark.svg" /><source media="(prefers-color-scheme: light)" srcset="profile/cards/platform-leetcode-light.svg" /><img alt="LeetCode profile for NITHISH__SELVARAJ" src="profile/cards/platform-leetcode-light.svg" width="24%" /></picture></a>
+  &nbsp;
+  <a href="https://www.geeksforgeeks.org/profile/nithish22"><picture><source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="profile/cards/platform-geeksforgeeks-mobile-dark.svg" /><source media="(max-width: 600px)" srcset="profile/cards/platform-geeksforgeeks-mobile-light.svg" /><source media="(prefers-color-scheme: dark)" srcset="profile/cards/platform-geeksforgeeks-dark.svg" /><source media="(prefers-color-scheme: light)" srcset="profile/cards/platform-geeksforgeeks-light.svg" /><img alt="GeeksforGeeks profile for nithish22" src="profile/cards/platform-geeksforgeeks-light.svg" width="24%" /></picture></a>
+  &nbsp;
+  <a href="https://codolio.com/profile/NITHISH_S"><picture><source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="profile/cards/platform-codolio-mobile-dark.svg" /><source media="(max-width: 600px)" srcset="profile/cards/platform-codolio-mobile-light.svg" /><source media="(prefers-color-scheme: dark)" srcset="profile/cards/platform-codolio-dark.svg" /><source media="(prefers-color-scheme: light)" srcset="profile/cards/platform-codolio-light.svg" /><img alt="Codolio profile for NITHISH_S" src="profile/cards/platform-codolio-light.svg" width="24%" /></picture></a>
+  &nbsp;
+  <a href="https://www.linkedin.com/in/nithish2203/"><picture><source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="profile/cards/platform-linkedin-mobile-dark.svg" /><source media="(max-width: 600px)" srcset="profile/cards/platform-linkedin-mobile-light.svg" /><source media="(prefers-color-scheme: dark)" srcset="profile/cards/platform-linkedin-dark.svg" /><source media="(prefers-color-scheme: light)" srcset="profile/cards/platform-linkedin-light.svg" /><img alt="LinkedIn profile for nithish2203" src="profile/cards/platform-linkedin-light.svg" width="24%" /></picture></a>
+</p>
+<p align="center">
+  <a href="https://www.duolingo.com/profile/NITHISH22"><picture><source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="profile/cards/platform-duolingo-mobile-dark.svg" /><source media="(max-width: 600px)" srcset="profile/cards/platform-duolingo-mobile-light.svg" /><source media="(prefers-color-scheme: dark)" srcset="profile/cards/platform-duolingo-dark.svg" /><source media="(prefers-color-scheme: light)" srcset="profile/cards/platform-duolingo-light.svg" /><img alt="Duolingo profile for NITHISH22" src="profile/cards/platform-duolingo-light.svg" width="24%" /></picture></a>
+  &nbsp;
+  <a href="https://rngdle.com/u/dolphin_"><picture><source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="profile/cards/platform-rngdle-mobile-dark.svg" /><source media="(max-width: 600px)" srcset="profile/cards/platform-rngdle-mobile-light.svg" /><source media="(prefers-color-scheme: dark)" srcset="profile/cards/platform-rngdle-dark.svg" /><source media="(prefers-color-scheme: light)" srcset="profile/cards/platform-rngdle-light.svg" /><img alt="RNGdle profile for dolphin_" src="profile/cards/platform-rngdle-light.svg" width="24%" /></picture></a>
+</p>
+
+<br />
+
+<a href="https://nithishsportfolio.vercel.app"><picture><source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="profile/cards/footer-mobile-dark.svg" /><source media="(max-width: 600px)" srcset="profile/cards/footer-mobile-dark.svg" /><source media="(prefers-color-scheme: dark)" srcset="profile/cards/footer-dark.svg" /><source media="(prefers-color-scheme: light)" srcset="profile/cards/footer-dark.svg" /><img alt="Terminal footer: Thanks for visiting — nithishsportfolio.vercel.app" src="profile/cards/footer-dark.svg" width="100%" /></picture></a>
 
 </div>

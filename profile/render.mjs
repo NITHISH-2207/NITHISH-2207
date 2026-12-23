@@ -12,29 +12,24 @@ import { renderContributionsCard, renderGitHubAndLanguagesCard } from './svg/sec
 import {
   renderFooterCard,
   renderLeetCodeCard,
-  renderPlatformsBoxCard,
-  renderProjectsBoxCard
+  renderPlatformButtonCard,
+  renderProjectCard,
+  renderSectionTitleCard
 } from './svg/sections-bottom.mjs';
 
 const CONFIG_PATH = path.resolve('profile/config.json');
 const CARDS_DIR = path.resolve('profile/cards');
 const README_PATH = path.resolve('README.md');
 
-function responsivePictureTag(name, alt, { forceDark = false } = {}) {
+function responsivePictureTag(name, alt, { forceDark = false, widthAttr = '100%' } = {}) {
   const lightSrc = forceDark ? `profile/cards/${name}-dark.svg` : `profile/cards/${name}-light.svg`;
   const lightMob = forceDark ? `profile/cards/${name}-mobile-dark.svg` : `profile/cards/${name}-mobile-light.svg`;
-  return `<picture>
-  <source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="profile/cards/${name}-mobile-dark.svg" />
-  <source media="(max-width: 600px)" srcset="${lightMob}" />
-  <source media="(prefers-color-scheme: dark)" srcset="profile/cards/${name}-dark.svg" />
-  <source media="(prefers-color-scheme: light)" srcset="${lightSrc}" />
-  <img alt="${alt}" src="${lightSrc}" width="100%" />
-</picture>`;
+  return `<picture><source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="profile/cards/${name}-mobile-dark.svg" /><source media="(max-width: 600px)" srcset="${lightMob}" /><source media="(prefers-color-scheme: dark)" srcset="profile/cards/${name}-dark.svg" /><source media="(prefers-color-scheme: light)" srcset="${lightSrc}" /><img alt="${alt}" src="${lightSrc}" width="${widthAttr}" /></picture>`;
 }
 
 function linkedPictureTag(name, alt, href, opts = {}) {
   if (!href) return responsivePictureTag(name, alt, opts);
-  return `<a href="${href}" target="_blank" rel="noopener noreferrer">${responsivePictureTag(name, alt, opts)}</a>`;
+  return `<a href="${href}">${responsivePictureTag(name, alt, opts)}</a>`;
 }
 
 function resolveLeetCodeCommentData(commentRes, data) {
@@ -67,18 +62,20 @@ function buildReadme(config, data, lcCommentData) {
   const dailyPlatforms = config.platforms.daily.filter((p) => p.name && p.url);
   const portfolioUrl = codingPlatforms.find((p) => p.id === 'portfolio')?.url || 'https://nithishsportfolio.vercel.app';
 
-  const projectLinks = config.projects
-    .filter((p) => p.verified && p.url)
-    .map((p) => `[${p.title}](${p.url})`)
-    .join(' · ');
+  const projectCards = config.projects.map((p) => {
+    const alt = `${p.title} — ${p.subtitle} (${p.technologies.join(', ')})`;
+    return p.verified && p.url
+      ? linkedPictureTag(`project-${p.id}`, alt, p.url, { widthAttr: '48%' })
+      : responsivePictureTag(`project-${p.id}`, `${alt} [Needs confirmation]`, { widthAttr: '48%' });
+  });
 
-  const codingLinks = codingPlatforms
-    .map((p) => `[${p.name}](${p.url})`)
-    .join(' · ');
+  const codingCards = codingPlatforms
+    .map((p) => linkedPictureTag(`platform-${p.id}`, `${p.name} profile for ${p.handle || config.profile.displayName}`, p.url, { widthAttr: '24%' }))
+    .join('\n  &nbsp;\n  ');
 
-  const dailyLinks = dailyPlatforms
-    .map((p) => `[${p.name}](${p.url})`)
-    .join(' · ');
+  const dailyCards = dailyPlatforms
+    .map((p) => linkedPictureTag(`platform-${p.id}`, `${p.name} profile for ${p.handle || config.profile.displayName}`, p.url, { widthAttr: '24%' }))
+    .join('\n  &nbsp;\n  ');
 
   const ghRange = data.github?.value?.rangeStart && data.github?.value?.rangeEnd
     ? `${data.github.value.rangeStart} to ${data.github.value.rangeEnd}`
@@ -113,15 +110,27 @@ ${linkedPictureTag('leetcode-stats', '05 LeetCode Activity, Heatmap and Badges f
 
 <br />
 
-${responsivePictureTag('projects', '06 Featured Projects: NiyamGraph, SETU, HomeTalent, Anti Spoofing')}
-
-${projectLinks}
+${responsivePictureTag('section-projects', '06 Featured Projects')}
+<p align="center">
+  ${projectCards[0]}
+  &nbsp;&nbsp;
+  ${projectCards[1]}
+</p>
+<p align="center">
+  ${projectCards[2]}
+  &nbsp;&nbsp;
+  ${projectCards[3]}
+</p>
 
 <br />
 
-${responsivePictureTag('platforms', '07 Platforms: Coding & Professional and Beyond Coding')}
-
-${codingLinks} · ${dailyLinks}
+${responsivePictureTag('section-platforms', '07 Platforms')}
+<p align="center">
+  ${codingCards}
+</p>
+<p align="center">
+  ${dailyCards}
+</p>
 
 <br />
 
@@ -186,11 +195,24 @@ async function main() {
         ['tech-stack', renderTechStackCard(config, palette, opts)],
         ['github-stats', renderGitHubAndLanguagesCard(data, palette, opts)],
         ['contributions', renderContributionsCard(data, palette, opts)],
-        ['projects', renderProjectsBoxCard(config, data.github?.value?.projectMeta, palette, opts)],
-        ['platforms', renderPlatformsBoxCard(config, data.platforms, palette, opts)]
+        ['section-projects', renderSectionTitleCard('06', 'FEATURED PROJECTS', 'verified repositories', palette, opts)],
+        ['section-platforms', renderSectionTitleCard('07', 'PLATFORMS', 'coding & daily consistency', palette, opts)]
       ];
 
-      // LeetCode and Footer are always dark in both GitHub themes
+      for (const project of config.projects) {
+        const meta = data.github?.value?.projectMeta?.[project.id] || null;
+        pairs.push([`project-${project.id}`, renderProjectCard(project, meta, palette, opts)]);
+      }
+
+      const activePlatforms = [
+        ...config.platforms.coding.filter((p) => p.name && p.url),
+        ...config.platforms.daily.filter((p) => p.name && p.url)
+      ];
+      for (const plat of activePlatforms) {
+        const statusRec = data.platforms?.[plat.id] || null;
+        pairs.push([`platform-${plat.id}`, renderPlatformButtonCard(plat, statusRec, palette, opts)]);
+      }
+
       if (themeKey === 'dark') {
         pairs.push(['leetcode-stats', renderLeetCodeCard(data, darkPalette, opts)]);
         pairs.push(['footer', renderFooterCard(darkPalette, opts)]);
@@ -206,7 +228,6 @@ async function main() {
 
   await Promise.all(tasks);
 
-  // Remove stale SVGs
   const existing = await fs.readdir(CARDS_DIR);
   for (const file of existing) {
     if (file.endsWith('.svg') && !generatedFiles.has(file)) {
