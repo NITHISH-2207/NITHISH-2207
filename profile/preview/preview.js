@@ -8,18 +8,22 @@ const dataBadge = document.getElementById('dataBadge');
 const provenanceSummary = document.getElementById('provenanceSummary');
 
 let currentTheme = 'light';
+let currentViewport = 'desktop';
 let cachedConfig = null;
 let cachedLatest = null;
 
 function cardSrc(name) {
-  return `/profile/cards/${name}-${currentTheme}.svg`;
+  const mobileSuffix = currentViewport === 'mobile' ? '-mobile' : '';
+  return `/profile/cards/${name}${mobileSuffix}-${currentTheme}.svg`;
 }
 
 function imgNode(name, alt, href = null) {
   const img = document.createElement('img');
   img.src = cardSrc(name);
   img.alt = alt;
-  img.loading = 'lazy';
+  img.style.width = '100%';
+  img.style.height = 'auto';
+  img.style.display = 'block';
   if (!href) return img;
   const a = document.createElement('a');
   a.href = href;
@@ -40,30 +44,35 @@ function renderPreview() {
     readmeBody.appendChild(div);
   };
 
-  const heading = (text) => {
-    const h = document.createElement('h3');
-    h.className = 'section-heading';
-    h.textContent = text;
-    readmeBody.appendChild(h);
-  };
+  // Header
+  full('header', cachedConfig.profile.displayName);
 
-  // 01-03
-  full('header', `${cachedConfig.profile.displayName} Header`);
-  full('about', 'About NITHISH');
-  full('tech-stack', 'Tech Stack');
+  // Link badges (shields.io)
+  const badgesRow = document.createElement('div');
+  badgesRow.className = 'badges-row';
+  for (const b of (cachedConfig.linkBadges || []).filter((x) => x.url && !x.url.includes('[ADD'))) {
+    const a = document.createElement('a');
+    a.href = b.url;
+    a.target = '_blank';
+    a.rel = 'noopener noreferrer';
+    const img = document.createElement('img');
+    const logo = b.logo ? `&logo=${encodeURIComponent(b.logo)}&logoColor=white` : '';
+    img.src = `https://img.shields.io/badge/${encodeURIComponent(b.label)}-1a7f37?style=for-the-badge${logo}`;
+    img.alt = b.label;
+    a.appendChild(img);
+    badgesRow.appendChild(a);
+  }
+  readmeBody.appendChild(badgesRow);
 
-  // 04 + 05 side-by-side
-  const statsRow = document.createElement('div');
-  statsRow.className = 'row-split';
-  statsRow.appendChild(imgNode('github-stats', 'GitHub Statistics'));
-  statsRow.appendChild(imgNode('languages', 'Most Used Languages'));
-  readmeBody.appendChild(statsRow);
+  // 01-05
+  full('about', '01 About Me');
+  full('tech-stack', '02 Technical Skills');
+  full('github-stats', '03 GitHub Statistics and Most Used Languages');
+  full('contributions', '04 Contribution Activity and Streak');
+  full('leetcode-stats', '05 LeetCode Activity, Heatmap and Badges', 'https://leetcode.com/u/NITHISH__SELVARAJ/');
 
-  // 06
-  full('contributions', 'Contribution Activity and Streak');
-
-  // 07 Featured Projects (2x2)
-  heading('07 · Featured Projects');
+  // 06 Featured Projects
+  full('section-projects', '06 Featured Projects');
   const projGrid = document.createElement('div');
   projGrid.className = 'row-split';
   for (const p of cachedConfig.projects) {
@@ -71,11 +80,8 @@ function renderPreview() {
   }
   readmeBody.appendChild(projGrid);
 
-  // 08
-  full('leetcode', 'LeetCode Progress', 'https://leetcode.com/u/NITHISH__SELVARAJ/');
-
-  // 09 Platforms
-  heading('09 · Platforms — Coding & Professional');
+  // 07 Platforms
+  full('section-platforms', '07 Platforms');
   const codingRow = document.createElement('div');
   codingRow.className = 'row-platforms-5';
   for (const p of cachedConfig.platforms.coding.filter((x) => x.name && x.url)) {
@@ -83,7 +89,6 @@ function renderPreview() {
   }
   readmeBody.appendChild(codingRow);
 
-  heading('Beyond Coding: Daily Consistency');
   const dailyRow = document.createElement('div');
   dailyRow.className = 'row-platforms-auto';
   for (const p of cachedConfig.platforms.daily.filter((x) => x.name && x.url)) {
@@ -91,7 +96,7 @@ function renderPreview() {
   }
   readmeBody.appendChild(dailyRow);
 
-  // 10 Footer
+  // Footer
   full('footer', 'Terminal Footer');
 }
 
@@ -104,9 +109,11 @@ function setTheme(theme) {
 }
 
 function setViewport(vp) {
+  currentViewport = vp;
   root.setAttribute('data-viewport', vp);
   btnDesktop.classList.toggle('active', vp === 'desktop');
   btnMobile.classList.toggle('active', vp === 'mobile');
+  renderPreview();
 }
 
 btnLight.addEventListener('click', () => setTheme('light'));
@@ -125,8 +132,7 @@ async function init() {
     dataBadge.textContent = `LIVE DATA (${cachedLatest.github?.date || 'verified'})`;
     provenanceSummary.textContent = `GitHub: ${cachedLatest.github?.status} · LeetCode: ${cachedLatest.leetcode?.status}`;
   } else {
-    dataBadge.textContent = 'NO LIVE DATA (MANUAL/UNAVAILABLE)';
-    dataBadge.classList.add('sample');
+    dataBadge.textContent = 'MANUAL / UNAVAILABLE';
     provenanceSummary.textContent = 'Run npm run fetch to populate live data';
   }
   renderPreview();

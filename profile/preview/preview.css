@@ -1,16 +1,16 @@
 :root {
-  --page-bg: #f6f8fa;
+  --page-bg: #ffffff;
   --card-bg: #ffffff;
   --border: #d0d7de;
   --text: #1f2328;
-  --muted: #656d76;
-  --accent: #e1141a;
+  --muted: #59636e;
+  --accent: #2ea043;
 }
 
 html[data-theme="dark"] {
   --page-bg: #0d1117;
   --card-bg: #0d1117;
-  --border: #30363d;
+  --border: #1f3a2c;
   --text: #e6edf3;
   --muted: #8b949e;
 }
@@ -113,7 +113,7 @@ body {
 }
 
 html[data-viewport="mobile"] .gh-readme {
-  max-width: 390px;
+  max-width: 375px;
 }
 
 .gh-readme-header {
@@ -151,9 +151,15 @@ html[data-viewport="mobile"] .gh-readme-body {
   color: var(--text);
 }
 
-.row-full img {
-  width: 100%;
-  height: auto;
+.badges-row {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+}
+
+.badges-row img {
+  height: 28px;
   display: block;
 }
 

@@ -1,72 +1,51 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="628" height="248" viewBox="0 0 628 248" role="img" aria-label="NiyamGraph — Rule-Aware Approval &amp; Compliance Intelligence Platform">
+<svg xmlns="http://www.w3.org/2000/svg" width="422" height="220" viewBox="0 0 422 220" role="img" aria-label="NiyamGraph — Rule-Aware Approval &amp; Compliance Intelligence Platform">
   <title>NiyamGraph — Rule-Aware Approval &amp; Compliance Intelligence Platform</title>
   <defs>
-    <pattern id="pxGrid" width="24" height="24" patternUnits="userSpaceOnUse">
-      <rect x="0" y="0" width="1" height="1" fill="#EAD3CC" opacity="0.65"/>
-    </pattern>
     
   </defs>
   <style>
-    .bg-card { fill: #FBF3EC; stroke: #EAD3CC; stroke-width: 1.5; }
+    .bg-card { fill: #ffffff; stroke: #d0d7de; stroke-width: 1.5; }
     .px-pulse { animation: pxPulse 12s ease-in-out infinite; }
-    .px-float { animation: pxFloat 13s ease-in-out infinite; }
     .cursor-blink { animation: blink 1.1s steps(2, start) infinite; }
-    @keyframes pxPulse { 0%, 100% { opacity: 0.45; } 50% { opacity: 0.95; } }
-    @keyframes pxFloat { 0%, 100% { transform: translateY(0px); } 50% { transform: translateY(-4px); } }
+    @keyframes pxPulse { 0%, 100% { opacity: 0.65; } 50% { opacity: 1; } }
     @keyframes blink { 0%, 49% { opacity: 1; } 50%, 100% { opacity: 0; } }
     @media (prefers-reduced-motion: reduce) {
       *, *::before, *::after {
         animation: none !important;
         transition: none !important;
       }
-      .reveal-clip { width: 100% !important; opacity: 1 !important; }
-      .fade-in-once { opacity: 1 !important; transform: none !important; }
     }
     
   </style>
-  <rect class="bg-card" x="1" y="1" width="626" height="246" rx="8"/>
-  <rect x="2" y="2" width="624" height="244" rx="7" fill="url(#pxGrid)" opacity="0.55"/>
+  <rect class="bg-card" x="1" y="1" width="420" height="218" rx="8"/>
   
-    <rect x="10" y="10" width="4" height="4" fill="#E1141A"/>
-    <rect x="16" y="10" width="4" height="4" fill="#E1141A" opacity="0.5"/>
-    <rect x="10" y="16" width="4" height="4" fill="#E1141A" opacity="0.5"/>
-    <rect x="614" y="10" width="4" height="4" fill="#E1141A"/>
-    <rect x="608" y="10" width="4" height="4" fill="#E1141A" opacity="0.5"/>
-    <rect x="10" y="234" width="4" height="4" fill="#E1141A"/>
-    <rect x="614" y="234" width="4" height="4" fill="#E1141A"/>
-  
-  
-    <rect x="28" y="24" width="10" height="10" rx="1" fill="#E1141A" class="px-pulse"/>
-    <text x="46" y="34" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif" font-size="18" font-weight="800" fill="#1E0B0C">NiyamGraph</text>
-    <text x="600" y="33" text-anchor="end" font-family="'JetBrains Mono', 'Cascadia Code', 'Fira Code', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" fill="#E1141A">github.com/NiyamGraph ↗</text>
-    <text x="28" y="56" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif" font-size="12.5" font-weight="600" fill="#7A5E5A">Rule-Aware Approval &amp; Compliance Intelligence Platform</text>
-    <line x1="28" y1="68" x2="600" y2="68" stroke="#EAD3CC" stroke-width="1"/>
-    <text x="28" y="94" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif" font-size="13.5" fill="#1E0B0C">Approval and compliance workflows with rule-aware decision</text><text x="28" y="115" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif" font-size="13.5" fill="#1E0B0C">support and recorded authority decisions.</text>
+    <rect x="22" y="22" width="10" height="10" rx="2" fill="#2ea043" class="px-pulse"/>
+    <text x="40" y="32" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif" font-size="17" font-weight="700" fill="#1a7f37">NiyamGraph</text>
+    <text x="400" y="31" text-anchor="end" font-family="'JetBrains Mono', 'Cascadia Code', 'Fira Code', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12" fill="#1a7f37">NiyamGraph ↗</text>
+    <text x="22" y="54" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif" font-size="13" font-weight="600" fill="#59636e">Rule-Aware Approval &amp; Compliance Intelligen…</text>
+    <line x1="22" y1="66" x2="400" y2="66" stroke="#d0d7de" stroke-width="1"/>
+    <text x="22" y="90" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif" font-size="14" fill="#1f2328">Approval and compliance workflows with</text><text x="22" y="112" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif" font-size="14" fill="#1f2328">rule-aware decision support and recorded</text><text x="22" y="134" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif" font-size="14" fill="#1f2328">authority decisions.</text>
     
       <g>
-        <rect x="28" y="176" width="54" height="22" rx="4" fill="#F6EAE0" stroke="#EAD3CC" stroke-width="1"/>
-        <rect x="34" y="183" width="6" height="6" rx="1" fill="#F7C6BF"/>
-        <text x="44" y="191" font-family="'JetBrains Mono', 'Cascadia Code', 'Fira Code', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10.5" font-weight="600" fill="#1E0B0C">React</text>
+        <rect x="22" y="158" width="56" height="24" rx="4" fill="#f6f8fa" stroke="#d0d7de" stroke-width="1"/>
+        <text x="31" y="174" font-family="'JetBrains Mono', 'Cascadia Code', 'Fira Code', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12" font-weight="600" fill="#1f2328">React</text>
       </g>
     
       <g>
-        <rect x="90" y="176" width="90" height="22" rx="4" fill="#F6EAE0" stroke="#EAD3CC" stroke-width="1"/>
-        <rect x="96" y="183" width="6" height="6" rx="1" fill="#F08A80"/>
-        <text x="106" y="191" font-family="'JetBrains Mono', 'Cascadia Code', 'Fira Code', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10.5" font-weight="600" fill="#1E0B0C">TypeScript</text>
+        <rect x="86" y="158" width="94" height="24" rx="4" fill="#f6f8fa" stroke="#d0d7de" stroke-width="1"/>
+        <text x="95" y="174" font-family="'JetBrains Mono', 'Cascadia Code', 'Fira Code', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12" font-weight="600" fill="#1f2328">TypeScript</text>
       </g>
     
       <g>
-        <rect x="188" y="176" width="68" height="22" rx="4" fill="#F6EAE0" stroke="#EAD3CC" stroke-width="1"/>
-        <rect x="194" y="183" width="6" height="6" rx="1" fill="#E1141A"/>
-        <text x="204" y="191" font-family="'JetBrains Mono', 'Cascadia Code', 'Fira Code', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10.5" font-weight="600" fill="#1E0B0C">FastAPI</text>
+        <rect x="188" y="158" width="71" height="24" rx="4" fill="#f6f8fa" stroke="#d0d7de" stroke-width="1"/>
+        <text x="197" y="174" font-family="'JetBrains Mono', 'Cascadia Code', 'Fira Code', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12" font-weight="600" fill="#1f2328">FastAPI</text>
       </g>
     
       <g>
-        <rect x="264" y="176" width="90" height="22" rx="4" fill="#F6EAE0" stroke="#EAD3CC" stroke-width="1"/>
-        <rect x="270" y="183" width="6" height="6" rx="1" fill="#F7C6BF"/>
-        <text x="280" y="191" font-family="'JetBrains Mono', 'Cascadia Code', 'Fira Code', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10.5" font-weight="600" fill="#1E0B0C">PostgreSQL</text>
+        <rect x="267" y="158" width="94" height="24" rx="4" fill="#f6f8fa" stroke="#d0d7de" stroke-width="1"/>
+        <text x="276" y="174" font-family="'JetBrains Mono', 'Cascadia Code', 'Fira Code', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12" font-weight="600" fill="#1f2328">PostgreSQL</text>
       </g>
     
-    <text x="28" y="232" font-family="'JetBrains Mono', 'Cascadia Code', 'Fira Code', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="10.5" fill="#7A5E5A">★ 0 · Updated 2026-11-06</text>
+    <text x="22" y="202" font-family="'JetBrains Mono', 'Cascadia Code', 'Fira Code', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12" fill="#59636e">★ 0 · Updated 2026-11-06</text>
   
 </svg>

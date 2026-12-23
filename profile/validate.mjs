@@ -11,12 +11,10 @@ async function main() {
 
   const readme = await fs.readFile(README_PATH, 'utf8');
 
-  // 1. Check no SAMPLE data leaked into README or cards
   if (/\bSAMPLE\b/i.test(readme)) {
     errors.push('README.md contains the word SAMPLE');
   }
 
-  // 2. Check all referenced SVG files exist in profile/cards/
   const srcMatches = [...readme.matchAll(/(?:srcset|src)="(profile\/cards\/[^"]+)"/g)].map((m) => m[1]);
   const uniqueSrcs = [...new Set(srcMatches)];
   if (uniqueSrcs.length === 0) {
@@ -32,7 +30,6 @@ async function main() {
     }
   }
 
-  // 3. Check every <img> has non-empty alt text
   const imgTags = [...readme.matchAll(/<img\s+[^>]*>/g)].map((m) => m[0]);
   for (const tag of imgTags) {
     const altMatch = tag.match(/alt="([^"]*)"/);
@@ -41,7 +38,6 @@ async function main() {
     }
   }
 
-  // 4. Validate all SVGs in profile/cards/
   const svgFiles = (await fs.readdir(CARDS_DIR)).filter((f) => f.endsWith('.svg'));
   for (const file of svgFiles) {
     const full = path.join(CARDS_DIR, file);
@@ -62,6 +58,16 @@ async function main() {
     }
     if (/\bSAMPLE\b/.test(content)) {
       errors.push(`${file}: contains SAMPLE marker`);
+    }
+    if (file.startsWith('header-') && /<text[\s>]/i.test(content)) {
+      errors.push(`${file}: header must not contain <text> tags`);
+    }
+
+    // Check minimum font size >= 12px
+    const fontSizes = [...content.matchAll(/font-size="([\d.]+)"/g)].map((m) => Number(m[1]));
+    const tooSmall = fontSizes.filter((s) => s < 12);
+    if (tooSmall.length > 0) {
+      errors.push(`${file}: has font-size below 12px (${tooSmall.join(', ')})`);
     }
 
     try {

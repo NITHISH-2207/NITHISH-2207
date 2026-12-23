@@ -1,48 +1,31 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="240" height="92" viewBox="0 0 240 92" role="img" aria-label="LinkedIn (nithish2203)">
+<svg xmlns="http://www.w3.org/2000/svg" width="204" height="88" viewBox="0 0 204 88" role="img" aria-label="LinkedIn (nithish2203)">
   <title>LinkedIn (nithish2203)</title>
   <defs>
-    <pattern id="pxGrid" width="24" height="24" patternUnits="userSpaceOnUse">
-      <rect x="0" y="0" width="1" height="1" fill="#EAD3CC" opacity="0.65"/>
-    </pattern>
     
   </defs>
   <style>
-    .bg-card { fill: #FBF3EC; stroke: #EAD3CC; stroke-width: 1.5; }
+    .bg-card { fill: #ffffff; stroke: #d0d7de; stroke-width: 1.5; }
     .px-pulse { animation: pxPulse 12s ease-in-out infinite; }
-    .px-float { animation: pxFloat 13s ease-in-out infinite; }
     .cursor-blink { animation: blink 1.1s steps(2, start) infinite; }
-    @keyframes pxPulse { 0%, 100% { opacity: 0.45; } 50% { opacity: 0.95; } }
-    @keyframes pxFloat { 0%, 100% { transform: translateY(0px); } 50% { transform: translateY(-4px); } }
+    @keyframes pxPulse { 0%, 100% { opacity: 0.65; } 50% { opacity: 1; } }
     @keyframes blink { 0%, 49% { opacity: 1; } 50%, 100% { opacity: 0; } }
     @media (prefers-reduced-motion: reduce) {
       *, *::before, *::after {
         animation: none !important;
         transition: none !important;
       }
-      .reveal-clip { width: 100% !important; opacity: 1 !important; }
-      .fade-in-once { opacity: 1 !important; transform: none !important; }
     }
     
   </style>
-  <rect class="bg-card" x="1" y="1" width="238" height="90" rx="8"/>
-  <rect x="2" y="2" width="236" height="88" rx="7" fill="url(#pxGrid)" opacity="0.55"/>
+  <rect class="bg-card" x="1" y="1" width="202" height="86" rx="8"/>
   
-    <rect x="10" y="10" width="4" height="4" fill="#E1141A"/>
-    <rect x="16" y="10" width="4" height="4" fill="#E1141A" opacity="0.5"/>
-    <rect x="10" y="16" width="4" height="4" fill="#E1141A" opacity="0.5"/>
-    <rect x="226" y="10" width="4" height="4" fill="#E1141A"/>
-    <rect x="220" y="10" width="4" height="4" fill="#E1141A" opacity="0.5"/>
-    <rect x="10" y="78" width="4" height="4" fill="#E1141A"/>
-    <rect x="226" y="78" width="4" height="4" fill="#E1141A"/>
-  
-  
-    <rect x="0" y="0" width="4" height="92" fill="#E1141A"/>
-    <g transform="translate(18, 22)">
-      <rect x="0" y="0" width="20" height="20" rx="3" fill="none" stroke="#E1141A" stroke-width="1.6"/>
-      <text x="10" y="14.399999999999999" text-anchor="middle" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif" font-size="11" font-weight="700" fill="#E1141A">in</text>
+    <rect x="0" y="0" width="4" height="88" fill="#2ea043"/>
+    <g transform="translate(16, 20)">
+      <rect x="0" y="0" width="20" height="20" rx="3" fill="none" stroke="#1a7f37" stroke-width="1.6"/>
+      <text x="10" y="14.399999999999999" text-anchor="middle" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif" font-size="12" font-weight="700" fill="#1a7f37">in</text>
     </g>
-    <text x="48" y="37" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif" font-size="15" font-weight="700" fill="#1E0B0C">LinkedIn</text>
-    <text x="224" y="37" text-anchor="end" font-family="'JetBrains Mono', 'Cascadia Code', 'Fira Code', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12" fill="#E1141A">↗</text>
-    <text x="18" y="66" font-family="'JetBrains Mono', 'Cascadia Code', 'Fira Code', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" fill="#7A5E5A">@nithish2203</text>
+    <text x="44" y="35" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif" font-size="15" font-weight="700" fill="#1a7f37">LinkedIn</text>
+    <text x="190" y="35" text-anchor="end" font-family="'JetBrains Mono', 'Cascadia Code', 'Fira Code', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="13" fill="#1a7f37">↗</text>
+    <text x="16" y="64" font-family="'JetBrains Mono', 'Cascadia Code', 'Fira Code', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12" fill="#59636e">@nithish2203</text>
   
 </svg>

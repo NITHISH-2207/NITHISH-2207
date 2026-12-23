@@ -10,26 +10,58 @@
     "mainDsaLanguage": "Java"
   },
   "theme": {
-    "name": "Pixel Edition",
+    "name": "GitHub Green Edition",
     "light": {
-      "bg": "#FBF3EC",
-      "surface": "#F6EAE0",
-      "border": "#EAD3CC",
-      "text": "#1E0B0C",
-      "muted": "#7A5E5A",
-      "accent": "#E1141A",
-      "pixels": ["#F1E2DD", "#F7C6BF", "#F08A80", "#E1141A", "#9A0B10"]
+      "page": "#ffffff",
+      "bg": "#ffffff",
+      "surface": "#f6f8fa",
+      "border": "#d0d7de",
+      "text": "#1f2328",
+      "muted": "#59636e",
+      "heading": "#1a7f37",
+      "headingAlt": "#1a7f37",
+      "accent": "#2ea043",
+      "pixels": ["#ebedf0", "#9be9a8", "#40c463", "#30a14e", "#216e39"]
     },
     "dark": {
-      "bg": "#140A0B",
-      "surface": "#1D1011",
-      "border": "#2E1A1C",
-      "text": "#FBF3EC",
-      "muted": "#A98F8B",
-      "accent": "#E1141A",
-      "pixels": ["#24100F", "#5A0D12", "#9A1218", "#E1141A", "#FF5A5E"]
+      "page": "#0d1117",
+      "bg": "#161b22",
+      "surface": "#0d1117",
+      "border": "#1f3a2c",
+      "text": "#e6edf3",
+      "muted": "#8b949e",
+      "heading": "#39d353",
+      "headingAlt": "#56d364",
+      "accent": "#2ea043",
+      "pixels": ["#161b22", "#0e4429", "#006d32", "#26a641", "#39d353"]
     }
   },
+  "linkBadges": [
+    {
+      "id": "portfolio",
+      "label": "Portfolio",
+      "url": "",
+      "logo": "googlechrome"
+    },
+    {
+      "id": "leetcode",
+      "label": "LeetCode",
+      "url": "https://leetcode.com/u/NITHISH__SELVARAJ/",
+      "logo": "leetcode"
+    },
+    {
+      "id": "linkedin",
+      "label": "LinkedIn",
+      "url": "https://www.linkedin.com/in/nithish2203/",
+      "logo": "linkedin"
+    },
+    {
+      "id": "github",
+      "label": "GitHub",
+      "url": "https://github.com/NITHISH-2207",
+      "logo": "github"
+    }
+  ],
   "about": [
     "Third-year B.Tech IT student at Kongu Engineering College.",
     "Interested in software development and problem-solving.",

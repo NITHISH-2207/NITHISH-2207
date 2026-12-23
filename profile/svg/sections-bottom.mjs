@@ -1,53 +1,64 @@
 import { MONO, SANS, esc, renderIconSvg, sectionHeader, svgShell, truncate, wrapText } from './utils.mjs';
 
-export function renderProjectCard(project, meta, palette, { isSample = false } = {}) {
-  const w = 628;
-  const h = 248;
+export function renderSectionBannerCard(num, title, subtitle, palette, { mobile = false } = {}) {
+  const w = mobile ? 420 : 860;
+  const h = 58;
+  const pad = mobile ? 20 : 24;
+  const body = `
+    <rect x="${pad}" y="17" width="32" height="24" rx="4" fill="${palette.surface}" stroke="${palette.border}" stroke-width="1"/>
+    <text x="${pad + 16}" y="33" text-anchor="middle" font-family="${MONO}" font-size="12" font-weight="700" fill="${palette.headingAlt}">${esc(num)}</text>
+    <text x="${pad + 44}" y="35" font-family="${SANS}" font-size="17" font-weight="700" fill="${palette.heading}">${esc(title)}</text>
+    ${subtitle && !mobile ? `<text x="${w - pad}" y="34" text-anchor="end" font-family="${MONO}" font-size="12" fill="${palette.muted}">${esc(subtitle)}</text>` : ''}
+  `;
+  return svgShell({ width: w, height: h, title: `${num} ${title}`, palette, body });
+}
 
-  const title = truncate(project.title, 34);
-  const subtitle = truncate(project.subtitle, 56);
-  const descLines = wrapText(project.description, 64, 3);
-  const statusLabel = project.verified ? `github.com/${project.repo}` : 'Needs confirmation';
+export function renderProjectCard(project, meta, palette, { mobile = false } = {}) {
+  const w = mobile ? 420 : 422;
+  const pad = mobile ? 20 : 22;
+  const title = truncate(project.title, 28);
+  const subtitle = truncate(project.subtitle, 44);
+  const descLines = wrapText(project.description, mobile ? 46 : 48, 3);
+  const statusLabel = project.verified ? `${project.repo} ↗` : 'Needs confirmation';
 
-  // Tech chips
-  let cx = 28;
-  let cy = 176;
-  const chips = project.technologies.map((tech, idx) => {
-    const chipW = Math.round(18 + tech.length * 7.2);
-    if (cx + chipW > w - 28) {
-      cx = 28;
-      cy += 26;
+  let cx = pad;
+  let cy = 158;
+  const chips = [];
+  project.technologies.forEach((tech) => {
+    const chipW = Math.round(18 + tech.length * 7.6);
+    if (cx + chipW > w - pad) {
+      cx = pad;
+      cy += 30;
     }
     const x = cx;
     const y = cy;
     cx += chipW + 8;
-    const shade = palette.pixels[(idx % 3) + 1];
-    return `
+    chips.push(`
       <g>
-        <rect x="${x}" y="${y}" width="${chipW}" height="22" rx="4" fill="${palette.surface}" stroke="${palette.border}" stroke-width="1"/>
-        <rect x="${x + 6}" y="${y + 7}" width="6" height="6" rx="1" fill="${shade}"/>
-        <text x="${x + 16}" y="${y + 15}" font-family="${MONO}" font-size="10.5" font-weight="600" fill="${palette.text}">${esc(tech)}</text>
+        <rect x="${x}" y="${y}" width="${chipW}" height="24" rx="4" fill="${palette.surface}" stroke="${palette.border}" stroke-width="1"/>
+        <text x="${x + 9}" y="${y + 16}" font-family="${MONO}" font-size="12" font-weight="600" fill="${palette.text}">${esc(tech)}</text>
       </g>
-    `;
+    `);
   });
 
+  const footerY = cy + 44;
+  const h = footerY + 18;
   const metaParts = [];
   if (meta?.stars != null) metaParts.push(`★ ${meta.stars}`);
   if (meta?.pushedAt) metaParts.push(`Updated ${meta.pushedAt}`);
-  if (isSample) metaParts.push('SAMPLE');
   const metaText = metaParts.join(' · ') || 'Verified repository';
 
   const body = `
-    <rect x="28" y="24" width="10" height="10" rx="1" fill="${palette.accent}" class="px-pulse"/>
-    <text x="46" y="34" font-family="${SANS}" font-size="18" font-weight="800" fill="${palette.text}">${esc(title)}</text>
-    <text x="${w - 28}" y="33" text-anchor="end" font-family="${MONO}" font-size="11" fill="${palette.accent}">${esc(statusLabel)} ↗</text>
-    <text x="28" y="56" font-family="${SANS}" font-size="12.5" font-weight="600" fill="${palette.muted}">${esc(subtitle)}</text>
-    <line x1="28" y1="68" x2="${w - 28}" y2="68" stroke="${palette.border}" stroke-width="1"/>
+    <rect x="${pad}" y="22" width="10" height="10" rx="2" fill="${palette.accent}" class="px-pulse"/>
+    <text x="${pad + 18}" y="32" font-family="${SANS}" font-size="17" font-weight="700" fill="${palette.heading}">${esc(title)}</text>
+    <text x="${w - pad}" y="31" text-anchor="end" font-family="${MONO}" font-size="12" fill="${palette.headingAlt}">${esc(statusLabel)}</text>
+    <text x="${pad}" y="54" font-family="${SANS}" font-size="13" font-weight="600" fill="${palette.muted}">${esc(subtitle)}</text>
+    <line x1="${pad}" y1="66" x2="${w - pad}" y2="66" stroke="${palette.border}" stroke-width="1"/>
     ${descLines
-      .map((line, i) => `<text x="28" y="${94 + i * 21}" font-family="${SANS}" font-size="13.5" fill="${palette.text}">${esc(line)}</text>`)
+      .map((line, i) => `<text x="${pad}" y="${90 + i * 22}" font-family="${SANS}" font-size="14" fill="${palette.text}">${esc(line)}</text>`)
       .join('')}
     ${chips.join('')}
-    <text x="28" y="232" font-family="${MONO}" font-size="10.5" fill="${palette.muted}">${esc(metaText)}</text>
+    <text x="${pad}" y="${footerY}" font-family="${MONO}" font-size="12" fill="${palette.muted}">${esc(metaText)}</text>
   `;
 
   return svgShell({
@@ -59,105 +70,254 @@ export function renderProjectCard(project, meta, palette, { isSample = false } =
   });
 }
 
-export function renderLeetCodeCard(data, palette, { isSample = false } = {}) {
-  const w = 1280;
-  const h = 330;
+function renderBadgeGlyph(badgeName, x, y, palette) {
+  const lower = badgeName.toLowerCase();
+  if (lower.includes('200')) {
+    return `
+      <rect x="${x}" y="${y}" width="22" height="22" rx="4" fill="${palette.pixels[4]}"/>
+      <text x="${x + 11}" y="${y + 15}" text-anchor="middle" font-family="${MONO}" font-size="12" font-weight="800" fill="#ffffff">200</text>
+    `;
+  }
+  if (lower.includes('100')) {
+    return `
+      <rect x="${x}" y="${y}" width="22" height="22" rx="4" fill="${palette.pixels[3]}"/>
+      <text x="${x + 11}" y="${y + 15}" text-anchor="middle" font-family="${MONO}" font-size="12" font-weight="800" fill="#ffffff">100</text>
+    `;
+  }
+  if (lower.includes('50')) {
+    return `
+      <rect x="${x}" y="${y}" width="22" height="22" rx="4" fill="${palette.pixels[2]}"/>
+      <text x="${x + 11}" y="${y + 15}" text-anchor="middle" font-family="${MONO}" font-size="12" font-weight="800" fill="#ffffff">50</text>
+    `;
+  }
+  return `
+    <rect x="${x}" y="${y}" width="22" height="22" rx="4" fill="${palette.pixels[1]}" stroke="${palette.border}" stroke-width="1"/>
+    <polygon points="${x + 11},${y + 4} ${x + 13},${y + 9} ${x + 18},${y + 9} ${x + 14},${y + 13} ${x + 15},${y + 18} ${x + 11},${y + 15} ${x + 7},${y + 18} ${x + 8},${y + 13} ${x + 4},${y + 9} ${x + 9},${y + 9}" fill="${palette.heading}"/>
+  `;
+}
+
+export function renderLeetCodeCard(data, palette, { mobile = false } = {}) {
   const lc = data.leetcode;
   const v = lc?.value || {};
   const isManual = lc?.freshness === 'manual';
-  const statusTag = isSample ? 'SAMPLE' : isManual ? `Manually verified (${lc.date})` : `Live · ${lc?.date || 'N/A'}`;
+  const statusTag = isManual ? `Manual snapshot, ${lc.date}` : `Live · ${lc?.date || 'N/A'}`;
 
-  // Left block: Total Solved + Easy/Med/Hard bars
-  const total = v.totalSolved ?? 'N/A';
-  const easy = v.easy ?? 'N/A';
-  const med = v.medium ?? 'N/A';
-  const hard = v.hard ?? 'N/A';
+  const totalSolved = v.totalSolved ?? 'N/A';
+  const totalOut = v.totalQuestions != null ? `${totalSolved} / ${v.totalQuestions}` : `${totalSolved}`;
+  const easyStr = v.easyTotal != null ? `${v.easy} / ${v.easyTotal}` : `${v.easy ?? 'N/A'}`;
+  const medStr = v.mediumTotal != null ? `${v.medium} / ${v.mediumTotal}` : `${v.medium ?? 'N/A'}`;
+  const hardStr = v.hardTotal != null ? `${v.hard} / ${v.hardTotal}` : `${v.hard ?? 'N/A'}`;
 
   const diffRows = [
-    { label: 'Easy', val: easy, shade: palette.pixels[1] },
-    { label: 'Medium', val: med, shade: palette.pixels[2] },
-    { label: 'Hard', val: hard, shade: palette.pixels[4] }
-  ].map((d, i) => {
-    const y = 136 + i * 32;
-    const pct = typeof d.val === 'number' && typeof total === 'number' && total > 0 ? Math.max(6, Math.round((d.val / total) * 180)) : 24;
-    return `
-      <g>
-        <text x="48" y="${y + 13}" font-family="${MONO}" font-size="12" font-weight="600" fill="${palette.muted}">${d.label}</text>
-        <rect x="114" y="${y + 3}" width="180" height="10" rx="2" fill="${palette.bg}" stroke="${palette.border}" stroke-width="0.8"/>
-        <rect x="114" y="${y + 3}" width="${pct}" height="10" rx="2" fill="${d.shade}"/>
-        <text x="306" y="${y + 13}" font-family="${MONO}" font-size="12.5" font-weight="700" fill="${palette.text}">${d.val}</text>
-      </g>
-    `;
-  });
-
-  // Middle block: Rank, Contest Rating, Badges, Streak
-  const midStats = [
-    { k: 'Profile Rank', v: v.ranking != null ? `#${Number(v.ranking).toLocaleString('en-US')}` : 'N/A' },
-    { k: 'Contest Rating', v: v.contestRating != null ? `${v.contestRating} (${v.attendedContests ?? 0} contests)` : 'N/A' },
-    { k: 'Badges', v: v.badgeCount != null ? `${v.badgeCount} (${truncate(v.mostRecentBadge || '', 20)})` : 'N/A' },
-    { k: 'Active Days / Streak', v: v.totalActiveDays != null ? `${v.totalActiveDays} days · ${v.streak ?? 0}d streak` : 'N/A' }
+    { label: 'Easy', val: v.easy, max: v.easyTotal || totalSolved, labelVal: easyStr, shade: palette.pixels[2] },
+    { label: 'Medium', val: v.medium, max: v.mediumTotal || totalSolved, labelVal: medStr, shade: palette.pixels[3] },
+    { label: 'Hard', val: v.hard, max: v.hardTotal || totalSolved, labelVal: hardStr, shade: palette.pixels[4] }
   ];
 
-  // Right block: Top languages (explicitly per-language, never summed)
-  const langs = [...(v.solvedByLanguage || [])]
-    .sort((a, b) => b.problemsSolved - a.problemsSolved)
-    .slice(0, 5);
+  const statsList = [
+    { k: 'Contest Rating', v: v.contestRating != null ? `${v.contestRating}` : 'N/A' },
+    { k: 'Submissions', v: v.submissions != null ? `${v.submissions}` : 'N/A' },
+    { k: 'Active Days', v: v.totalActiveDays != null ? `${v.totalActiveDays} days` : 'N/A' },
+    { k: 'Max Streak', v: v.streak != null ? `${v.streak} days` : 'N/A' }
+  ];
 
-  const recent = (v.recentSubmissions || []).slice(0, 3);
+  const targetBadges = (v.badges || []).filter((b) =>
+    /200|100|50|jul/i.test(b.name)
+  ).slice(0, 4);
 
+  const periodNote = v.submissionsPeriod || 'Past 12 months';
+  const calDays = Array.isArray(v.calendarDays) && v.calendarDays.length > 0 ? v.calendarDays : null;
+
+  if (!mobile) {
+    const w = 860;
+    const h = 440;
+    const pad = 24;
+
+    // Top Left: Total Solved + E/M/H bars
+    const barW = 148;
+    const diffMarkup = diffRows.map((d, i) => {
+      const y = 148 + i * 32;
+      const pct = typeof d.val === 'number' && typeof d.max === 'number' && d.max > 0 ? Math.max(8, Math.round((d.val / d.max) * barW)) : 18;
+      return `
+        <text x="${pad + 16}" y="${y + 13}" font-family="${MONO}" font-size="13" font-weight="600" fill="${palette.text}">${d.label}</text>
+        <rect x="${pad + 78}" y="${y + 3}" width="${barW}" height="11" rx="2" fill="${palette.bg}" stroke="${palette.border}" stroke-width="0.8"/>
+        <rect x="${pad + 78}" y="${y + 3}" width="${pct}" height="11" rx="2" fill="${d.shade}"/>
+        <text x="${pad + 382}" y="${y + 13}" text-anchor="end" font-family="${MONO}" font-size="13" font-weight="700" fill="${palette.text}">${d.labelVal}</text>
+      `;
+    }).join('');
+
+    // Top Right: Rating, Submissions, Active Days, Max Streak
+    const rx = 440;
+    const rw = 396;
+    const statMarkup = statsList.map((s, i) => {
+      const col = i % 2;
+      const row = Math.floor(i / 2);
+      const sx = rx + 16 + col * 190;
+      const sy = 96 + row * 72;
+      return `
+        <text x="${sx}" y="${sy}" font-family="${SANS}" font-size="13" fill="${palette.muted}">${esc(s.k)}</text>
+        <text x="${sx}" y="${sy + 28}" font-family="${MONO}" font-size="24" font-weight="800" fill="${palette.text}">${esc(s.v)}</text>
+      `;
+    }).join('');
+
+    // Middle: Submission Heatmap (real data only; otherwise "Data unavailable")
+    let heatmapMarkup = '';
+    if (calDays) {
+      const cell = 11;
+      const gap = 3;
+      const startX = pad + 16;
+      const startY = 282;
+      const firstDate = new Date(calDays[0].date + 'T00:00:00Z');
+      const startOffset = firstDate.getUTCDay();
+      const cells = [];
+      calDays.forEach((d, idx) => {
+        const pos = idx + startOffset;
+        const col = Math.floor(pos / 7);
+        const row = pos % 7;
+        if (col >= 53) return;
+        const x = startX + col * (cell + gap);
+        const y = startY + row * (cell + gap);
+        cells.push(`<rect x="${x}" y="${y}" width="${cell}" height="${cell}" rx="2" fill="${palette.pixels[d.level ?? 0]}" stroke="${palette.border}" stroke-width="0.4"/>`);
+      });
+      heatmapMarkup = cells.join('');
+    } else {
+      heatmapMarkup = `<text x="${w / 2}" y="330" text-anchor="middle" font-family="${MONO}" font-size="14" fill="${palette.muted}">Submission heatmap: Data unavailable</text>`;
+    }
+
+    // Bottom: Badges
+    const badgeMarkup = targetBadges.map((b, i) => {
+      const bx = pad + i * 206;
+      const by = 396;
+      return `
+        <g>
+          ${renderBadgeGlyph(b.name, bx, by, palette)}
+          <text x="${bx + 30}" y="${by + 15}" font-family="${SANS}" font-size="12.5" font-weight="600" fill="${palette.text}">${esc(truncate(b.name, 22))}</text>
+        </g>
+      `;
+    }).join('');
+
+    const body = `
+      ${sectionHeader('05', 'LEETCODE ACTIVITY, HEATMAP & BADGES', `${statusTag} · NITHISH__SELVARAJ`, palette, w, pad)}
+
+      <rect x="${pad}" y="72" width="398" height="176" rx="6" fill="${palette.surface}" stroke="${palette.border}" stroke-width="1"/>
+      <text x="${pad + 16}" y="96" font-family="${MONO}" font-size="12.5" font-weight="700" fill="${palette.heading}">PROBLEMS SOLVED</text>
+      <text x="${pad + 16}" y="128" font-family="${MONO}" font-size="26" font-weight="800" fill="${palette.text}">${totalOut}</text>
+      ${diffMarkup}
+
+      <rect x="${rx}" y="72" width="${rw}" height="176" rx="6" fill="${palette.surface}" stroke="${palette.border}" stroke-width="1"/>
+      ${statMarkup}
+      <text x="${rx + 16}" y="232" font-family="${MONO}" font-size="12" fill="${palette.muted}">Period: ${esc(periodNote)}</text>
+
+      <rect x="${pad}" y="260" width="${w - pad * 2}" height="124" rx="6" fill="${palette.surface}" stroke="${palette.border}" stroke-width="1"/>
+      <text x="${pad + 16}" y="276" font-family="${MONO}" font-size="12" font-weight="700" fill="${palette.heading}">SUBMISSION HEATMAP (${esc(periodNote)})</text>
+      ${heatmapMarkup}
+
+      ${badgeMarkup}
+    `;
+
+    return svgShell({
+      width: w,
+      height: h,
+      title: '05 LeetCode Activity, Heatmap and Badges — NITHISH__SELVARAJ',
+      palette,
+      body
+    });
+  }
+
+  // Mobile 420px stacked layout
+  const w = 420;
+  const pad = 20;
+  const boxW = w - pad * 2;
+  const barW = 110;
+
+  const diffMarkup = diffRows.map((d, i) => {
+    const y = 144 + i * 30;
+    const pct = typeof d.val === 'number' && typeof d.max === 'number' && d.max > 0 ? Math.max(8, Math.round((d.val / d.max) * barW)) : 18;
+    return `
+      <text x="${pad + 14}" y="${y + 12}" font-family="${MONO}" font-size="13" font-weight="600" fill="${palette.text}">${d.label}</text>
+      <rect x="${pad + 76}" y="${y + 2}" width="${barW}" height="10" rx="2" fill="${palette.bg}" stroke="${palette.border}" stroke-width="0.8"/>
+      <rect x="${pad + 76}" y="${y + 2}" width="${pct}" height="10" rx="2" fill="${d.shade}"/>
+      <text x="${w - pad - 14}" y="${y + 12}" text-anchor="end" font-family="${MONO}" font-size="12.5" font-weight="700" fill="${palette.text}">${d.labelVal}</text>
+    `;
+  }).join('');
+
+  const statMarkup = statsList.map((s, i) => {
+    const col = i % 2;
+    const row = Math.floor(i / 2);
+    const sx = pad + 14 + col * 184;
+    const sy = 278 + row * 64;
+    return `
+      <text x="${sx}" y="${sy}" font-family="${SANS}" font-size="12.5" fill="${palette.muted}">${esc(s.k)}</text>
+      <text x="${sx}" y="${sy + 26}" font-family="${MONO}" font-size="22" font-weight="800" fill="${palette.text}">${esc(s.v)}</text>
+    `;
+  }).join('');
+
+  // Recent 26 weeks heatmap for mobile
+  let heatmapMarkup = '';
+  if (calDays) {
+    const recent = calDays.slice(-182);
+    const cell = 11;
+    const gap = 3;
+    const firstDate = new Date(recent[0].date + 'T00:00:00Z');
+    const startOffset = firstDate.getUTCDay();
+    const cells = [];
+    recent.forEach((d, idx) => {
+      const pos = idx + startOffset;
+      const col = Math.floor(pos / 7);
+      const row = pos % 7;
+      if (col >= 26) return;
+      const x = pad + 10 + col * (cell + gap);
+      const y = 434 + row * (cell + gap);
+      cells.push(`<rect x="${x}" y="${y}" width="${cell}" height="${cell}" rx="2" fill="${palette.pixels[d.level ?? 0]}" stroke="${palette.border}" stroke-width="0.4"/>`);
+    });
+    heatmapMarkup = cells.join('');
+  } else {
+    heatmapMarkup = `<text x="${w / 2}" y="486" text-anchor="middle" font-family="${MONO}" font-size="13" fill="${palette.muted}">Heatmap: Data unavailable</text>`;
+  }
+
+  const badgeMarkup = targetBadges.map((b, i) => {
+    const by = 556 + i * 30;
+    return `
+      <g>
+        ${renderBadgeGlyph(b.name, pad, by, palette)}
+        <text x="${pad + 32}" y="${by + 15}" font-family="${SANS}" font-size="13" font-weight="600" fill="${palette.text}">${esc(b.name)}</text>
+      </g>
+    `;
+  }).join('');
+
+  const h = 556 + targetBadges.length * 30 + 16;
   const body = `
-    ${sectionHeader('08', 'LEETCODE PROGRESS', `${statusTag} · NITHISH__SELVARAJ`, palette, w)}
+    ${sectionHeader('05', 'LEETCODE PROGRESS', statusTag, palette, w, pad)}
+    <rect x="${pad}" y="72" width="${boxW}" height="168" rx="6" fill="${palette.surface}" stroke="${palette.border}" stroke-width="1"/>
+    <text x="${pad + 14}" y="96" font-family="${MONO}" font-size="12.5" font-weight="700" fill="${palette.heading}">SOLVED</text>
+    <text x="${pad + 14}" y="126" font-family="${MONO}" font-size="25" font-weight="800" fill="${palette.text}">${totalOut}</text>
+    ${diffMarkup}
 
-    <rect x="28" y="72" width="330" height="186" rx="6" fill="${palette.surface}" stroke="${palette.border}" stroke-width="1"/>
-    <text x="48" y="98" font-family="${MONO}" font-size="11.5" font-weight="600" fill="${palette.muted}">TOTAL SOLVED</text>
-    <text x="48" y="124" font-family="${MONO}" font-size="28" font-weight="800" fill="${palette.text}">${total}</text>
-    ${diffRows.join('')}
+    <rect x="${pad}" y="252" width="${boxW}" height="142" rx="6" fill="${palette.surface}" stroke="${palette.border}" stroke-width="1"/>
+    ${statMarkup}
+    <text x="${pad + 14}" y="382" font-family="${MONO}" font-size="12" fill="${palette.muted}">Period: ${esc(periodNote)}</text>
 
-    <rect x="374" y="72" width="430" height="186" rx="6" fill="${palette.surface}" stroke="${palette.border}" stroke-width="1"/>
-    <text x="394" y="98" font-family="${MONO}" font-size="11.5" font-weight="600" fill="${palette.muted}">RANKING, CONTEST &amp; BADGES</text>
-    ${midStats
-      .map(
-        (m, i) => `
-        <text x="394" y="${128 + i * 32}" font-family="${SANS}" font-size="12.5" fill="${palette.muted}">${esc(m.k)}</text>
-        <text x="786" y="${128 + i * 32}" text-anchor="end" font-family="${MONO}" font-size="12.5" font-weight="700" fill="${palette.text}">${esc(m.v)}</text>
-      `
-      )
-      .join('')}
+    <rect x="${pad}" y="406" width="${boxW}" height="136" rx="6" fill="${palette.surface}" stroke="${palette.border}" stroke-width="1"/>
+    <text x="${pad + 14}" y="424" font-family="${MONO}" font-size="12" font-weight="700" fill="${palette.heading}">HEATMAP (26w)</text>
+    ${heatmapMarkup}
 
-    <rect x="820" y="72" width="432" height="186" rx="6" fill="${palette.surface}" stroke="${palette.border}" stroke-width="1"/>
-    <text x="840" y="98" font-family="${MONO}" font-size="11.5" font-weight="600" fill="${palette.muted}">SOLVED BY LANGUAGE (PER-LANGUAGE)</text>
-    ${langs
-      .map(
-        (l, i) => `
-        <rect x="840" y="${116 + i * 26}" width="8" height="8" rx="1" fill="${palette.pixels[(i % 3) + 2]}"/>
-        <text x="858" y="${124 + i * 26}" font-family="${MONO}" font-size="12" fill="${palette.text}">${esc(l.languageName)}</text>
-        <text x="1232" y="${124 + i * 26}" text-anchor="end" font-family="${MONO}" font-size="12" font-weight="700" fill="${palette.text}">${l.problemsSolved}</text>
-      `
-      )
-      .join('')}
-
-    <rect x="28" y="272" width="1224" height="36" rx="5" fill="${palette.surface}" stroke="${palette.border}" stroke-width="1"/>
-    <text x="44" y="294" font-family="${MONO}" font-size="11" font-weight="700" fill="${palette.accent}">RECENT AC:</text>
-    <text x="126" y="294" font-family="${MONO}" font-size="11" fill="${palette.text}">${esc(
-      recent.length ? recent.map((r) => truncate(r.title, 34)).join('  |  ') : 'No recent submissions fetched'
-    )}</text>
+    ${badgeMarkup}
   `;
 
   return svgShell({
     width: w,
     height: h,
-    title: 'LeetCode Progress — NITHISH__SELVARAJ',
+    title: '05 LeetCode Activity, Heatmap and Badges — NITHISH__SELVARAJ',
     palette,
     body
   });
 }
 
-export function renderPlatformButtonCard(platform, statusRecord, palette) {
-  const w = 240;
-  const h = 92;
-
-  const icon = renderIconSvg(platform.name, 18, 22, 20, palette.accent);
-  const nameX = icon ? 48 : 18;
+export function renderPlatformButtonCard(platform, statusRecord, palette, { mobile = false } = {}) {
+  const w = mobile ? 202 : 204;
+  const h = 88;
+  const icon = renderIconSvg(platform.name, 16, 20, 20, palette.headingAlt);
+  const nameX = icon ? 44 : 16;
 
   let subText = `@${platform.handle || 'profile'}`;
   if (platform.id === 'duolingo' && platform.showStats && statusRecord?.value?.streak != null) {
@@ -167,9 +327,9 @@ export function renderPlatformButtonCard(platform, statusRecord, palette) {
   const body = `
     <rect x="0" y="0" width="4" height="${h}" fill="${palette.accent}"/>
     ${icon}
-    <text x="${nameX}" y="37" font-family="${SANS}" font-size="15" font-weight="700" fill="${palette.text}">${esc(platform.name)}</text>
-    <text x="${w - 16}" y="37" text-anchor="end" font-family="${MONO}" font-size="12" fill="${palette.accent}">↗</text>
-    <text x="18" y="66" font-family="${MONO}" font-size="11" fill="${palette.muted}">${esc(truncate(subText, 28))}</text>
+    <text x="${nameX}" y="35" font-family="${SANS}" font-size="15" font-weight="700" fill="${palette.heading}">${esc(platform.name)}</text>
+    <text x="${w - 14}" y="35" text-anchor="end" font-family="${MONO}" font-size="13" fill="${palette.headingAlt}">↗</text>
+    <text x="16" y="64" font-family="${MONO}" font-size="12" fill="${palette.muted}">${esc(truncate(subText, 24))}</text>
   `;
 
   return svgShell({
@@ -181,21 +341,22 @@ export function renderPlatformButtonCard(platform, statusRecord, palette) {
   });
 }
 
-export function renderFooterCard(palette) {
-  const w = 1280;
-  const h = 116;
+export function renderFooterCard(palette, { mobile = false } = {}) {
+  const w = mobile ? 420 : 860;
+  const h = 104;
+  const pad = mobile ? 20 : 24;
 
-  const squares = [0, 1, 2, 3, 4, 3, 2, 1].map((lvl, idx) => {
-    const x = 960 + idx * 32;
-    const delay = (idx * 1.4).toFixed(1);
-    return `<rect x="${x}" y="46" width="20" height="20" rx="2" fill="${palette.pixels[lvl]}" class="px-pulse" style="animation-delay: ${delay}s"/>`;
-  });
+  const squares = mobile
+    ? ''
+    : [0, 1, 2, 3, 4, 3, 2, 1]
+        .map((lvl, idx) => `<rect x="${w - pad - 210 + idx * 26}" y="42" width="18" height="18" rx="3" fill="${palette.pixels[lvl]}" class="px-pulse" style="animation-delay: ${(idx * 1.4).toFixed(1)}s"/>`)
+        .join('');
 
   const body = `
-    <text x="36" y="46" font-family="${MONO}" font-size="14" font-weight="600" fill="${palette.muted}">nithish@github:~$ <tspan fill="${palette.text}">echo "Thanks for visiting"</tspan></text>
-    <text x="36" y="76" font-family="${MONO}" font-size="16" font-weight="700" fill="${palette.accent}">Thanks for visiting</text>
-    <rect x="234" y="61" width="9" height="17" fill="${palette.accent}" class="cursor-blink"/>
-    ${squares.join('')}
+    <text x="${pad}" y="42" font-family="${MONO}" font-size="14" font-weight="600" fill="${palette.muted}">nithish@github:~$ <tspan fill="${palette.text}">echo "Thanks for visiting"</tspan></text>
+    <text x="${pad}" y="72" font-family="${MONO}" font-size="15" font-weight="700" fill="${palette.headingAlt}">Thanks for visiting</text>
+    <rect x="${pad + 186}" y="58" width="9" height="16" fill="${palette.accent}" class="cursor-blink"/>
+    ${squares}
   `;
 
   return svgShell({

@@ -3,20 +3,23 @@ import path from 'node:path';
 import sharp from 'sharp';
 import { LATEST_PATH, SNAPSHOTS_PATH, readJsonSafe } from './data/provenance.mjs';
 import { renderAboutCard, renderHeaderCard, renderTechStackCard } from './svg/sections-top.mjs';
-import { renderContributionsCard, renderGitHubStatsCard, renderLanguagesCard } from './svg/sections-stats.mjs';
+import { renderContributionsCard, renderGitHubAndLanguagesCard } from './svg/sections-stats.mjs';
 import {
   renderFooterCard,
   renderLeetCodeCard,
   renderPlatformButtonCard,
-  renderProjectCard
+  renderProjectCard,
+  renderSectionBannerCard
 } from './svg/sections-bottom.mjs';
 
 const CONFIG_PATH = path.resolve('profile/config.json');
 const CARDS_DIR = path.resolve('profile/cards');
 const README_PATH = path.resolve('README.md');
 
-function pictureTag(name, alt, widthAttr = '100%') {
+function responsivePictureTag(name, alt, widthAttr = '100%') {
   return `<picture>
+  <source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="profile/cards/${name}-mobile-dark.svg" />
+  <source media="(max-width: 600px)" srcset="profile/cards/${name}-mobile-light.svg" />
   <source media="(prefers-color-scheme: dark)" srcset="profile/cards/${name}-dark.svg" />
   <source media="(prefers-color-scheme: light)" srcset="profile/cards/${name}-light.svg" />
   <img alt="${alt}" src="profile/cards/${name}-light.svg" width="${widthAttr}" />
@@ -24,8 +27,20 @@ function pictureTag(name, alt, widthAttr = '100%') {
 }
 
 function linkedPictureTag(name, alt, href, widthAttr = '100%') {
-  if (!href) return pictureTag(name, alt, widthAttr);
-  return `<a href="${href}" target="_blank" rel="noopener noreferrer">${pictureTag(name, alt, widthAttr)}</a>`;
+  if (!href) return responsivePictureTag(name, alt, widthAttr);
+  return `<a href="${href}" target="_blank" rel="noopener noreferrer">${responsivePictureTag(name, alt, widthAttr)}</a>`;
+}
+
+function buildLinkBadges(config) {
+  const badges = (config.linkBadges || []).filter((b) => b.url && !b.url.includes('[ADD'));
+  return badges
+    .map((b) => {
+      const label = encodeURIComponent(b.label);
+      const logo = b.logo ? `&logo=${encodeURIComponent(b.logo)}&logoColor=white` : '';
+      const src = `https://img.shields.io/badge/${label}-1a7f37?style=for-the-badge${logo}`;
+      return `<a href="${b.url}" target="_blank" rel="noopener noreferrer"><img alt="${b.label}" src="${src}" /></a>`;
+    })
+    .join('\n  &nbsp;\n  ');
 }
 
 function buildReadme(config, data) {
@@ -36,7 +51,7 @@ function buildReadme(config, data) {
     const alt = `${p.title} — ${p.subtitle} (${p.technologies.join(', ')})`;
     return p.verified && p.url
       ? linkedPictureTag(`project-${p.id}`, alt, p.url, '48%')
-      : pictureTag(`project-${p.id}`, `${alt} [Needs confirmation]`, '48%');
+      : responsivePictureTag(`project-${p.id}`, `${alt} [Needs confirmation]`, '48%');
   });
 
   const codingLinks = codingPlatforms
@@ -55,31 +70,37 @@ function buildReadme(config, data) {
 
 <div align="center">
 
-${pictureTag('header', config.profile.displayName)}
-
-<br />
-
-${pictureTag('about', `About ${config.profile.displayName}: Third-year B.Tech IT student at ${config.profile.college}`)}
-
-<br />
-
-${pictureTag('tech-stack', 'Technical Skills: Java, Python, C, C++, Web, Databases, Tools, Embedded/IoT, and CS fundamentals')}
+${responsivePictureTag('header', config.profile.displayName)}
 
 <br />
 
 <p align="center">
-  ${pictureTag('github-stats', `GitHub statistics for ${config.profile.githubUsername} (${ghRange})`, '48.5%')}
-  &nbsp;
-  ${pictureTag('languages', `Most used languages 100-square grid across ${config.profile.githubUsername} public own repositories`, '48.5%')}
+  ${buildLinkBadges(config)}
 </p>
 
 <br />
 
-${pictureTag('contributions', `GitHub contribution heatmap and streak (${ghRange})`)}
+${responsivePictureTag('about', `01 About ${config.profile.displayName}: Third-year B.Tech IT student at ${config.profile.college}`)}
 
 <br />
 
-### 07 · Featured Projects
+${responsivePictureTag('tech-stack', '02 Technical Skills: Java, Python, C, C++, Web, Databases, Tools, Embedded/IoT, and CS fundamentals')}
+
+<br />
+
+${responsivePictureTag('github-stats', `03 GitHub Statistics and Most Used Languages for ${config.profile.githubUsername} (${ghRange})`)}
+
+<br />
+
+${responsivePictureTag('contributions', `04 Contribution Activity and Streak (${ghRange})`)}
+
+<br />
+
+${linkedPictureTag('leetcode-stats', '05 LeetCode Activity, Heatmap and Badges for NITHISH__SELVARAJ', 'https://leetcode.com/u/NITHISH__SELVARAJ/')}
+
+<br />
+
+${responsivePictureTag('section-projects', '06 Featured Projects')}
 
 <br />
 
@@ -97,11 +118,7 @@ ${pictureTag('contributions', `GitHub contribution heatmap and streak (${ghRange
 
 <br />
 
-${linkedPictureTag('leetcode', `LeetCode progress for NITHISH__SELVARAJ`, 'https://leetcode.com/u/NITHISH__SELVARAJ/')}
-
-<br />
-
-### 09 · Platforms — Coding & Professional
+${responsivePictureTag('section-platforms', '07 Platforms — Coding & Professional, and Beyond Coding')}
 
 <br />
 
@@ -111,29 +128,24 @@ ${linkedPictureTag('leetcode', `LeetCode progress for NITHISH__SELVARAJ`, 'https
 
 <br />
 
-### Beyond Coding: Daily Consistency
-
-<br />
-
 <p align="center">
   ${dailyLinks}
 </p>
 
 <br />
 
-${pictureTag('footer', 'Terminal footer: nithish@github:~$ echo Thanks for visiting')}
+${responsivePictureTag('footer', 'Terminal footer: nithish@github:~$ echo Thanks for visiting')}
 
 </div>
 `;
 }
 
-async function writeAndVerifySvg(name, themeKey, svgContent) {
-  const filePath = path.join(CARDS_DIR, `${name}-${themeKey}.svg`);
+async function writeAndVerifySvg(fileName, svgContent) {
+  const filePath = path.join(CARDS_DIR, fileName);
   await fs.writeFile(filePath, svgContent, 'utf8');
-  // Validate SVG structure & rasterizability with Sharp
   const meta = await sharp(Buffer.from(svgContent)).metadata();
   if (!meta.width || !meta.height) {
-    throw new Error(`Invalid SVG dimensions for ${name}-${themeKey}.svg`);
+    throw new Error(`Invalid SVG dimensions for ${fileName}`);
   }
 }
 
@@ -150,46 +162,64 @@ async function main() {
   }
 
   await fs.mkdir(CARDS_DIR, { recursive: true });
+  const generatedFiles = new Set();
+  const tasks = [];
 
-  const themes = ['light', 'dark'];
-  let count = 0;
-
-  for (const themeKey of themes) {
+  for (const themeKey of ['light', 'dark']) {
     const palette = config.theme[themeKey];
 
-    const cards = [
-      ['header', renderHeaderCard(config, palette)],
-      ['about', renderAboutCard(config, palette)],
-      ['tech-stack', renderTechStackCard(config, palette)],
-      ['github-stats', renderGitHubStatsCard(data, palette)],
-      ['languages', renderLanguagesCard(data, palette)],
-      ['contributions', renderContributionsCard(data, palette)],
-      ['leetcode', renderLeetCodeCard(data, palette)],
-      ['footer', renderFooterCard(palette)]
-    ];
+    for (const mobile of [false, true]) {
+      const suffix = mobile ? `-mobile-${themeKey}.svg` : `-${themeKey}.svg`;
+      const opts = { mobile };
 
-    for (const project of config.projects) {
-      const meta = data.github?.value?.projectMeta?.[project.id] || null;
-      cards.push([`project-${project.id}`, renderProjectCard(project, meta, palette)]);
+      const pairs = [
+        ['header', renderHeaderCard(config, palette, opts)],
+        ['about', renderAboutCard(config, palette, opts)],
+        ['tech-stack', renderTechStackCard(config, palette, opts)],
+        ['github-stats', renderGitHubAndLanguagesCard(data, palette, opts)],
+        ['contributions', renderContributionsCard(data, palette, opts)],
+        ['leetcode-stats', renderLeetCodeCard(data, palette, opts)],
+        ['section-projects', renderSectionBannerCard('06', 'FEATURED PROJECTS', 'verified repositories', palette, opts)],
+        ['section-platforms', renderSectionBannerCard('07', 'PLATFORMS', 'coding & daily consistency', palette, opts)],
+        ['footer', renderFooterCard(palette, opts)]
+      ];
+
+      for (const project of config.projects) {
+        const meta = data.github?.value?.projectMeta?.[project.id] || null;
+        pairs.push([`project-${project.id}`, renderProjectCard(project, meta, palette, opts)]);
+      }
+
+      const activePlatforms = [
+        ...config.platforms.coding.filter((p) => p.name && p.url),
+        ...config.platforms.daily.filter((p) => p.name && p.url)
+      ];
+      for (const plat of activePlatforms) {
+        const statusRec = data.platforms?.[plat.id] || null;
+        pairs.push([`platform-${plat.id}`, renderPlatformButtonCard(plat, statusRec, palette, opts)]);
+      }
+
+      for (const [name, svg] of pairs) {
+        const fileName = `${name}${suffix}`;
+        generatedFiles.add(fileName);
+        tasks.push(writeAndVerifySvg(fileName, svg));
+      }
     }
+  }
 
-    const activePlatforms = [
-      ...config.platforms.coding.filter((p) => p.name && p.url),
-      ...config.platforms.daily.filter((p) => p.name && p.url)
-    ];
-    for (const plat of activePlatforms) {
-      const statusRec = data.platforms?.[plat.id] || null;
-      cards.push([`platform-${plat.id}`, renderPlatformButtonCard(plat, statusRec, palette)]);
+  await Promise.all(tasks);
+
+  // Remove stale SVGs no longer generated
+  const existing = await fs.readdir(CARDS_DIR);
+  for (const file of existing) {
+    if (file.endsWith('.svg') && !generatedFiles.has(file)) {
+      await fs.unlink(path.join(CARDS_DIR, file));
     }
-
-    await Promise.all(cards.map(([name, svg]) => writeAndVerifySvg(name, themeKey, svg)));
-    count += cards.length;
   }
 
   const readme = buildReadme(config, data);
   await fs.writeFile(README_PATH, readme, 'utf8');
 
-  console.log(`Rendered and verified ${count} SVG cards in profile/cards/ and updated README.md.`);
+  console.log(`Rendered and verified ${generatedFiles.size} SVG cards in profile/cards/ and updated README.md.`);
 }
 
 main().catch((err) => {
