@@ -15,11 +15,11 @@
 
 <br />
 
-<picture><source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="profile/cards/github-stats-mobile-dark.svg" /><source media="(max-width: 600px)" srcset="profile/cards/github-stats-mobile-light.svg" /><source media="(prefers-color-scheme: dark)" srcset="profile/cards/github-stats-dark.svg" /><source media="(prefers-color-scheme: light)" srcset="profile/cards/github-stats-light.svg" /><img alt="03 GitHub Statistics and Most Used Languages for NITHISH-2207 (2025-12-21 to 2026-12-23)" src="profile/cards/github-stats-light.svg" width="100%" /></picture>
+<picture><source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="profile/cards/github-stats-mobile-dark.svg" /><source media="(max-width: 600px)" srcset="profile/cards/github-stats-mobile-light.svg" /><source media="(prefers-color-scheme: dark)" srcset="profile/cards/github-stats-dark.svg" /><source media="(prefers-color-scheme: light)" srcset="profile/cards/github-stats-light.svg" /><img alt="03 GitHub Statistics and Most Used Languages for NITHISH-2207 (2025-12-23 to 2026-12-23)" src="profile/cards/github-stats-light.svg" width="100%" /></picture>
 
 <br />
 
-<picture><source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="profile/cards/contributions-mobile-dark.svg" /><source media="(max-width: 600px)" srcset="profile/cards/contributions-mobile-light.svg" /><source media="(prefers-color-scheme: dark)" srcset="profile/cards/contributions-dark.svg" /><source media="(prefers-color-scheme: light)" srcset="profile/cards/contributions-light.svg" /><img alt="04 Contribution Activity and Streak (2025-12-21 to 2026-12-23)" src="profile/cards/contributions-light.svg" width="100%" /></picture>
+<picture><source media="(max-width: 600px) and (prefers-color-scheme: dark)" srcset="profile/cards/contributions-mobile-dark.svg" /><source media="(max-width: 600px)" srcset="profile/cards/contributions-mobile-light.svg" /><source media="(prefers-color-scheme: dark)" srcset="profile/cards/contributions-dark.svg" /><source media="(prefers-color-scheme: light)" srcset="profile/cards/contributions-light.svg" /><img alt="04 Contribution Activity and Streak (2025-12-23 to 2026-12-23)" src="profile/cards/contributions-light.svg" width="100%" /></picture>
 
 <br />
 
