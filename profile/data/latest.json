@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-24T03:51:29.973Z",
+  "generatedAt": "2026-12-24T05:33:54.253Z",
   "github": {
     "platform": "GitHub",
     "profileUrl": "https://github.com/NITHISH-2207",
@@ -1890,12 +1890,12 @@
         },
         {
           "name": "Other",
-          "bytes": 47738,
+          "bytes": 48135,
           "percent": 0.9,
           "squares": 1
         }
       ],
-      "totalLanguageBytes": 5586359,
+      "totalLanguageBytes": 5586756,
       "projectMeta": {
         "niyamgraph": {
           "stars": 0,
