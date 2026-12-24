@@ -39,8 +39,8 @@
       <g>
         <rect x="216" y="72" width="184" height="90" rx="6" fill="#f6f8fa" stroke="#d0d7de" stroke-width="1"/>
         <text x="228" y="94" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif" font-size="12.5" font-weight="600" fill="#59636e">Contributions (12m)</text>
-        <text x="228" y="126" font-family="'JetBrains Mono', 'Cascadia Code', 'Fira Code', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="24" font-weight="800" fill="#1f2328">173</text>
-        <text x="228" y="148" font-family="'JetBrains Mono', 'Cascadia Code', 'Fira Code', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12" fill="#59636e">2025-12-23 to 202…</text>
+        <text x="228" y="126" font-family="'JetBrains Mono', 'Cascadia Code', 'Fira Code', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="24" font-weight="800" fill="#1f2328">176</text>
+        <text x="228" y="148" font-family="'JetBrains Mono', 'Cascadia Code', 'Fira Code', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12" fill="#59636e">2025-12-24 to 202…</text>
       </g>
     
       <g>
@@ -100,7 +100,7 @@
       <g>
         <rect x="198" y="460" width="10" height="10" rx="2" fill="#9be9a8"/>
         <text x="214" y="469" font-family="'Segoe UI', -apple-system, BlinkMacSystemFont, Roboto, Helvetica, Arial, sans-serif" font-size="12.5" font-weight="600" fill="#1f2328">Other</text>
-        <text x="386" y="469" text-anchor="end" font-family="'JetBrains Mono', 'Cascadia Code', 'Fira Code', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12" font-weight="700" fill="#59636e">0.8%</text>
+        <text x="386" y="469" text-anchor="end" font-family="'JetBrains Mono', 'Cascadia Code', 'Fira Code', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12" font-weight="700" fill="#59636e">0.9%</text>
       </g>
     
     <text x="20" y="522" font-family="'JetBrains Mono', 'Cascadia Code', 'Fira Code', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12" fill="#59636e">Covers 24 own public repos (excl. forks)</text>
