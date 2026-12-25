@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-24T05:33:54.253Z",
+  "generatedAt": "2026-12-25T05:20:51.216Z",
   "github": {
     "platform": "GitHub",
     "profileUrl": "https://github.com/NITHISH-2207",
@@ -10,8 +10,8 @@
       "ownNonProfileReposCount": 24,
       "starsReceived": 16,
       "totalContributions": 176,
-      "rangeStart": "2025-12-24",
-      "rangeEnd": "2026-12-24",
+      "rangeStart": "2025-12-25",
+      "rangeEnd": "2026-12-25",
       "prsLast12Months": 29,
       "issuesLast12Months": 0,
       "prsAllTime": 29,
@@ -20,11 +20,6 @@
       "longestStreak": 6,
       "activeDays": 47,
       "days": [
-        {
-          "date": "2025-12-24",
-          "count": 0,
-          "level": 0
-        },
         {
           "date": "2025-12-25",
           "count": 0,
@@ -1849,6 +1844,11 @@
           "date": "2026-12-24",
           "count": 3,
           "level": 2
+        },
+        {
+          "date": "2026-12-25",
+          "count": 0,
+          "level": 0
         }
       ],
       "languages": [
@@ -1919,7 +1919,7 @@
         }
       }
     },
-    "date": "2026-12-24",
+    "date": "2026-12-25",
     "status": "Verified",
     "freshness": "live",
     "error": null
@@ -1938,11 +1938,11 @@
       "hard": 19,
       "hardTotal": 1004,
       "submissions": 626,
-      "submissionsPeriod": "2025-12-25 to 2026-12-24",
-      "ranking": 404131,
-      "contestRating": 1383,
-      "contestGlobalRanking": 782682,
-      "attendedContests": 8,
+      "submissionsPeriod": "2025-12-26 to 2026-12-25",
+      "ranking": 402580,
+      "contestRating": 1399,
+      "contestGlobalRanking": 756239,
+      "attendedContests": 9,
       "badgeCount": 5,
       "badges": [
         {
@@ -1968,16 +1968,11 @@
       ],
       "mostRecentBadge": "200 Days Badge 2026",
       "streak": 68,
-      "streakPeriod": "2025-12-25 to 2026-12-24",
+      "streakPeriod": "2025-12-26 to 2026-12-25",
       "totalActiveDays": 212,
-      "activeDaysPeriod": "2025-12-25 to 2026-12-24",
-      "todayCount": 2,
+      "activeDaysPeriod": "2025-12-26 to 2026-12-25",
+      "todayCount": 0,
       "calendarDays": [
-        {
-          "date": "2025-12-25",
-          "count": 0,
-          "level": 0
-        },
         {
           "date": "2025-12-26",
           "count": 0,
@@ -3797,6 +3792,11 @@
           "date": "2026-12-24",
           "count": 2,
           "level": 2
+        },
+        {
+          "date": "2026-12-25",
+          "count": 0,
+          "level": 0
         }
       ],
       "solvedByLanguage": [
@@ -3856,7 +3856,7 @@
         }
       ]
     },
-    "date": "2026-12-24",
+    "date": "2026-12-25",
     "status": "Verified",
     "freshness": "live",
     "error": null
@@ -3867,11 +3867,11 @@
       "profileUrl": "https://www.duolingo.com/profile/NITHISH22",
       "method": "Duolingo public user endpoint (unofficial)",
       "value": {
-        "streak": 173,
-        "totalXp": 17617,
+        "streak": 174,
+        "totalXp": 17657,
         "learningLanguage": "Japanese"
       },
-      "date": "2026-12-24",
+      "date": "2026-12-25",
       "status": "Verified",
       "freshness": "live",
       "error": null
@@ -3884,7 +3884,7 @@
         "reachable": true,
         "httpStatus": 200
       },
-      "date": "2026-12-24",
+      "date": "2026-12-25",
       "status": "Verified",
       "freshness": "live",
       "error": null
@@ -3897,7 +3897,7 @@
         "reachable": true,
         "httpStatus": 200
       },
-      "date": "2026-12-24",
+      "date": "2026-12-25",
       "status": "Verified",
       "freshness": "live",
       "error": null
@@ -3910,7 +3910,7 @@
         "reachable": true,
         "httpStatus": 200
       },
-      "date": "2026-12-24",
+      "date": "2026-12-25",
       "status": "Verified",
       "freshness": "live",
       "error": null
